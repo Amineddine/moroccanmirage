@@ -86,6 +86,38 @@ Send the original frame; we crop.
 23 itineraries — these are the 16 tiles that carry the homepage. Tier 2 completes the catalogue.
 Tier 3 is brand and trust imagery.
 
+### Coverage after folding in the full `/public` pool
+
+I opened every one of the 37 root-level images and placed each by what it actually depicts
+(thumbnailed via `sharp` first — two AVIFs are unreadable by direct inspection).
+
+**What the root pool actually contains:**
+
+| Place | Images | Notes |
+|---|---|---|
+| Marrakech | 8 | Koutoubia ×3, Jemaa el-Fnaa at dusk, Menara pavilion, palmeraie camels, ramparts, rooftops against a snow-capped Atlas |
+| Fes | 7 | Chouara tanneries from above, Al Quaraouiyine courtyard, Bab Bou Jeloud, Marinid-tomb panorama, Royal Palace doors |
+| Casablanca | 6 | Hassan II ×4, port at night, Place Mohammed V Art Deco |
+| Tangier | 5 | Kasbah over the bay, corniche, old-town walls, skyline from the sea |
+| Chefchaouen · Essaouira · Aït Ben Haddou · Imlil · Ourika · Agafay · Ouzoud | 1 each | |
+
+**Result: 6 of the 16 Tier 1 places are now covered. 10 are not.**
+
+| Covered by the root pool | Still uncovered |
+|---|---|
+| 02 Fes medina · 05 Aït Ben Haddou · 07 Casablanca · 08 Chefchaouen · 09 Marrakech · 16 Tangier | **01 Middle Atlas cedars · 03 Dades · 04 Desert camp at night · 06 Todra Gorge · 10 Rabat · 11 Tizi n'Tichka · 12 Ziz / Midelt · 13 Ouarzazate · 14 Skoura & Valley of Roses · 15 Volubilis** |
+
+**The pattern matters more than the count.** The pool covers the four departure cities and the
+four day-trip destinations — the places the client sells *from*. It contains nothing at all from
+the southern desert route: no Dades, no Todra, no dunes, no Atlas pass, no kasbah road. That
+route is what the multi-day tours actually *are*, and it is exactly the part with no photography.
+
+Note also the redundancy: 26 of 37 images serve four cities, while ten Tier 1 places have none.
+
+**Licensing question for the client, not an inference:** several of these read as professional
+stock rather than trip photography. Before launch we need to know, per image, which are his and
+which were sourced — see the consent and licensing rules above. I have not guessed.
+
 ### Tier 1 — the homepage wall (16 shots, blocking)
 
 | # | Shot | It must show | In N trips | Also used for |
