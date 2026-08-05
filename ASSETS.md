@@ -20,6 +20,13 @@ almost certainly already exist on his phone, his drivers' phones, and in past gu
 | Of those, AI-generated | **36 (100%)** |
 | Average reuse per photograph | ~4.9 days |
 
+**One qualification.** The 100% figure covers *day and hero photography*, which all resolves to
+`/public/generated/`. A separate pool of ~40 images sits in the `/public` root — `IMLIL.jpg`,
+`TOURS FROM MARRAKECH.jpg`, `marrakech tour 1.jpg` — used as tour and excursion card thumbnails.
+Their naming (capitals, spaces, inconsistent extensions) suggests they were *supplied* rather than
+generated. **Provenance to confirm with the client.** If they are genuine, several may already
+cover Tier 1 places and the list below shortens — worth checking before commissioning anything.
+
 Two consequences worth naming before we commission anything:
 
 1. **The photo pool is not aligned to places.** Some locations have three or four images
