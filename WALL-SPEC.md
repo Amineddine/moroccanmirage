@@ -79,6 +79,30 @@ Same component, two sources of copy:
 | **Catalogue** (places wall) | place name | `place.blurb` — canonical | *"In 11 itineraries"* → place page |
 | **Itinerary** (day wall) | `Day 06 · place` | that tour's own `description` | drive, hotel, meals |
 
+### Pricing — one price, deliberately
+
+Per the client: **only the Grand Traverse carries a published price ($4,800), and it stays a
+separate signature product.** The 22 city tours are quote-on-inquiry and will not be priced.
+
+This changes what the tile makes unhideable. The original argument for Direction B was that
+product *is* the container — you cannot render the wall without rendering prices. With one price
+across 23 itineraries that no longer holds, so the foot rail carries the facts that do exist:
+
+| Tile | Foot rail |
+|---|---|
+| Place | *"In 11 itineraries"* → place page |
+| Itinerary | *"8 days / 7 nights · from Marrakech"* |
+| Day | drive · overnight |
+| **Signature (Grand Traverse only)** | **`$4,800 per person · final` · 01 April 2027** |
+
+No `.missing` price state, no "No price", no disabled price filter — absence of a price is the
+normal condition, not a gap, and drawing it 22 times would be noise. The single price appears in
+one place and reads as the exception it is.
+
+**Consequence to action:** the homepage pillar *"Fixed Pricing. Transparent pricing. No surprises,
+no hidden fees, ever"* must be deleted. It was already on the cut list; with no published prices
+it is now a promise the site visibly does not keep.
+
 A day appearing in 11 itineraries has 11 slightly different descriptions in the repo. The catalogue
 tile must not pick one arbitrarily — it uses `place.blurb`, written once. This is the only new copy
 the wall requires.
@@ -89,9 +113,10 @@ the wall requires.
 
 Filtering 20 places is pointless; filtering 23 itineraries is the actual buying decision.
 
-**Facets:** length (3–5 / 6–8 / 9–12 / 13–15 days) · departure city (4) · region touched (5) ·
-price band *(inert until prices exist — the control renders disabled with the reason stated,
-not hidden)*.
+**Facets:** length (3–5 / 6–8 / 9–12 / 13–15 days) · departure city (4) · region touched (5).
+
+No price filter. With one published price there is nothing to filter on, and a disabled control
+would only advertise the absence.
 
 **Behaviour:** filters are URL state (`/tours?len=6-8&from=marrakech`) so results are linkable and
 indexable. Re-layout is FLIP — tiles translate to new positions, nothing fades. Result count is
@@ -131,10 +156,12 @@ inclusions and exclusions, and the coverage meter for that trip.
 Reads real counts at build time. Appears on `/places`, `/tours` and every itinerary page.
 
 ```
-Hotels named   12/176  ▓░░░░░░░░░░░░░░░
-Prices set      1/23   ▓░░░░░░░░░░░░░░░
-Photographs     0/36   ░░░░░░░░░░░░░░░░
+Hotels named        12/176  ▓░░░░░░░░░░░░░░░
+Real photographs     6/16   ▓▓▓▓▓▓░░░░░░░░░░
+Inclusions per tour  1/23   ▓░░░░░░░░░░░░░░░
 ```
+
+Prices are **not** a coverage metric — one published price is the intended end state, not a gap.
 
 Incomplete tiles carry a hairline tick in the spandrel; the meter carries the number. The gap is
 declared **once per wall**, not once per tile — see the coverage stress test. It stays after launch,
@@ -165,7 +192,7 @@ because it is the only thing on the site that tells the truth about how document
 |---|---|---|
 | `src/data/places.ts` — ~20 places, id/name/region/blurb/image | new file | everything |
 | `place` key on 46 enrichment rules | one field × 46 | everything |
-| `price`, `departures`, per-tour `included`/`excluded` on `Tour` | schema + client data | the price rail |
+| Per-tour `included`/`excluded` on `Tour` | schema + client data | correct inclusions per trip |
 | `overnight` per day on the 22 city tours | client data | the hotel line |
 | Delete `reviews` from `Tour` | 22 deletions | nothing — it is fabricated |
 | Delete `STATS`, `TESTIMONIALS` from `site.ts` | 2 exports | nothing — both fabricated |
