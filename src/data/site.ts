@@ -71,11 +71,16 @@ export const STATS = [
   { value: 98, suffix: "%", label: "Satisfaction Rate", note: "Measured across every journey." },
 ] as const;
 
+/**
+ * "Fixed Pricing — Transparent pricing. No surprises, no hidden fees, ever."
+ * was removed 2026-08-05. Only the Grand Traverse carries a published price;
+ * the 22 city tours are quote-on-inquiry, so the claim was a promise the site
+ * visibly did not keep. Do not reinstate without publishing prices.
+ */
 export const PILLARS = [
   { title: "Zero Wait Time", note: "Your chauffeur arrives before you do — every single time." },
   { title: "Expert Drivers", note: "Multilingual professionals who know every road and every story." },
   { title: "Pristine Fleet", note: "Mercedes V‑Class, Range Rover, Audi Q7 — meticulously maintained." },
-  { title: "Fixed Pricing", note: "Transparent pricing. No surprises, no hidden fees, ever." },
 ] as const;
 
 export type Scene = {
