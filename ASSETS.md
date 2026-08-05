@@ -1,12 +1,24 @@
 # ASSETS.md — real photography required
 
-**Status:** every photograph on the site today is AI-generated. All 36 distinct images backing
-the 176-day catalogue live in `/public/generated/`. Direction B is a craft-precision concept;
-it cannot ship on synthetic imagery. These are placeholders and are marked as placeholders in
-the UI until replaced.
+> ## He has photography for the four cities he sells from, and nothing from the southern route — which is the multi-day product he is actually selling.
+>
+> Marrakech, Fes, Casablanca and Tangier are covered several times over: 26 of the 37 images in
+> the library serve those four cities. The Dades, Todra, Erg Chebbi, Tizi n'Tichka, Ouarzazate,
+> Skoura and the Ziz have **nothing**. Every multi-day itinerary in the catalogue runs down that
+> route, and it is the only part of the product with no photograph of it.
 
-**Audience for this document:** the client. He has operated since 2018 — these photographs
-almost certainly already exist on his phone, his drivers' phones, and in past guests' shared albums.
+**Status:** the day and hero photography — 36 distinct images backing all 176 itinerary days —
+is entirely AI-generated and lives in `/public/generated/`. A separate library of 37 images sits
+in the `/public` root and is a mix of genuine client photography and generations; provenance is
+being sorted per image by the client and is **not** inferred here.
+
+Direction B is a craft-precision concept and cannot ship on synthetic imagery. Every generated
+image is flagged `placeholder` in the data, so replacing one with a real photograph is a data
+change, never a rebuild.
+
+**Audience for this document:** the client. He has operated since 2018 — the southern-route
+photographs almost certainly already exist on his phone, his drivers' phones, and in past guests'
+shared albums.
 
 ---
 
@@ -179,7 +191,45 @@ which were sourced — see the consent and licensing rules above. I have not gue
 
 ---
 
-## 4. What we do while we wait
+## 4. Generation prompts — the ten uncovered Tier 1 places
+
+Interim imagery so the wall reads as finished work. **These are placeholders with a shelf life:**
+each is flagged `placeholder: true` in `places.ts`, the tile renders the flag, and the coverage
+meter counts them as unreal. Swapping in a real photograph is a one-line data change.
+
+### House style — prepend to every one of the ten
+
+> Documentary travel photography, shot on a full-frame camera with a 35mm lens. Natural light,
+> restrained contrast, true-to-life colour with warm earth tones — no HDR, no orange-and-teal
+> grade, no oversaturation. Landscape orientation, 3:2. Compose the subject inside the central
+> square of the frame so the image survives a 1:1 crop. Deep focus, horizon level, no lens flare.
+
+### Negative — append to every one
+
+> No text, no watermark, no logos, no signage in English. No recognisable faces. No modern
+> tourists in branded clothing. No illustration, painting, 3D render or CGI look. No fisheye,
+> no tilt-shift, no vignette. No snow outside the High Atlas.
+
+### The ten
+
+| # | Place | Prompt |
+|---|---|---|
+| 01 | **Middle Atlas cedars**, Azrou | Ancient Atlas cedar forest near Azrou in the Middle Atlas, Morocco. Enormous gnarled cedars with broad flat crowns, dappled late-morning light through the canopy, deep leaf litter and green undergrowth. A Barbary macaque sitting on a low branch in the middle distance. Cool green mountain forest — emphatically **not** desert. |
+| 03 | **Dades Valley** | The Dades Valley in southern Morocco in late afternoon. The eroded "monkey fingers" rock formations rising above a green valley floor of poplars and small irrigated plots, red-earth kasbahs built into the slope. Warm low sun raking across the rock. |
+| 04 | **Desert camp at night**, Erg Chebbi | A luxury desert camp among the orange dunes of Erg Chebbi at night. Half a dozen large canvas tents with warm lantern light glowing through the fabric, a low fire and carpets in the foreground, dunes rising behind. A dense field of stars and the Milky Way overhead. Long exposure, tripod-steady, no star trails. Refined and comfortable — not a rough bivouac. |
+| 06 | **Todra Gorge** | The Todra Gorge near Tinghir, Morocco. Sheer limestone walls three hundred metres high closing in on a narrow canyon floor, a shallow clear river running over gravel, a single small figure walking for scale. Cool shadow in the canyon with a bright sunlit strip on the upper rock face. |
+| 10 | **Rabat — Kasbah of the Udayas** | A lane in the Kasbah of the Udayas, Rabat, Morocco. Whitewashed walls painted blue to waist height, worn stone steps, a studded wooden door, potted geraniums. Late-afternoon light. A glimpse of the Bou Regreg river mouth and the Atlantic at the end of the lane. |
+| 11 | **Tizi n'Tichka pass** | The Tizi n'Tichka pass in the High Atlas, Morocco, at 2,260 metres. The tarmac road switchbacking down a barren red-and-ochre mountainside, bare ridgelines receding in layers, big weather building over the peaks. Wide landscape, road small in the frame to show scale. |
+| 12 | **Ziz Valley** | The Ziz Valley in southern Morocco seen from the road overlook. A dense unbroken corridor of date palms following the river between sheer red canyon walls, small earthen ksour at the palmery edge. Bright midday light, the green of the palms against red rock. |
+| 13 | **Ouarzazate** | The Taourirt Kasbah at Ouarzazate, Morocco. Crenellated rammed-earth towers and blank ochre walls with small high windows, geometric relief on the upper storeys, palm trees at the base. Warm late-afternoon side light picking out the texture of the mud brick. |
+| 14 | **Skoura & Valley of Roses** | Kasbah Amridil rising from the palm oasis at Skoura, Morocco. An earthen fortified house with tapering towers among date palms and irrigation channels, damask roses in bloom along the channel banks in the foreground. Spring, soft morning light. |
+| 15 | **Volubilis** | The Roman ruins of Volubilis, Morocco. The standing columns of the Capitol and the Triumphal Arch of Caracalla on an open plain, wild grass and scattered olive trees between the stones, the Zerhoun hills behind. Golden late-afternoon light, long shadows from the columns. |
+
+**On delivery:** name files `place-<id>.jpg`, 3:2, long edge ≥ 2400 px. I wire them in flagged
+as placeholders. When the client's real photograph arrives for any one of them, the swap is one
+line in `places.ts` and the coverage meter ticks up by one.
+
+## 5. What we do while we wait
 
 - Build against `/generated/` images, every one visibly flagged **PLACEHOLDER** in the UI.
 - The flag is a component state, not a hack — removing it is a data change, not a rebuild.
