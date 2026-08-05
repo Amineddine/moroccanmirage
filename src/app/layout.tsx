@@ -117,6 +117,18 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(AGENCY_JSON_LD) }}
         />
+        {/* The arch from the logo, as clip geometry. Resolution-independent, so the
+            same shape holds at 390px and 4K. Referenced by .tile__plate. */}
+        <svg width="0" height="0" aria-hidden focusable="false" className="absolute">
+          <defs>
+            <clipPath id="mm-arch" clipPathUnits="objectBoundingBox">
+              <path d="M0,1 L0,0.52 C0,0.26 0.20,0.05 0.5,0.015 C0.80,0.05 1,0.26 1,0.52 L1,1 Z" />
+            </clipPath>
+            <clipPath id="mm-arch-wide" clipPathUnits="objectBoundingBox">
+              <path d="M0,1 L0,0.62 C0,0.34 0.16,0.06 0.5,0.02 C0.84,0.06 1,0.34 1,0.62 L1,1 Z" />
+            </clipPath>
+          </defs>
+        </svg>
         <SmoothScroll>
           <Navbar />
           {children}
