@@ -2,17 +2,32 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/data/site";
 import { CITY_IDS, TOURS } from "@/data/tours";
 import { EXCURSIONS } from "@/data/excursions";
+import { PLACES } from "@/data/places";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   return [
     { url: SITE_URL, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    ...["/tours", "/excursions", "/customize", "/contact"].map((path) => ({
+    ...["/tours", "/places", "/excursions", "/about", "/customize", "/contact"].map((path) => ({
       url: `${SITE_URL}${path}`,
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.8,
+    })),
+    // Place pages are the strongest organic surface we have — people search
+    // "Erg Chebbi tour", not "Moroccan Mirage".
+    ...PLACES.map((p) => ({
+      url: `${SITE_URL}/places/${p.id}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+    })),
+    ...["/privacy", "/terms"].map((path) => ({
+      url: `${SITE_URL}${path}`,
+      lastModified: now,
+      changeFrequency: "yearly" as const,
+      priority: 0.2,
     })),
     {
       url: `${SITE_URL}/tours/the-grand-traverse`,

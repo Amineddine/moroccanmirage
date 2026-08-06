@@ -275,6 +275,20 @@ body {
   .foot-list a { font-size: 14.5px; color: var(--color-bone-dim); transition: color .3s ease; }
   .foot-list a:hover { color: var(--color-gold); }
 
+  /* ── legal prose — one column, long-form, still on the type scale ── */
+  .prose-mm h2 {
+    font-family: var(--font-fraunces), serif;
+    font-size: 1.35rem; font-weight: 400; color: var(--color-bone);
+    margin: 2.6rem 0 0.9rem;
+  }
+  .prose-mm h2:first-child { margin-top: 0; }
+  .prose-mm p {
+    font-size: 15.5px; line-height: 1.85; color: var(--color-muted);
+    margin: 0 0 1.1rem; max-width: 66ch;
+  }
+  .prose-mm a { color: var(--color-gold); text-decoration: underline; text-underline-offset: 4px; }
+  .prose-mm a:hover { color: var(--color-amber); }
+
   /* ── awaiting-client marker — the visible placeholder vocabulary ── */
   .awaiting {
     border: 1px dashed var(--color-gold); background: rgba(168,118,29,.05);

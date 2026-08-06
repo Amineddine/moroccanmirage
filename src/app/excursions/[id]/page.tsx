@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import PageHero from "@/components/atlas/PageHero";
-import Reveal from "@/components/ui/Reveal";
-import AtlasLink from "@/components/ui/AtlasLink";
-import { EXCURSIONS, getExcursion } from "@/data/excursions";
+import Tile from "@/components/wall/Tile";
+import { Wall } from "@/components/wall/Wall";
+import { EXCURSIONS } from "@/data/excursions";
+import { PLACES_BY_ID } from "@/data/places";
+import { SITE_URL } from "@/data/site";
 
 export function generateStaticParams() {
   return EXCURSIONS.map((e) => ({ id: e.id }));
@@ -16,168 +18,154 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const ex = getExcursion(id);
+  const ex = EXCURSIONS.find((e) => e.id === id);
   if (!ex) return {};
   return {
     title: ex.title,
     description: ex.blurb,
-    alternates: { canonical: `/excursions/${id}` },
-    openGraph: {
-      title: `${ex.title} — Moroccan Mirage`,
-      description: ex.blurb,
-      url: `/excursions/${id}`,
-      type: "website",
-      images: [{ url: ex.hero, width: 1920, height: 1080, alt: ex.location }],
-    },
+    alternates: { canonical: `/excursions/${ex.id}` },
+    openGraph: { title: `${ex.title} — Moroccan Mirage`, description: ex.blurb, images: [{ url: ex.image }] },
   };
 }
 
-export default async function ExcursionPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default async function ExcursionPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const ex = getExcursion(id);
+  const ex = EXCURSIONS.find((e) => e.id === id);
   if (!ex) notFound();
-  const others = EXCURSIONS.filter((e) => e.id !== ex.id).slice(0, 3);
+
+  const place = PLACES_BY_ID[ex.id];
+  const others = EXCURSIONS.filter((e) => e.id !== ex.id).slice(0, 4);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: ex.title,
+    description: ex.blurb,
+    url: `${SITE_URL}/excursions/${ex.id}`,
+    provider: { "@type": "TravelAgency", name: "Moroccan Mirage", url: SITE_URL },
+  };
 
   return (
     <main>
-      <PageHero
-        image={ex.hero}
-        alt={ex.location}
-        label={`Day Escape — ${ex.location}`}
-        title={ex.title}
-        sub={ex.blurb}
-        coordinates={ex.coordinates}
-        horizon="72,0,DAY ESCAPE"
-        meta={
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-            <div>
-              <p className="mono-note">Duration</p>
-              <p className="mt-1 font-mono text-[13px] tracking-[0.18em] text-gold uppercase">
-                {ex.duration}
-              </p>
-            </div>
-            <div>
-              <p className="mono-note">Departure</p>
-              <p className="mt-1 font-mono text-[13px] tracking-[0.18em] text-gold uppercase">
-                From your accommodation
-              </p>
-            </div>
-          </div>
-        }
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <section data-horizon="46,-2,PROGRAM" className="bg-night py-20 md:py-28">
-        <div className="mx-auto grid max-w-[1680px] gap-16 px-6 lg:grid-cols-[1.5fr_1fr] lg:gap-20 lg:px-12">
-          <div>
-            <Reveal>
-              <div className="mb-10 flex items-center gap-4">
-                <span className="plate-label">The Program</span>
-                <span className="rule-gold w-16" />
-                <span className="mono-note">{ex.location}</span>
-              </div>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <p className="text-[17px] leading-[1.9] text-bone-dim first-letter:font-display first-letter:float-left first-letter:mr-3 first-letter:text-6xl first-letter:font-light first-letter:leading-[0.85] first-letter:text-gold">
-                {ex.program}
-              </p>
-            </Reveal>
+      <section className="mx-auto max-w-[1220px] px-6 pt-28 pb-14 lg:px-12 md:pt-36">
+        <nav className="mono-note mb-7">
+          <Link href="/excursions" className="hover:text-gold">
+            Day trips
+          </Link>
+          <span className="text-faint"> / {ex.location}</span>
+        </nav>
 
-            <Reveal delay={0.14}>
-              <div className="mt-16">
-                <p className="plate-label mb-8">Highlights of the Day</p>
-                <ul className="grid gap-px border border-bone/10 bg-bone/10 sm:grid-cols-2">
-                  {ex.highlights.map((h, i) => (
-                    <li key={h} className="bg-night p-6">
-                      <p className="font-mono text-[10px] tracking-[0.3em] text-gold">
-                        {String(i + 1).padStart(2, "0")}
-                      </p>
-                      <p className="mt-3 text-[14.5px] leading-relaxed text-bone-dim">{h}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
+        <div className="grid gap-10 md:grid-cols-[1.05fr_1fr] md:items-end">
+          <div>
+            <p className="tile__eyebrow !text-[10.5px] !tracking-[0.30em]">
+              <span aria-hidden className="tile__star">
+                ✦
+              </span>
+              {ex.duration}
+            </p>
+            <h1 className="font-display mt-5 text-[clamp(2rem,4.8vw,3.4rem)] leading-[1.04] font-light text-bone">
+              {ex.title}
+            </h1>
+            <p className="mt-6 max-w-[52ch] text-[16px] leading-[1.8] text-muted">{ex.blurb}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-5">
+              <Link href="/contact" className="nav-cta !ml-0 !px-7 !py-4">
+                Request a quote
+              </Link>
+              <p className="mono-note !normal-case !tracking-[0.06em] text-faint">
+                Private departure — we reply within 24 hours.
+              </p>
+            </div>
           </div>
 
-          {/* rail */}
-          <div className="space-y-10 lg:sticky lg:top-28 lg:self-start">
-            <Reveal>
-              <aside className="corner-ticks border border-bone/15 bg-panel p-7 md:p-9">
-                <p className="plate-label">Reserve This Escape</p>
-                <div className="mt-7 space-y-5">
-                  <Row label="Excursion" value={ex.location} />
-                  <Row label="Duration" value={ex.duration} />
-                  <Row label="Vehicle" value="Luxury 4x4 / Minivan" />
-                  <Row label="Guide" value="Local Expert" />
-                  <div className="border-t border-dashed border-bone/20 pt-5">
-                    <div className="flex items-baseline justify-between">
-                      <span className="mono-note">Price</span>
-                      <span className="font-display text-xl italic text-amber">Contact for Price</span>
-                    </div>
+          <figure className="relative aspect-[2/1] w-full overflow-hidden">
+            <div className="relative h-full w-full" style={{ clipPath: "url(#mm-arch-wide)" }}>
+              <Image
+                src={ex.image}
+                alt={ex.title}
+                fill
+                sizes="(min-width: 768px) 48vw, 92vw"
+                className="object-cover"
+                priority
+              />
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section className="border-t border-bone/[0.07] bg-abyss">
+        <div className="mx-auto max-w-[1220px] px-6 py-16 lg:px-12 md:py-20">
+          <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr]">
+            <div>
+              <h2 className="font-display text-[clamp(1.3rem,2.6vw,1.9rem)] font-light text-bone">
+                The day
+              </h2>
+              <p className="mt-5 max-w-[58ch] text-[15.5px] leading-[1.85] text-muted">{ex.program}</p>
+            </div>
+            <div>
+              <p className="plate-label mb-5">Highlights</p>
+              <ul className="space-y-3">
+                {ex.highlights.map((h) => (
+                  <li key={h} className="flex items-start gap-3 text-[14.5px] leading-[1.7] text-bone-dim">
+                    <span aria-hidden className="mt-[7px] h-[5px] w-[5px] shrink-0 rotate-45 bg-gold" />
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+              <dl className="mt-8 divide-y divide-bone/10 border-y border-bone/10">
+                {[
+                  { k: "Duration", v: ex.duration },
+                  { k: "Departs", v: "Your accommodation" },
+                  { k: "Vehicle", v: "Private, air-conditioned" },
+                  { k: "Price", v: "Quote on enquiry" },
+                ].map((r) => (
+                  <div key={r.k} className="flex justify-between gap-6 py-3">
+                    <dt className="mono-note">{r.k}</dt>
+                    <dd className="text-[14px] text-bone">{r.v}</dd>
                   </div>
-                </div>
-                <Link
-                  href="/contact"
-                  className="mt-8 block border border-gold/60 bg-gold/10 py-4 text-center font-mono text-[11px] tracking-[0.3em] text-gold uppercase transition-colors duration-300 hover:bg-gold hover:text-abyss"
-                >
-                  Inquire Now →
-                </Link>
-              </aside>
-            </Reveal>
+                ))}
+              </dl>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* other escapes */}
-      <section data-horizon="55,2,RELATED" className="border-t border-bone/[0.07] bg-abyss py-20 md:py-28">
-        <div className="mx-auto max-w-[1680px] px-6 lg:px-12">
-          <Reveal>
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <h2 className="font-display text-3xl font-light text-bone md:text-4xl">
-                More single-day <span className="italic text-amber">escapes</span>
-              </h2>
-              <AtlasLink href="/excursions" variant="bare">
-                All excursions
-              </AtlasLink>
-            </div>
-          </Reveal>
+      {place && (
+        <section className="mx-auto max-w-[1220px] px-6 py-14 lg:px-12 md:py-16">
+          <p className="mono-note">
+            More about this place —{" "}
+            <Link href={`/places/${place.id}`} className="!text-gold underline underline-offset-4">
+              {place.name} →
+            </Link>
+          </p>
+        </section>
+      )}
 
-          <div className="mt-12 grid gap-px border border-bone/10 bg-bone/10 md:grid-cols-3">
-            {others.map((o, i) => (
-              <Link
-                key={o.id}
-                href={`/excursions/${o.id}`}
-                className="group bg-night p-8 transition-colors duration-500 hover:bg-panel"
-              >
-                <p className="font-mono text-[10px] tracking-[0.3em] text-gold uppercase">
-                  {String(i + 1).padStart(2, "0")} — {o.duration}
-                </p>
-                <h3 className="font-display mt-4 text-xl font-light leading-snug text-bone transition-colors duration-300 group-hover:text-amber">
-                  {o.title}
-                </h3>
-                <p className="mono-note mt-5 transition-colors group-hover:text-gold">
-                  View program →
-                </p>
-              </Link>
+      <section className="border-t border-bone/[0.07] bg-abyss">
+        <div className="mx-auto max-w-[1220px] px-6 py-16 lg:px-12 md:py-20">
+          <h2 className="font-display mb-6 text-[clamp(1.3rem,2.6vw,1.9rem)] font-light text-bone">
+            Other day trips
+          </h2>
+          <Wall>
+            {others.map((e, i) => (
+              <Tile
+                key={e.id}
+                alt={i % 4 === 1 || i % 4 === 2}
+                eyebrow={e.location}
+                title={e.title}
+                href={`/excursions/${e.id}`}
+                image={{ src: e.image, alt: e.title }}
+                blurb={e.blurb}
+                footLeft={e.duration}
+              />
             ))}
-          </div>
+          </Wall>
         </div>
       </section>
     </main>
-  );
-}
-
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-baseline justify-between gap-4">
-      <span className="mono-note shrink-0">{label}</span>
-      <span className="text-right font-mono text-[12px] tracking-[0.14em] text-bone uppercase">
-        {value}
-      </span>
-    </div>
   );
 }

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import Reveal from "@/components/ui/Reveal";
-import Coordinates from "@/components/atlas/Coordinates";
-import AccordionList from "@/components/ui/AccordionList";
-import GrandLog from "@/components/tours/GrandLog";
+import Tile from "@/components/wall/Tile";
+import { Wall, Stack } from "@/components/wall/Wall";
 import {
-  GRAND_TRAVERSE,
+  GRAND_TRAVERSE as GT,
   GRAND_DAYS,
   GRAND_STAYS,
   GRAND_INCLUDED,
@@ -14,411 +11,328 @@ import {
   GRAND_PRACTICAL,
   GRAND_FAQ,
 } from "@/data/grand-traverse";
+import { placesInDay, REGIONS } from "@/data/places";
 import { SITE_URL } from "@/data/site";
 
-const GT = GRAND_TRAVERSE;
-
 export const metadata: Metadata = {
-  title: { absolute: "The Grand Traverse — 12-Day Morocco Tour | Moroccan Mirage" },
-  description:
-    "A private 12-day journey across Morocco: Chefchaouen's blue medina, imperial Fez, the Sahara at Erg Chebbi, the Kasbah Road, Marrakech and Essaouira. Tailor-made by Moroccan Mirage.",
+  title: GT.name,
+  description: GT.subtitle,
   alternates: { canonical: "/tours/the-grand-traverse" },
-  keywords: [
-    "morocco grand tour",
-    "12 day morocco itinerary",
-    "sahara desert tour",
-    "chefchaouen",
-    "fez",
-    "merzouga camp",
-    "marrakech",
-    "essaouira",
-    "private morocco tour",
-  ],
   openGraph: {
-    title: "The Grand Traverse — 12-Day Morocco Tour | Moroccan Mirage",
-    description:
-      "A private 12-day journey across Morocco: Chefchaouen's blue medina, imperial Fez, the Sahara at Erg Chebbi, the Kasbah Road, Marrakech and Essaouira. Tailor-made by Moroccan Mirage.",
-    images: [GT.hero],
-    type: "website",
+    title: `${GT.name} — Moroccan Mirage`,
+    description: GT.subtitle,
+    images: [{ url: GT.hero, alt: GT.name }],
   },
 };
 
-const JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "TouristTrip",
-  name: "The Grand Traverse",
-  description:
-    "A private 12-day, 11-night grand tour of Morocco from Casablanca through Rabat, Chefchaouen, Fez, the Sahara (Erg Chebbi), the Kasbah Road, Marrakech and Essaouira.",
-  url: `${SITE_URL}/tours/the-grand-traverse`,
-  image: `${SITE_URL}${GRAND_TRAVERSE.hero}`,
-  touristType: ["Cultural", "Adventure", "Sightseeing"],
-  provider: {
-    "@type": "TravelAgency",
-    name: "Moroccan Mirage",
-    url: SITE_URL,
-  },
-  itinerary: {
-    "@type": "ItemList",
-    numberOfItems: 12,
-    itemListElement: [
-      { "@type": "City", name: "Rabat" },
-      { "@type": "City", name: "Chefchaouen" },
-      { "@type": "City", name: "Fez" },
-      { "@type": "City", name: "Erfoud" },
-      { "@type": "City", name: "Merzouga" },
-      { "@type": "City", name: "Skoura" },
-      { "@type": "City", name: "Marrakech" },
-      { "@type": "City", name: "Essaouira" },
-      { "@type": "City", name: "Casablanca" },
-    ],
-  },
-  offers: {
-    "@type": "Offer",
-    price: "4800",
-    priceCurrency: "USD",
-    description: "Final price, per person",
-  },
-};
+/** Per-day date, derived from the fixed departure. Day 1 = startDate. */
+function dateFor(dayNo: number) {
+  const [y, m, d] = GT.startDate.split("-").map(Number);
+  return new Date(y, m - 1, d + (dayNo - 1)).toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  });
+}
 
+/**
+ * The signature product, and the only priced one. It is also the only itinerary
+ * with named hotels, meals and fixed dates — so it is the one page where the tile
+ * renders a complete record rather than a partial one.
+ */
 export default function GrandTraversePage() {
+  const places = new Map<string, string>();
+  for (const d of GRAND_DAYS) {
+    for (const p of placesInDay(d.title, d.route, d.highlights)) places.set(p.id, p.name);
+  }
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    name: GT.name,
+    description: GT.subtitle,
+    url: `${SITE_URL}/tours/the-grand-traverse`,
+    offers: {
+      "@type": "Offer",
+      price: String(GT.priceFrom),
+      priceCurrency: GT.currency,
+      description: "Final price, per person",
+      availabilityStarts: GT.startDate,
+      validThrough: "2026-08-31",
+    },
+    itinerary: {
+      "@type": "ItemList",
+      numberOfItems: GRAND_DAYS.length,
+      itemListElement: GRAND_DAYS.map((d) => ({
+        "@type": "ListItem",
+        position: d.day,
+        name: d.title,
+      })),
+    },
+    provider: { "@type": "TravelAgency", name: "Moroccan Mirage", url: SITE_URL },
+  };
+
   return (
     <main>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* ── hors-série opener ── */}
-      <section
-        data-horizon="76,0,PLATE HORS-SÉRIE"
-        className="relative flex min-h-[94svh] items-end overflow-hidden bg-abyss"
-      >
-        <Image
-          src={GT.hero}
-          alt="The route of the Grand Traverse — Atlas ridgelines dissolving toward the Sahara at dusk"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-night/75 via-night/25 to-night" />
-        <div
-          aria-hidden
-          className="corner-ticks pointer-events-none absolute inset-5 hidden border border-bone/10 md:block"
-        />
+      <section className="mx-auto max-w-[1220px] px-6 pt-28 pb-12 lg:px-12 md:pt-36">
+        <nav className="mono-note mb-7">
+          <Link href="/tours" className="hover:text-gold">
+            Itineraries
+          </Link>
+          <span className="text-faint"> / Signature</span>
+        </nav>
 
-        <div className="absolute right-8 top-[100px] md:right-14">
-          <Coordinates value="ONE ROUTE — THE WHOLE KINGDOM" />
-        </div>
+        <p className="tile__eyebrow !text-[10.5px] !tracking-[0.30em]">
+          <span aria-hidden className="tile__star">
+            ✦
+          </span>
+          Signature · fixed departure · {GT.style}
+        </p>
+        <h1 className="font-display mt-5 max-w-[14ch] text-[clamp(2.3rem,5.6vw,4rem)] leading-[1.02] font-light text-bone">
+          {GT.name}
+        </h1>
+        <p className="mt-6 max-w-[58ch] text-[17px] leading-[1.8] text-muted">{GT.subtitle}</p>
 
-        <div className="relative z-10 mx-auto w-full max-w-[1680px] px-6 pb-14 pt-44 lg:px-12">
-          <Reveal>
-            <p className="plate-label mb-6">Plate Hors-Série — The Signature Expedition</p>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <h1 className="font-display max-w-5xl text-[clamp(2.8rem,7vw,6.8rem)] font-light leading-[0.98] tracking-[-0.01em] text-bone">
-              The Grand <span className="italic text-amber">Traverse</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={0.16}>
-            <p className="mt-7 max-w-2xl text-[15.5px] leading-relaxed text-bone-dim">
-              {GT.subtitle}
-            </p>
-          </Reveal>
-          <Reveal delay={0.22}>
-            <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-4">
-              <Stat label="Duration" value={`${GT.days}D / ${GT.nights}N`} />
-              <Stat label="Route" value={`${GT.start} ⟶ ${GT.end}`} />
-              <Stat label="Distance" value={`~${GT.distanceMi.toLocaleString("en-US")} mi`} />
-              <Stat label="Stays" value={`${GT.stays} properties`} />
-              <Stat label="Style" value={GT.style} />
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ── the route, read aloud — pin marquee ── */}
-      <div className="overflow-hidden border-y border-bone/[0.07] bg-abyss py-4">
-        <div className="animate-marquee flex w-max items-center">
-          {[0, 1].map((copy) => (
-            <div key={copy} aria-hidden={copy === 1} className="flex items-center">
-              {GT.mapPins.map((pin, i) => (
-                <span
-                  key={`${copy}-${i}`}
-                  className="flex items-center font-mono text-[10.5px] tracking-[0.3em] text-muted uppercase"
-                >
-                  <span className="px-5">{pin}</span>
-                  <span className="text-gold/60">✦</span>
-                </span>
-              ))}
+        <dl className="mt-10 grid gap-px border border-gold bg-gold sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { k: "Dates", v: GT.dates },
+            { k: "Duration", v: `${GT.days} days / ${GT.nights} nights` },
+            { k: "Route", v: `${GT.start} → ${GT.end} · ${GT.distanceMi} mi` },
+            { k: "Guides", v: "Licensed, in Fez & Marrakech" },
+          ].map((f) => (
+            <div key={f.k} className="bg-panel px-6 py-5">
+              <dt className="mono-note">{f.k}</dt>
+              <dd className="mt-2 text-[15px] leading-snug text-bone">{f.v}</dd>
             </div>
           ))}
-        </div>
-      </div>
+        </dl>
 
-      {/* ── the idea of the route ── */}
-      <section data-horizon="42,-2,THE IDEA" className="bg-night py-20 md:py-28">
-        <div className="mx-auto grid max-w-[1680px] gap-14 px-6 lg:grid-cols-[1.4fr_1fr] lg:gap-24 lg:px-12">
-          <div>
-            <Reveal>
-              <p className="plate-label mb-8">One journey — every Morocco</p>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <p className="font-display text-2xl font-light leading-[1.5] text-bone-dim md:text-[1.8rem]">
-                Down the spine of the kingdom in twelve days: the Atlantic capitals, the indigo
-                Rif, the medieval labyrinth of Fez, a night among the dunes of Erg Chebbi, the
-                Road of a Thousand Kasbahs, red Marrakech and the sea wind of Essaouira.
+        {/* The only price on the site */}
+        <div className="mt-px border border-gold bg-panel-2 p-7 md:p-9">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="mono-note">Price</p>
+              <p className="font-display mt-2 text-[clamp(2rem,4.5vw,3rem)] leading-none text-amber">
+                ${GT.priceFrom.toLocaleString("en-US")}
               </p>
-            </Reveal>
-            <Reveal delay={0.14}>
-              <ul className="mt-12 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-                {GT.marquee.map((h) => (
-                  <li key={h} className="flex items-start gap-3 text-[13.5px] leading-relaxed text-muted">
-                    <span aria-hidden className="mt-[7px] h-[5px] w-[5px] shrink-0 rotate-45 bg-gold" />
-                    {h}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
-
-          <Reveal delay={0.1}>
-            <dl className="space-y-6 border-l border-bone/10 pl-8 lg:pl-10">
-              <Fact term="Regions" desc={GT.regions.join(" · ")} />
-              <Fact term="Difficulty" desc={GT.difficulty} />
-              <Fact term="Ideal for" desc={GT.idealFor} />
-              <Fact term="Best seasons" desc={GT.seasonsCopy} />
-            </dl>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ── expedition log + manifest rail ── */}
-      <section data-horizon="46,2,EXPEDITION LOG" className="border-t border-bone/[0.07] bg-night py-20 md:py-28">
-        <div className="mx-auto grid max-w-[1680px] gap-16 px-6 lg:grid-cols-[1.5fr_1fr] lg:gap-20 lg:px-12">
-          <div>
-            <Reveal>
-              <div className="mb-14 flex items-center gap-4">
-                <span className="plate-label">The Expedition Log</span>
-                <span className="rule-gold w-16" />
-                <span className="mono-note">Twelve entries</span>
-              </div>
-            </Reveal>
-            <GrandLog days={GRAND_DAYS} startDate={GT.startDate} />
-          </div>
-
-          <div className="space-y-10 lg:sticky lg:top-28 lg:self-start">
-            <Reveal>
-              <aside className="corner-ticks border border-bone/15 bg-panel p-7 md:p-9">
-                <p className="plate-label">Expedition Manifest</p>
-                <div className="mt-8 space-y-6">
-                  <ManifestRow label="Route" value={`${GT.start} ⟶ ${GT.end} — closed loop`} />
-                  <ManifestRow label="Duration" value={`${GT.days} Days / ${GT.nights} Nights`} />
-                  <ManifestRow label="Dates" value={GT.dates} />
-                  <ManifestRow label="Style" value={GT.style} />
-                  <ManifestRow label="Guides" value="Local experts in Fez & Marrakech" />
-                  <div className="border-t border-dashed border-bone/20 pt-6">
-                    <div className="flex items-baseline justify-between">
-                      <span className="mono-note">Price</span>
-                      <span className="font-display text-xl italic text-amber">
-                        ${GT.priceFrom.toLocaleString("en-US")}
-                      </span>
-                    </div>
-                    <p className="mono-note mt-2 !text-[9px]">
-                      {GT.priceNote}
-                    </p>
-                    <p className="mono-note mt-1 !text-[9px] !text-amber">
-                      Quote valid until {GT.quotation.validBefore}
-                    </p>
-                  </div>
-
-                  {/* Notes for Quotation — Odynovo-style validity & pricing caveats */}
-                  <div className="border-t border-dashed border-bone/20 pt-6">
-                    <p className="plate-label">Notes for Quotation</p>
-                    <ul className="mt-5 space-y-3">
-                      <li className="flex items-start gap-3 text-[12.5px] leading-[1.7] text-bone-dim">
-                        <span aria-hidden className="mt-[7px] h-[5px] w-[5px] shrink-0 rotate-45 bg-gold" />
-                        <span>
-                          <span className="text-bone">Payment — </span>
-                          {GT.quotation.payment}
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-3 text-[12.5px] leading-[1.7] text-bone-dim">
-                        <span aria-hidden className="mt-[7px] h-[5px] w-[5px] shrink-0 rotate-45 bg-gold" />
-                        <span>
-                          This offer is valid before{" "}
-                          <span className="text-bone">{GT.quotation.validBefore}</span>. Prices may
-                          change after this date. We recommend you book early to secure the best
-                          price.
-                        </span>
-                      </li>
-                      {GT.quotation.notes.map((note) => (
-                        <li
-                          key={note}
-                          className="flex items-start gap-3 text-[12.5px] leading-[1.7] text-muted"
-                        >
-                          <span aria-hidden className="mt-[7px] h-[5px] w-[5px] shrink-0 rotate-45 border border-faint" />
-                          <span>{note}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-                <Link
-                  href="/contact"
-                  className="mt-9 block border border-gold/60 bg-gold/10 py-4 text-center font-mono text-[11px] tracking-[0.3em] text-gold uppercase transition-colors duration-300 hover:bg-gold hover:text-abyss"
-                >
-                  Inquire Now →
-                </Link>
-                <p className="mono-note mt-5 text-center !text-[9px]">
-                  No payment required — our concierge responds within 24 hours
-                </p>
-              </aside>
-            </Reveal>
-
-            <Reveal delay={0.08}>
-              <div className="border border-bone/10 p-7 md:p-9">
-                <p className="plate-label">Provisions</p>
-                <ul className="mt-6 space-y-3">
-                  {GRAND_INCLUDED.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-[14px] text-bone-dim">
-                      <span aria-hidden className="mt-[7px] h-[6px] w-[6px] shrink-0 rotate-45 bg-gold" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <p className="plate-label mt-9 !text-clay">Not Included</p>
-                <ul className="mt-5 space-y-3">
-                  {GRAND_EXCLUDED.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-[14px] text-muted">
-                      <span aria-hidden className="mt-[7px] h-[6px] w-[6px] shrink-0 rotate-45 border border-faint" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ── ledger of stays ── */}
-      <section data-horizon="50,-2,LEDGER OF STAYS" className="border-t border-bone/[0.07] bg-abyss py-20 md:py-28">
-        <div className="mx-auto max-w-[1680px] px-6 lg:px-12">
-          <Reveal>
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <h2 className="font-display text-3xl font-light text-bone md:text-4xl">
-                Where you&apos;ll <span className="italic text-amber">stay</span>
-              </h2>
-              <p className="mono-note">{GT.stays} properties — {GT.nights} nights</p>
+              <p className="mono-note mt-3 !normal-case !tracking-[0.06em]">{GT.priceNote}</p>
+              <p className="mono-note mt-1 !text-amber">
+                Quote valid until {GT.quotation.validBefore}
+              </p>
             </div>
-          </Reveal>
+            <Link href="/contact" className="nav-cta !ml-0 !px-8 !py-4">
+              Reserve a place
+            </Link>
+          </div>
 
-          <div className="mt-12">
-            {GRAND_STAYS.map((s, i) => (
-              <Reveal key={`${s.city}-${s.property}`} delay={i * 0.03}>
-                <div className="border-t border-bone/10 py-6 last:border-b md:py-7">
-                  <div className="flex items-baseline">
-                    <span className="font-mono w-10 shrink-0 text-[10.5px] tracking-[0.3em] text-gold">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="text-[15px] text-bone">{s.city}</span>
-                    <span className="leader" aria-hidden />
-                    <span className="mono-note shrink-0">
-                      {s.nights} {s.nights === 1 ? "night" : "nights"}
-                    </span>
-                  </div>
-                  <div className="mt-2 pl-10">
-                    <p className="font-display text-lg font-light italic text-amber">{s.property}</p>
-                    <p className="mt-1 text-[13.5px] text-muted">{s.blurb}</p>
-                  </div>
-                </div>
-              </Reveal>
+          <div className="mt-8 border-t border-dashed border-bone/20 pt-6">
+            <p className="plate-label">Notes for quotation</p>
+            <ul className="mt-5 space-y-3">
+              <li className="flex items-start gap-3 text-[13.5px] leading-[1.7] text-bone-dim">
+                <span aria-hidden className="mt-[7px] h-[5px] w-[5px] shrink-0 rotate-45 bg-gold" />
+                <span>
+                  <span className="text-bone">Payment — </span>
+                  {GT.quotation.payment}
+                </span>
+              </li>
+              <li className="flex items-start gap-3 text-[13.5px] leading-[1.7] text-bone-dim">
+                <span aria-hidden className="mt-[7px] h-[5px] w-[5px] shrink-0 rotate-45 bg-gold" />
+                <span>
+                  This offer is valid before{" "}
+                  <span className="text-bone">{GT.quotation.validBefore}</span>. Prices may change
+                  after this date. We recommend you book early to secure the best price.
+                </span>
+              </li>
+              {GT.quotation.notes.map((n) => (
+                <li key={n} className="flex items-start gap-3 text-[13.5px] leading-[1.7] text-muted">
+                  <span aria-hidden className="mt-[7px] h-[5px] w-[5px] shrink-0 rotate-45 border border-faint" />
+                  <span>{n}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* The days — a complete record */}
+      <section className="mx-auto max-w-[1220px] px-6 pb-20 lg:px-12 md:pb-24">
+        <h2 className="font-display mb-6 text-[clamp(1.4rem,2.8vw,2rem)] font-light text-bone">
+          Day by day
+        </h2>
+        <Stack>
+          {GRAND_DAYS.map((d, i) => (
+            <Tile
+              key={d.day}
+              wide
+              alt={i % 2 === 1}
+              priority={i === 0}
+              eyebrow={`Day ${String(d.day).padStart(2, "0")} · ${dateFor(d.day)}`}
+              title={d.title}
+              image={d.image ?? { src: GT.hero, alt: d.title }}
+              placeholder
+              blurb={d.body}
+              lines={[
+                { label: "Drive", value: d.drive, note: "unverified" },
+                {
+                  label: "Night",
+                  value: d.overnight ? `${d.overnight.property}, ${d.overnight.city}` : "final night — departure",
+                  missing: !d.overnight,
+                },
+                { label: "Meals", value: d.meals },
+              ]}
+              chips={d.highlights}
+            />
+          ))}
+        </Stack>
+      </section>
+
+      {/* Stays */}
+      <section className="border-t border-bone/[0.07] bg-abyss">
+        <div className="mx-auto max-w-[1220px] px-6 py-16 lg:px-12 md:py-20">
+          <h2 className="font-display mb-6 text-[clamp(1.3rem,2.6vw,1.9rem)] font-light text-bone">
+            Where you sleep
+          </h2>
+          <div className="grid gap-px border border-gold bg-gold sm:grid-cols-2 lg:grid-cols-3">
+            {GRAND_STAYS.map((s) => (
+              <div key={`${s.city}-${s.property}`} className="bg-panel p-6">
+                <p className="mono-note !text-amber">
+                  {s.city} · {s.nights} {s.nights === 1 ? "night" : "nights"}
+                </p>
+                <p className="font-display mt-3 text-[1.15rem] font-light text-bone">{s.property}</p>
+                <p className="mt-2 text-[13.5px] leading-[1.65] text-muted">{s.blurb}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── good to know + faq ── */}
-      <section data-horizon="55,2,FIELD NOTES" className="border-t border-bone/[0.07] bg-night py-20 md:py-28">
-        <div className="mx-auto grid max-w-[1680px] gap-16 px-6 lg:grid-cols-2 lg:gap-24 lg:px-12">
-          <div>
-            <Reveal>
-              <p className="plate-label mb-10">Good to Know</p>
-            </Reveal>
-            <Reveal delay={0.06}>
-              <AccordionList
-                items={GRAND_PRACTICAL.map((p) => ({ title: p.label, body: p.value }))}
-              />
-            </Reveal>
+      {/* Places */}
+      {places.size > 0 && (
+        <section className="mx-auto max-w-[1220px] px-6 py-14 lg:px-12 md:py-16">
+          <h2 className="font-display mb-5 text-[clamp(1.3rem,2.6vw,1.9rem)] font-light text-bone">
+            Places on this route
+          </h2>
+          <ul className="flex flex-wrap gap-2">
+            {[...places.entries()].map(([id, name]) => (
+              <li key={id}>
+                <Link href={`/places/${id}`} className="tile__chip hover:!border-gold">
+                  {name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Included / excluded */}
+      <section className="mx-auto max-w-[1220px] px-6 pb-16 lg:px-12 md:pb-20">
+        <div className="grid gap-px border border-gold bg-gold md:grid-cols-2">
+          <div className="bg-panel p-7 md:p-9">
+            <p className="plate-label">Included</p>
+            <ul className="mt-6 space-y-3">
+              {GRAND_INCLUDED.map((x) => (
+                <li key={x} className="flex items-start gap-3 text-[14.5px] leading-[1.7] text-bone-dim">
+                  <span aria-hidden className="mt-[7px] h-[5px] w-[5px] shrink-0 rotate-45 bg-gold" />
+                  <span>{x}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div>
-            <Reveal>
-              <p className="plate-label mb-10">Questions, Answered</p>
-            </Reveal>
-            <Reveal delay={0.06}>
-              <AccordionList items={GRAND_FAQ.map((f) => ({ title: f.q, body: f.a }))} />
-            </Reveal>
+          <div className="bg-panel-2 p-7 md:p-9">
+            <p className="plate-label !text-clay">Not included</p>
+            <ul className="mt-6 space-y-3">
+              {GRAND_EXCLUDED.map((x) => (
+                <li key={x} className="flex items-start gap-3 text-[14.5px] leading-[1.7] text-muted">
+                  <span aria-hidden className="mt-[7px] h-[5px] w-[5px] shrink-0 rotate-45 border border-faint" />
+                  <span>{x}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* ── closing ── */}
-      <section data-horizon="60,0,BSLAMA" className="border-t border-bone/[0.07] bg-abyss py-24 md:py-32">
-        <div className="mx-auto max-w-[1680px] px-6 text-center lg:px-12">
-          <Reveal>
-            <p className="plate-label mb-8">The whole kingdom — one journey</p>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <h2 className="font-display mx-auto max-w-4xl text-[clamp(2.2rem,5vw,4.6rem)] font-light leading-[1.06] text-bone">
-              Twelve days. <span className="italic text-amber">Every</span> Morocco.
-            </h2>
-          </Reveal>
-          <Reveal delay={0.16}>
-            <div className="mt-12 flex flex-wrap items-center justify-center gap-5">
-              <Link
-                href="/contact"
-                className="border border-gold/60 bg-gold/10 px-10 py-4 font-mono text-[11px] tracking-[0.3em] text-gold uppercase transition-colors duration-300 hover:bg-gold hover:text-abyss"
-              >
-                Begin the Traverse →
-              </Link>
-              <Link
-                href="/customize"
-                className="border border-bone/20 px-10 py-4 font-mono text-[11px] tracking-[0.3em] text-bone-dim uppercase transition-colors duration-300 hover:border-bone/50 hover:text-bone"
-              >
-                Customize this route
-              </Link>
+      {/* Practical + FAQ */}
+      <section className="border-t border-bone/[0.07] bg-abyss">
+        <div className="mx-auto max-w-[1220px] px-6 py-16 lg:px-12 md:py-20">
+          <div className="grid gap-14 lg:grid-cols-2">
+            <div>
+              <h2 className="font-display mb-6 text-[clamp(1.3rem,2.6vw,1.9rem)] font-light text-bone">
+                Practical
+              </h2>
+              <dl className="divide-y divide-bone/10 border-y border-bone/10">
+                {GRAND_PRACTICAL.map((p) => (
+                  <div key={p.label} className="flex flex-wrap gap-x-8 gap-y-1 py-4">
+                    <dt className="mono-note w-[12ch] shrink-0">{p.label}</dt>
+                    <dd className="flex-1 text-[14.5px] leading-[1.7] text-muted">{p.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mono-note mt-6 !normal-case !tracking-[0.06em] text-faint">
+                Best seasons — {GT.bestSeasons}. {GT.seasonsCopy}
+              </p>
             </div>
-          </Reveal>
+
+            <div>
+              <h2 className="font-display mb-6 text-[clamp(1.3rem,2.6vw,1.9rem)] font-light text-bone">
+                Questions
+              </h2>
+              <dl className="divide-y divide-bone/10 border-y border-bone/10">
+                {GRAND_FAQ.map((f) => (
+                  <div key={f.q} className="py-5">
+                    <dt className="font-display text-[1.05rem] font-light text-bone">{f.q}</dt>
+                    <dd className="mt-2 text-[14.5px] leading-[1.75] text-muted">{f.a}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
         </div>
+      </section>
+
+      {/* Close */}
+      <section className="mx-auto max-w-[1220px] px-6 py-20 lg:px-12 md:py-24">
+        <Wall>
+          <Tile
+            wide
+            eyebrow="Reserve"
+            title="Twelve days, one driver, a fixed price"
+            href="/contact"
+            image={{ src: GT.hero, alt: GT.name }}
+            placeholder
+            lines={[
+              { label: "Departs", value: GT.dates },
+              { label: "Deposit", value: "30% by bank transfer" },
+            ]}
+            footLeft="Reply within 24 hours"
+            price={`$${GT.priceFrom.toLocaleString("en-US")} per person · final`}
+          />
+          <Tile
+            alt
+            eyebrow="Not these dates?"
+            title="Build the same route privately"
+            href="/customize"
+            image={{ src: "/generated/gt-erg-chebbi.jpg", alt: "Erg Chebbi at dusk" }}
+            placeholder
+            blurb="The Grand Traverse runs to a fixed departure. The same route can be built privately on your own dates and quoted to your group."
+            footLeft="Quote on enquiry"
+          />
+          <Tile
+            eyebrow="Regions crossed"
+            title="Coast, imperial cities, Sahara & Atlas"
+            href="/places"
+            image={{ src: "/generated/gt-todgha.jpg", alt: "The Todra Gorge" }}
+            placeholder
+            blurb={Object.values(REGIONS).join(" · ")}
+            footLeft="See every place"
+          />
+        </Wall>
       </section>
     </main>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <p className="mono-note">{label}</p>
-      <p className="mt-1 font-mono text-[13px] tracking-[0.18em] text-gold uppercase">{value}</p>
-    </div>
-  );
-}
-
-function Fact({ term, desc }: { term: string; desc: string }) {
-  return (
-    <div>
-      <dt className="mono-note">{term}</dt>
-      <dd className="mt-2 text-[14px] leading-relaxed text-bone-dim">{desc}</dd>
-    </div>
-  );
-}
-
-function ManifestRow({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <p className="mono-note mb-1">{label}</p>
-      <p className="font-mono text-[13px] tracking-wider text-bone">{value}</p>
-    </div>
   );
 }
