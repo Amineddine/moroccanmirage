@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Pair, Plane, Eyebrow, PlaneTitle, Blurb, Ledger, Opening } from "@/components/plane/Plane";
-import { CoverageMeter } from "@/components/wall/Wall";
+import { CoverageMeter } from "@/components/plane/CoverageMeter";
 import { homepagePlaces, coverage, REGIONS, GRAND_TRAVERSE, CITY_META } from "@/lib/catalogue";
 import { TOURS, CITY_IDS } from "@/data/tours";
 import { EXCURSIONS } from "@/data/excursions";

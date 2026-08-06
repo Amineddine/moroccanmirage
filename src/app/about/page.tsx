@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Plane, Eyebrow, PlaneTitle, Blurb, Ledger, Opening } from "@/components/plane/Plane";
-import { CoverageMeter } from "@/components/wall/Wall";
+import { CoverageMeter } from "@/components/plane/CoverageMeter";
 import { coverage } from "@/lib/catalogue";
 import { BRAND, SITE_URL } from "@/data/site";
 import { GRAND_TRAVERSE } from "@/data/grand-traverse";

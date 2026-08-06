@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Pair, Plane, Eyebrow, PlaneTitle, Blurb, Ledger } from "@/components/plane/Plane";
-import { CoverageMeter } from "@/components/wall/Wall";
+import { CoverageMeter } from "@/components/plane/CoverageMeter";
 import { placesByReach, coverage, REGIONS } from "@/lib/catalogue";
 import type { RegionId } from "@/data/places";
 

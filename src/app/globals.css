@@ -352,18 +352,9 @@ body {
   .awaiting p { margin: 0; font-size: 14.5px; line-height: 1.65; color: var(--color-muted); }
 
   @media (max-width: 900px) {
-    .foot-grid { grid-template-columns: repeat(2, 1fr); }
-    .foot-cell--wide { grid-column: span 2; }
-  }
-  @media (max-width: 760px) {
-    .wall { grid-template-columns: repeat(2, 1fr); }
-    .tile--wide { grid-column: span 2; flex-direction: column; aspect-ratio: 1 / 1; }
-    .tile--wide .tile__plate { clip-path: url(#mm-arch); }
   }
   @media (max-width: 520px) {
     .nav-grid, .nav-grid--m { grid-template-columns: 1fr; }
-    .foot-grid { grid-template-columns: 1fr; }
-    .foot-cell--wide { grid-column: span 1; }
   }
 
   /* mono uppercase plate label — "PLATE 01 · SERVICES" */
@@ -642,4 +633,13 @@ select.field option { background: var(--color-panel); color: var(--color-bone); 
     .flow { grid-template-columns: 1fr; }
     .flow__side { position: static; order: -1; }
   }
+}
+
+@layer components {
+  .flow__form select {
+    font-family: var(--font-instrument), sans-serif; font-size: 15px; letter-spacing: 0;
+    text-transform: none; color: var(--color-bone); background: var(--color-panel);
+    border: 1px solid var(--bone-line); padding: 12px 14px; width: 100%;
+  }
+  .flow__form select:focus { outline: 2px solid var(--color-gold); outline-offset: -1px; }
 }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BRAND } from "@/data/site";
 import { CITY_META, CITY_IDS } from "@/data/tours";
 import { coverage } from "@/lib/catalogue";
-import { CoverageMeter } from "@/components/wall/Wall";
+import { CoverageMeter } from "@/components/plane/CoverageMeter";
 
 /**
  * The footer is the last plane of the page — the same cream field, the same type
