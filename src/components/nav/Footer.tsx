@@ -1,94 +1,110 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BRAND, FOOTER } from "@/data/site";
-import BackToTop from "./BackToTop";
+import { BRAND } from "@/data/site";
+import { CITY_META, CITY_IDS } from "@/data/tours";
+import { coverage } from "@/lib/catalogue";
+import { CoverageMeter } from "@/components/wall/Wall";
 
+/**
+ * The footer is the last cell of the wall, not a separate slab: the same gold
+ * hairline grout, the same cream cells. It carries the coverage meter, because
+ * the honest state of the catalogue belongs on every page rather than only where
+ * it flatters us.
+ */
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-bone/[0.07] bg-abyss">
-      <div className="mx-auto max-w-[1680px] px-6 pt-20 pb-10 lg:px-12">
-        <div className="grid gap-14 md:grid-cols-[1.4fr_1fr_1fr_auto]">
-          {/* brand + about */}
-          <div>
-            <div className="flex items-center gap-3">
-              <Image
-                src={BRAND.logo}
-                alt="Moroccan Mirage"
-                width={44}
-                height={44}
-                className="h-11 w-11 object-contain"
-              />
-              <div className="leading-none">
-                <p className="font-display text-lg text-bone">Moroccan Mirage</p>
-                <p className="mono-note mt-1 !text-[8.5px] !tracking-[0.4em]">{BRAND.est} — {BRAND.city}</p>
-              </div>
-            </div>
-            <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-muted">
-              {FOOTER.about}
+    <footer className="border-t border-gold/30 bg-abyss">
+      <div className="mx-auto max-w-[1220px] px-6 py-16 lg:px-12 md:py-20">
+        <CoverageMeter metrics={coverage()} />
+
+        <div className="foot-grid">
+          <div className="foot-cell foot-cell--wide">
+            <Image
+              src="/moroccan mirage new logoo.png"
+              alt="Moroccan Mirage"
+              width={168}
+              height={112}
+              className="h-14 w-auto object-contain"
+            />
+            <p className="mt-5 max-w-[36ch] text-[14.5px] leading-[1.75] text-muted">
+              Private, chauffeured travel across Morocco. Twenty-three itineraries built day by
+              day, from the Sahara to the imperial cities.
+            </p>
+            <p className="mono-note mt-6">
+              {BRAND.city} · {BRAND.est}
             </p>
           </div>
 
-          {/* contact */}
-          <div>
-            <p className="plate-label mb-6">Contact</p>
-            <ul className="space-y-3 text-[15px]">
+          <div className="foot-cell">
+            <p className="plate-label">Start here</p>
+            <ul className="foot-list">
               <li>
-                <a href={BRAND.phoneHref} className="text-bone-dim transition-colors hover:text-gold">
-                  {BRAND.phone}
-                </a>
+                <Link href="/places">Every place</Link>
               </li>
               <li>
-                <a href={`mailto:${BRAND.email}`} className="text-bone-dim transition-colors hover:text-gold">
-                  {BRAND.email}
-                </a>
+                <Link href="/tours">All itineraries</Link>
               </li>
-              <li className="text-muted">{BRAND.city}</li>
+              <li>
+                <Link href="/tours/the-grand-traverse">The Grand Traverse</Link>
+              </li>
+              <li>
+                <Link href="/excursions">Day trips</Link>
+              </li>
             </ul>
           </div>
 
-          {/* nav */}
-          <div>
-            <p className="plate-label mb-6">Navigate</p>
-            <ul className="space-y-3 text-[15px]">
-              {FOOTER.nav.map((l) => (
-                <li key={l.label}>
-                  <Link href={l.href} className="text-bone-dim transition-colors hover:text-gold">
-                    {l.label}
-                  </Link>
+          <div className="foot-cell">
+            <p className="plate-label">Departure cities</p>
+            <ul className="foot-list">
+              {CITY_IDS.map((id) => (
+                <li key={id}>
+                  <Link href={`/tours/${id}`}>{CITY_META[id].name}</Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          <BackToTop />
-        </div>
-
-        {/* giant brand mark — slow marquee so the full name always reads */}
-        <div className="mt-20 select-none overflow-hidden" aria-hidden>
-          <div className="animate-marquee flex w-max">
-            {[0, 1].map((copy) => (
-              <p
-                key={copy}
-                className="text-outline font-brand whitespace-nowrap text-[clamp(2.6rem,9.5vw,10rem)] leading-none tracking-[0.08em]"
-              >
-                MOROCCAN MIRAGE&nbsp;✦&nbsp;MOROCCAN MIRAGE&nbsp;✦&nbsp;
-              </p>
-            ))}
+          <div className="foot-cell">
+            <p className="plate-label">Talk to us</p>
+            <ul className="foot-list">
+              <li>
+                <a href={BRAND.phoneHref}>{BRAND.phone}</a>
+              </li>
+              <li>
+                <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+              </li>
+              <li>
+                <Link href="/about">About us</Link>
+              </li>
+              <li>
+                <Link href="/contact">Enquire</Link>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-bone/[0.07] pt-8 sm:flex-row">
-          <p className="mono-note">© {year} Moroccan Mirage. All rights reserved.</p>
-          <ul className="flex gap-8">
-            {FOOTER.legal.map((l) => (
-              <li key={l.label}>
-                <Link href={l.href} className="mono-note transition-colors hover:text-gold">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
+        <div className="mt-12 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 border-t border-bone/10 pt-6">
+          <p className="mono-note">
+            © {year} {BRAND.name}
+          </p>
+          <ul className="flex flex-wrap gap-x-7 gap-y-2">
+            <li>
+              <Link href="/privacy" className="mono-note hover:!text-gold">
+                Privacy
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms" className="mono-note hover:!text-gold">
+                Terms
+              </Link>
+            </li>
+            <li>
+              <Link href="/about#booking" className="mono-note hover:!text-gold">
+                Booking &amp; payment
+              </Link>
+            </li>
           </ul>
         </div>
       </div>
