@@ -73,13 +73,19 @@ body {
        · no line clamping — if a blurb does not fit, the copy gets edited
      Type scales with cqi against the plane, never vw against the window. */
 
-  .pair { display: block; }
+  .pair {
+    display: block;
+    container-type: inline-size;
+    container-name: pair;
+    background: var(--color-panel);
+  }
+  .pair--alt { background: var(--color-panel-2); }
   .pair + .pair { border-top: 1px solid var(--bone-line); }
 
   .plane {
     container-type: inline-size;
     container-name: plane;
-    background: var(--color-panel);
+    background: transparent;
     color: var(--color-bone);
     padding: clamp(48px, 7cqi, 110px) clamp(24px, 6cqi, 96px) clamp(38px, 5cqi, 80px);
     display: flex;
@@ -87,6 +93,7 @@ body {
     gap: clamp(18px, 2.4cqi, 34px);
   }
   .plane--alt { background: var(--color-panel-2); }
+  .pair > .plane { padding-bottom: clamp(26px, 3.4cqi, 54px); }
   .plane--ink { background: var(--color-abyss); }
 
   .plane__eyebrow {
@@ -173,7 +180,11 @@ body {
   }
 
   /* the opening — full width, own ratio, uncropped, no mask */
-  .opening { position: relative; display: block; background: var(--color-panel-2); margin: 0; overflow: hidden; }
+  .opening {
+    position: relative; display: block; overflow: hidden;
+    background: var(--color-panel-2);
+    margin: 0 clamp(24px, 6cqi, 96px) clamp(30px, 4.4cqi, 76px);
+  }
   .opening__img { display: block; width: 100%; height: auto; }
   .opening__flag {
     position: absolute; left: 0; bottom: 0; z-index: 2;
@@ -185,12 +196,12 @@ body {
   .opening__cap {
     font-family: var(--font-plex-mono), monospace;
     font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--color-muted); background: var(--color-panel);
-    padding: 13px clamp(24px, 6cqi, 96px); margin: 0;
+    color: var(--color-muted); background: transparent;
+    padding: 0 clamp(24px, 6cqi, 96px) clamp(34px, 4.6cqi, 78px); margin: -14px 0 0;
   }
 
   /* the hero — one full-bleed statement, then you scroll into everything else */
-  .hero { position: relative; display: grid; min-height: 88svh; container-type: inline-size; }
+  .hero { position: relative; display: grid; min-height: 100svh; container-type: inline-size; }
   .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .hero__scrim {
     position: absolute; inset: 0;
@@ -222,7 +233,7 @@ body {
   }
 
   /* ── the single motion gesture ── */
-  .reveal { width: 92%; margin-inline: auto; transition: width 760ms cubic-bezier(.22,1,.36,1); }
+  .reveal { width: 94%; margin-inline: auto; transition: width 760ms cubic-bezier(.22,1,.36,1); }
   .reveal.is-open { width: 100%; }
   .rise { opacity: 0; transform: translateY(16px); transition: opacity 640ms ease, transform 640ms cubic-bezier(.22,1,.36,1); }
   .rise.is-open { opacity: 1; transform: none; }
@@ -278,7 +289,44 @@ body {
   .section-rule { height: 1px; background: var(--bone-line); border: 0; margin: 0; }
   .listing { margin: 0; padding: 0; list-style: none; }
 
-  /* ── navigation — the wall extending downward ── */
+  /* ── navigation ──
+     Before scroll the bar sits over photography, so it carries its own scrim:
+     cream type on a top-down gradient clears AA against the brightest hero we
+     have. After scroll it becomes the solid bar. Both states cross-fade. */
+  .navbar { position: fixed; inset-inline: 0; top: 0; z-index: 80; transition: background-color .45s ease, border-color .45s ease; }
+  .navbar::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(18,14,9,.62) 0%, rgba(18,14,9,.34) 55%, rgba(18,14,9,0) 100%);
+    opacity: 1; transition: opacity .45s ease;
+  }
+  .navbar--solid::before { opacity: 0; }
+  .navbar--solid { background: rgba(244,237,221,.96); border-bottom: 1px solid var(--gold-line); backdrop-filter: blur(8px); }
+  .navbar__inner { position: relative; z-index: 1; }
+  .navbar__logo { height: clamp(56px, 5.2vw, 82px); width: auto; display: block; transition: height .45s ease; }
+  .navbar--solid .navbar__logo { height: clamp(48px, 4.2vw, 66px); }
+
+  .nav-link {
+    font-family: var(--font-plex-mono), monospace;
+    font-size: 11px; letter-spacing: .24em; text-transform: uppercase;
+    color: #F4EDDD; padding: 10px 14px; background: none; border: 0; cursor: pointer;
+    text-shadow: 0 1px 12px rgba(0,0,0,.55); transition: color .3s ease;
+  }
+  .nav-link:hover, .nav-link--on { color: #E7C579; }
+  .navbar--solid .nav-link { color: var(--color-bone-dim); text-shadow: none; }
+  .navbar--solid .nav-link:hover, .navbar--solid .nav-link--on { color: var(--color-gold); }
+
+  .nav-cta {
+    font-family: var(--font-plex-mono), monospace;
+    font-size: 11px; letter-spacing: .24em; text-transform: uppercase;
+    color: #F4EDDD; border: 1px solid rgba(244,237,221,.75);
+    padding: 11px 20px; margin-left: 10px; background: rgba(18,14,9,.28);
+    transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+  }
+  .nav-cta:hover { background: #F4EDDD; color: #161616; border-color: #F4EDDD; }
+  .navbar--solid .nav-cta { color: var(--color-gold); border-color: var(--color-gold); background: rgba(168,118,29,.07); }
+  .navbar--solid .nav-cta:hover { background: var(--color-gold); color: var(--color-panel); }
+
+  /* ── legacy nav panels ── */
   .nav-link {
     font-family: var(--font-plex-mono), monospace;
     font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase;
@@ -473,5 +521,29 @@ select.field option { background: var(--color-panel); color: var(--color-bone); 
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  /* itinerary rows on a place page — a list, not a grid */
+  .trip-row {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px;
+    padding: clamp(16px, 1.8cqi, 26px) 0; text-decoration: none;
+    transition: color .3s ease;
+  }
+  .trip-row:hover .trip-row__t { color: var(--color-amber); }
+  .trip-row__d {
+    font-family: var(--font-plex-mono), monospace; font-size: 10.5px;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--color-amber);
+    width: 8ch; flex: 0 0 auto; font-variant-numeric: tabular-nums;
+  }
+  .trip-row__t {
+    font-family: var(--font-fraunces), serif; font-weight: 400;
+    font-size: clamp(1.15rem, 2.1cqi, 1.6rem); line-height: 1.2;
+    color: var(--color-bone); flex: 1 1 18ch; transition: color .3s ease;
+  }
+  .trip-row__m {
+    font-family: var(--font-plex-mono), monospace; font-size: 10px;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--color-muted);
   }
 }

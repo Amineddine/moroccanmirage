@@ -63,22 +63,18 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-[80] transition-colors duration-500 ${
-        scrolled || panel || mobile
-          ? "border-b border-gold/40 bg-night/95 backdrop-blur"
-          : "border-b border-transparent"
-      }`}
+      className={`navbar${scrolled || panel || mobile ? " navbar--solid" : ""}`}
       onMouseLeave={() => setPanel(null)}
     >
-      <div className="mx-auto flex max-w-[1220px] items-center justify-between gap-6 px-6 py-4 lg:px-12">
+      <div className="navbar__inner mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-6 py-4 lg:px-10">
         <Link href="/" className="flex items-center gap-3" aria-label="Moroccan Mirage — home">
           <Image
             src="/moroccan mirage new logoo.png"
             alt=""
-            width={132}
-            height={88}
+            width={300}
+            height={200}
             priority
-            className="h-11 w-auto object-contain"
+            className="navbar__logo object-contain"
           />
         </Link>
 
