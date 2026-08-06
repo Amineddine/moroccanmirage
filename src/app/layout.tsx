@@ -6,6 +6,7 @@ import SmoothScroll from "@/components/providers/SmoothScroll";
 import GrainOverlay from "@/components/atlas/GrainOverlay";
 import Navbar from "@/components/nav/Navbar";
 import Footer from "@/components/nav/Footer";
+import RevealScript from "@/components/plane/Reveal";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -129,6 +130,7 @@ export default function RootLayout({
             </clipPath>
           </defs>
         </svg>
+        <RevealScript />
         <SmoothScroll>
           <Navbar />
           {children}

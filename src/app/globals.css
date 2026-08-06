@@ -66,161 +66,217 @@ body {
   .font-display { font-family: var(--font-fraunces), serif; }
   .font-brand { font-family: var(--font-marcellus), serif; }
 
-  /* ══ Direction B — the zellij wall ══════════════════════════════
-     One tile is one place, one itinerary or one day. Gold appears as
-     grout and hairlines only, never as a fill. Zero corner radius —
-     zellij is cut, not moulded. Never 3 columns: odd counts break the
-     mirror symmetry the logo is built on. */
+  /* ══ Direction A — The Wall and the Opening ══════════════════════
+     Big quiet planes; photographs are full, uncropped openings cut into
+     them. Two absolute rules, both replacing defects that cut content off:
+       · no clip masks — an image is a rectangle in its own aspect ratio
+       · no line clamping — if a blurb does not fit, the copy gets edited
+     Type scales with cqi against the plane, never vw against the window. */
 
-  .wall {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: var(--color-gold);
-    border: 1px solid var(--color-gold);
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .wall--2 { grid-template-columns: repeat(2, 1fr); }
+  .pair { display: block; }
+  .pair + .pair { border-top: 1px solid var(--bone-line); }
 
-  .stack-wall {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    background: var(--color-gold);
-    border: 1px solid var(--color-gold);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .stack-wall .tile__cell { display: block; }
-
-  .tile__cell { display: contents; }
-  .stack-wall .tile__cell > .tile { width: 100%; }
-
-  .tile {
-    position: relative;
+  .plane {
+    container-type: inline-size;
+    container-name: plane;
     background: var(--color-panel);
     color: var(--color-bone);
+    padding: clamp(48px, 7cqi, 110px) clamp(24px, 6cqi, 96px) clamp(38px, 5cqi, 80px);
     display: flex;
     flex-direction: column;
-    aspect-ratio: 1 / 1;
-    min-width: 0;
-    overflow: hidden;
-    text-decoration: none;
+    gap: clamp(18px, 2.4cqi, 34px);
   }
-  .tile--alt { background: var(--color-panel-2); }
+  .plane--alt { background: var(--color-panel-2); }
+  .plane--ink { background: var(--color-abyss); }
 
-  a.tile { transition: background-color .4s ease; }
-  a.tile:hover { background: var(--color-night); }
-  a.tile:focus-visible { outline: 2px solid var(--color-gold); outline-offset: -2px; }
-
-  /* the arch, flush to left / right / bottom — only the spandrels show ground */
-  .tile__plate {
-    position: relative;
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow: hidden;
-    clip-path: url(#mm-arch);
-  }
-  .tile--wide .tile__plate { clip-path: url(#mm-arch-wide); }
-
-  .tile__flag {
-    position: absolute; left: 0; top: 0; z-index: 2;
+  .plane__eyebrow {
     font-family: var(--font-plex-mono), monospace;
-    font-size: 8px; letter-spacing: .2em; text-transform: uppercase;
-    background: var(--color-bone); color: var(--color-panel);
-    padding: 4px 8px 3px;
-  }
-
-  .tile__body {
-    flex: 0 0 auto;
-    padding: clamp(11px, 1.2vw, 16px);
-    display: flex; flex-direction: column; gap: 7px;
-    background: inherit;
-  }
-  .tile__eyebrow {
-    font-family: var(--font-plex-mono), monospace;
-    font-size: 9px; letter-spacing: .26em; text-transform: uppercase;
+    font-size: clamp(10px, .85cqi, 11.5px);
+    letter-spacing: .30em;
+    text-transform: uppercase;
     color: var(--color-gold);
-    display: flex; align-items: center; gap: 7px; margin: 0;
+    display: flex; align-items: center; gap: 10px; margin: 0;
   }
-  .tile__star { color: var(--color-amber); font-size: 10px; line-height: 1; }
-  .tile__title {
+  .plane__eyebrow i { font-style: normal; color: var(--color-amber); font-size: 1.1em; line-height: 1; }
+
+  .plane__title {
     font-family: var(--font-fraunces), serif;
-    font-size: clamp(.98rem, 1.4vw, 1.2rem);
-    line-height: 1.16; font-weight: 400; margin: 0;
+    font-weight: 400;
+    font-size: clamp(2.75rem, 9.2cqi, 7.5rem);
+    line-height: .94;
+    letter-spacing: -.022em;
+    margin: 0;
+    max-width: 16ch;
+    color: var(--color-bone);
     text-wrap: balance;
+    overflow-wrap: break-word;   /* a title wraps; it never clips */
   }
-  .tile__blurb {
-    font-size: 12.5px; line-height: 1.55; color: var(--color-bone-dim); margin: 0;
-    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .tile__data {
-    font-family: var(--font-plex-mono), monospace;
-    font-size: 9.5px; letter-spacing: .05em; color: var(--color-bone-dim);
-    font-variant-numeric: tabular-nums;
-    display: flex; flex-direction: column; gap: 3px; margin: 0;
-  }
-  .tile__data b { font-weight: 500; color: var(--color-bone); }
-  /* absence is drawn, not omitted */
-  .tile__missing { opacity: .72; border-bottom: 1px dotted currentColor; padding-bottom: 1px; }
+  .plane__title--hero { font-size: clamp(2.9rem, 9.8cqi, 8.5rem); max-width: 14ch; }
+  .plane__link { color: inherit; text-decoration: none; transition: color .35s ease; }
+  .plane__link:hover { color: var(--color-amber); }
 
-  .tile__chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 0; padding: 0; list-style: none; }
-  .tile__chip {
-    font-family: var(--font-plex-mono), monospace;
-    font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase;
-    border: 1px solid var(--bone-line); padding: 3px 6px; white-space: nowrap;
+  .plane__blurb {
+    font-size: clamp(1.05rem, 1.35cqi, 1.185rem);
+    line-height: 1.72;
+    color: var(--color-bone-dim);
+    margin: 0;
+    max-width: 58ch;
+  }
+  .plane__sub {
+    font-family: var(--font-fraunces), serif;
+    font-weight: 400;
+    font-size: clamp(1.9rem, 4.3cqi, 3.2rem);
+    line-height: 1.06; letter-spacing: -.015em;
+    margin: 0; color: var(--color-bone); text-wrap: balance;
   }
 
-  .tile__foot {
-    margin-top: auto; padding-top: 9px;
+  .plane__cta {
+    display: inline-block;
+    font-family: var(--font-plex-mono), monospace;
+    font-size: clamp(10px, .9cqi, 11.5px);
+    letter-spacing: .26em; text-transform: uppercase;
+    color: var(--color-gold);
+    border: 1px solid var(--color-gold);
+    background: rgba(168, 118, 29, .07);
+    padding: 15px 26px;
+    transition: background-color .35s ease, color .35s ease;
+  }
+  .plane__cta:hover { background: var(--color-gold); color: var(--color-panel); }
+
+  /* the ledger — permanent furniture, not decoration */
+  .ledger {
+    display: flex; flex-wrap: wrap; gap: 0;
     border-top: 1px solid var(--bone-line);
-    display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
-    font-family: var(--font-plex-mono), monospace;
-    font-size: 8.5px; letter-spacing: .11em; text-transform: uppercase;
-    color: var(--color-bone-dim); font-variant-numeric: tabular-nums;
+    margin: clamp(4px, 1cqi, 14px) 0 0;
   }
-  .tile__price { color: var(--color-bone); font-size: 10.5px; letter-spacing: .05em; }
-
-  .tile--wide { aspect-ratio: 2 / 1; grid-column: span 2; flex-direction: row; }
-  .tile--wide .tile__plate { flex: 1 1 52%; }
-  .tile--wide .tile__body { flex: 1 1 48%; justify-content: center; }
-  .tile--wide .tile__title { font-size: clamp(1.15rem, 1.9vw, 1.6rem); }
-
-  /* ── coverage meter — the gap declared once per wall ── */
-  .meter {
-    display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-end;
-    border: 1px solid var(--color-gold); border-bottom: 0;
-    background: var(--color-panel); color: var(--color-bone);
-    padding: 16px 18px 14px;
+  .ledger div {
+    flex: 1 1 auto; min-width: 142px;
+    padding: clamp(15px, 1.7cqi, 22px) clamp(16px, 2cqi, 30px) clamp(15px, 1.7cqi, 22px) 0;
+    border-right: 1px solid var(--bone-line);
   }
-  .meter__m { display: flex; flex-direction: column; gap: 6px; min-width: 140px; flex: 1 1 140px; }
-  .meter__lab {
+  .ledger div:last-child { border-right: 0; }
+  .ledger dt {
     font-family: var(--font-plex-mono), monospace;
-    font-size: 8.5px; letter-spacing: .2em; text-transform: uppercase;
-    color: var(--color-bone-dim); display: flex; justify-content: space-between; gap: 10px;
+    font-size: 9.5px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--color-gold); margin: 0;
   }
-  .meter__lab b { color: var(--color-bone); font-weight: 500; font-variant-numeric: tabular-nums; }
-  .meter__bar { height: 3px; background: var(--bone-line); position: relative; display: block; }
-  .meter__bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--color-gold); display: block; }
-  .meter__note {
-    font-family: var(--font-plex-mono), monospace;
-    font-size: 8.5px; letter-spacing: .16em; text-transform: uppercase;
-    color: var(--color-bone-dim); align-self: flex-end;
+  .ledger dd {
+    margin: 9px 0 0;
+    font-size: clamp(.95rem, 1.15cqi, 1.06rem);
+    line-height: 1.4; color: var(--color-bone);
+    font-variant-numeric: tabular-nums;
+  }
+  .ledger dd.is-missing {
+    color: var(--color-muted);
+    border-bottom: 1px dotted currentColor;
+    display: inline-block; padding-bottom: 1px;
   }
 
-  .rail {
-    display: flex; flex-wrap: wrap;
-    border: 1px solid var(--bone-line); border-bottom: 0;
+  /* the opening — full width, own ratio, uncropped, no mask */
+  .opening { position: relative; display: block; background: var(--color-panel-2); margin: 0; overflow: hidden; }
+  .opening__img { display: block; width: 100%; height: auto; }
+  .opening__flag {
+    position: absolute; left: 0; bottom: 0; z-index: 2;
     font-family: var(--font-plex-mono), monospace;
-    font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase;
+    font-size: 9px; letter-spacing: .22em; text-transform: uppercase;
+    background: var(--color-bone); color: var(--color-panel);
+    padding: 8px 13px 7px;
   }
-  .rail span { padding: 9px 14px; border-right: 1px solid var(--bone-line); color: var(--color-muted); }
-  .rail span:last-child { border-right: 0; }
-  .rail b { color: var(--color-gold); font-weight: 400; }
+  .opening__cap {
+    font-family: var(--font-plex-mono), monospace;
+    font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--color-muted); background: var(--color-panel);
+    padding: 13px clamp(24px, 6cqi, 96px); margin: 0;
+  }
+
+  /* the hero — one full-bleed statement, then you scroll into everything else */
+  .hero { position: relative; display: grid; min-height: 88svh; container-type: inline-size; }
+  .hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero__scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(20,16,10,.34) 0%, rgba(20,16,10,.12) 42%, rgba(20,16,10,.72) 100%);
+  }
+  .hero__inner {
+    position: relative; z-index: 2; align-self: end;
+    padding: clamp(40px, 6cqi, 96px) clamp(24px, 6cqi, 96px) clamp(36px, 5cqi, 74px);
+    display: flex; flex-direction: column; gap: clamp(14px, 2cqi, 26px);
+  }
+  .hero__title {
+    font-family: var(--font-fraunces), serif; font-weight: 400;
+    font-size: clamp(2.9rem, 9.8cqi, 8.5rem);
+    line-height: .94; letter-spacing: -.022em;
+    margin: 0; color: #F4EDDD; max-width: 14ch;
+    text-wrap: balance; overflow-wrap: break-word;
+    text-shadow: 0 2px 40px rgba(0,0,0,.34);
+  }
+  .hero__sub {
+    font-size: clamp(1.05rem, 1.5cqi, 1.3rem); line-height: 1.65;
+    color: rgba(244,237,221,.9); margin: 0; max-width: 46ch;
+    text-shadow: 0 1px 24px rgba(0,0,0,.4);
+  }
+  .hero__eyebrow {
+    font-family: var(--font-plex-mono), monospace;
+    font-size: clamp(10px, .85cqi, 11.5px);
+    letter-spacing: .30em; text-transform: uppercase;
+    color: #D9B25E; margin: 0; display: flex; align-items: center; gap: 10px;
+  }
+
+  /* ── the single motion gesture ── */
+  .reveal { width: 92%; margin-inline: auto; transition: width 760ms cubic-bezier(.22,1,.36,1); }
+  .reveal.is-open { width: 100%; }
+  .rise { opacity: 0; transform: translateY(16px); transition: opacity 640ms ease, transform 640ms cubic-bezier(.22,1,.36,1); }
+  .rise.is-open { opacity: 1; transform: none; }
+  .rise:nth-child(2) { transition-delay: 70ms; }
+  .rise:nth-child(3) { transition-delay: 140ms; }
+  .rise:nth-child(4) { transition-delay: 210ms; }
+  .rise:nth-child(5) { transition-delay: 280ms; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { width: 100%; transition: none; }
+    .rise { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ⚠︎ TEMPORARY — legacy tile shim.
+     Keeps not-yet-migrated routes renderable on the preview branch while the
+     migration to planes finishes. No arch mask and no line clamp: even in the
+     shim, content is never cut off. DELETE when the coverage table is all green. */
+  .wall { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--bone-line);
+          border: 1px solid var(--bone-line); margin: 0; padding: 0; list-style: none; }
+  .stack-wall { display: flex; flex-direction: column; gap: 1px; background: var(--bone-line);
+                border: 1px solid var(--bone-line); margin: 0; padding: 0; list-style: none; }
+  .tile__cell { display: contents; }
+  .stack-wall .tile__cell { display: block; }
+  .tile { display: flex; flex-direction: column; background: var(--color-panel); color: var(--color-bone);
+          text-decoration: none; overflow: hidden; }
+  .tile--alt { background: var(--color-panel-2); }
+  .tile--wide { flex-direction: row; }
+  .tile__plate { position: relative; aspect-ratio: 3/2; overflow: hidden; flex: 1 1 auto; }
+  .tile--wide .tile__plate { flex: 1 1 50%; }
+  .tile__body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 9px; flex: 1 1 auto; }
+  .tile__eyebrow { font-family: var(--font-plex-mono), monospace; font-size: 9.5px; letter-spacing: .26em;
+                   text-transform: uppercase; color: var(--color-gold); display: flex; gap: 7px; margin: 0; }
+  .tile__star { color: var(--color-amber); }
+  .tile__title { font-family: var(--font-fraunces), serif; font-weight: 400; font-size: 1.4rem;
+                 line-height: 1.14; margin: 0; }
+  .tile__blurb { font-size: 15px; line-height: 1.7; color: var(--color-bone-dim); margin: 0; }
+  .tile__data { font-family: var(--font-plex-mono), monospace; font-size: 10px; color: var(--color-bone-dim);
+                display: flex; flex-direction: column; gap: 3px; margin: 0; }
+  .tile__data b { color: var(--color-bone); font-weight: 500; }
+  .tile__missing { opacity: .72; border-bottom: 1px dotted currentColor; }
+  .tile__chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 0; padding: 0; list-style: none; }
+  .tile__chip { font-family: var(--font-plex-mono), monospace; font-size: 9px; letter-spacing: .14em;
+                text-transform: uppercase; border: 1px solid var(--bone-line); padding: 5px 9px; }
+  .tile__foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--bone-line); display: flex;
+                justify-content: space-between; gap: 10px; font-family: var(--font-plex-mono), monospace;
+                font-size: 9px; letter-spacing: .11em; text-transform: uppercase; color: var(--color-muted); }
+  .tile__price { color: var(--color-bone); font-size: 10.5px; }
+  .tile__flag { position: absolute; left: 0; bottom: 0; z-index: 2; font-family: var(--font-plex-mono), monospace;
+                font-size: 8px; letter-spacing: .2em; text-transform: uppercase; background: var(--color-bone);
+                color: var(--color-panel); padding: 5px 9px 4px; }
+
+  /* ── shared page furniture ── */
+  .measure { max-width: 66ch; }
+  .section-rule { height: 1px; background: var(--bone-line); border: 0; margin: 0; }
+  .listing { margin: 0; padding: 0; list-style: none; }
 
   /* ── navigation — the wall extending downward ── */
   .nav-link {

@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import Tile from "@/components/wall/Tile";
-import { Wall, CoverageMeter, RegionRail } from "@/components/wall/Wall";
-import {
-  homepagePlaces,
-  coverage,
-  REGIONS,
-  GRAND_TRAVERSE,
-  CITY_META,
-} from "@/lib/catalogue";
+import { Pair, Plane, Eyebrow, PlaneTitle, Blurb, Ledger } from "@/components/plane/Plane";
+import { CoverageMeter } from "@/components/wall/Wall";
+import { homepagePlaces, coverage, REGIONS, GRAND_TRAVERSE, CITY_META } from "@/lib/catalogue";
 import { TOURS } from "@/data/tours";
+import { PLACES } from "@/data/places";
 import { SITE_URL, BRAND } from "@/data/site";
-import { PLACES, type RegionId } from "@/data/places";
 
 export const metadata: Metadata = {
   title: "Morocco, place by place",
@@ -22,19 +17,14 @@ export const metadata: Metadata = {
 
 export default function Home() {
   const places = homepagePlaces();
-  const metrics = coverage();
-  const rail = (Object.entries(REGIONS) as [RegionId, string][]).map(([id, name]) => ({
-    name,
-    n: places.filter((p) => p.region === id).length,
-  }));
+  const metrics = coverage().filter((m) => m.label !== "Real photographs");
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
     name: BRAND.name,
     url: SITE_URL,
-    description:
-      "Private, chauffeured travel across Morocco — 23 itineraries from the Sahara to the imperial cities.",
+    description: "Private, chauffeured travel across Morocco — 23 itineraries.",
     areaServed: { "@type": "Country", name: "Morocco" },
     makesOffer: {
       "@type": "Offer",
@@ -47,98 +37,110 @@ export default function Home() {
 
   return (
     <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+      {/* One full-bleed statement, then you scroll into everything else. */}
+      <header className="hero">
+        <Image
+          src="/dades.png"
+          alt="The Dades Valley in southern Morocco, eroded rock above a green valley floor"
+          fill
+          priority
+          sizes="100vw"
+          className="hero__img"
+        />
+        <div aria-hidden className="hero__scrim" />
+        <div className="hero__inner">
+          <p className="hero__eyebrow">
+            <i aria-hidden style={{ fontStyle: "normal" }}>
+              ✦
+            </i>
+            {BRAND.city} — {BRAND.est}
+          </p>
+          <h1 className="hero__title">Moroccan Mirage</h1>
+          <p className="hero__sub">
+            Private journeys the length of Morocco — the Sahara, the gorges, the Atlas and the
+            imperial cities, one driver from start to finish.
+          </p>
+        </div>
+      </header>
+
+      {/* What the catalogue actually is */}
+      <Plane>
+        <Eyebrow>The catalogue</Eyebrow>
+        <PlaneTitle as="h2">Morocco, place by place</PlaneTitle>
+        <Blurb>
+          {TOURS.length + 1} private itineraries, built day by day. Every place below is a real
+          stop on real routes, and the figure beside each one is how many of our trips actually
+          reach it. Start from a place rather than a brochure.
+        </Blurb>
+        <div className="rise" style={{ maxWidth: "760px" }}>
+          <CoverageMeter metrics={metrics} />
+        </div>
+      </Plane>
+
+      {/* The signature — the only priced trip on the site */}
+      <Pair
+        alt
+        priority
+        eyebrow="Signature · fixed departure"
+        title={GRAND_TRAVERSE.name}
+        href="/tours/the-grand-traverse"
+        blurb={GRAND_TRAVERSE.subtitle}
+        ledger={[
+          { label: "Departs", value: GRAND_TRAVERSE.dates },
+          { label: "Duration", value: `${GRAND_TRAVERSE.days} days / ${GRAND_TRAVERSE.nights} nights` },
+          { label: "Route", value: `${GRAND_TRAVERSE.start} → ${GRAND_TRAVERSE.end} · ${GRAND_TRAVERSE.distanceMi} mi` },
+          { label: "Price", value: `$${GRAND_TRAVERSE.priceFrom.toLocaleString("en-US")} per person · final` },
+        ]}
+        image={{ src: GRAND_TRAVERSE.hero, alt: "The Grand Traverse route across Morocco" }}
+        caption="The Grand Traverse — the only itinerary with a published price"
+        placeholder
+        action="See the twelve days"
       />
 
-      {/* The thesis: the country as a set of places, priced honestly, before any atmosphere. */}
-      <section className="mx-auto max-w-[1220px] px-6 pt-28 pb-10 lg:px-12 md:pt-36">
-        <p className="tile__eyebrow !text-[10.5px] !tracking-[0.30em]">
-          <span aria-hidden className="tile__star">
-            ✦
-          </span>
-          {BRAND.city} — {BRAND.est}
-        </p>
-        <h1 className="font-display mt-5 max-w-[18ch] text-[clamp(2.4rem,6vw,4.4rem)] leading-[1.02] font-light text-bone">
-          Morocco, <span className="italic text-amber">place by place</span>
-        </h1>
-        <p className="mt-7 max-w-[58ch] text-[16px] leading-[1.75] text-muted">
-          {TOURS.length + 1} private itineraries, built day by day. Every place below is a real
-          stop on real routes — the number under each one is how many of our trips actually reach
-          it. Start from a place, not a brochure.
-        </p>
-      </section>
+      {/* The places */}
+      {places.map((p, i) => (
+        <Pair
+          key={p.id}
+          alt={i % 2 === 1}
+          eyebrow={REGIONS[p.region]}
+          title={p.name}
+          href={`/places/${p.id}`}
+          blurb={p.blurb}
+          ledger={[
+            { label: "Reached by", value: `${p.trips} itineraries` },
+            { label: "Region", value: REGIONS[p.region] },
+          ]}
+          image={p.image}
+          caption={`${p.name}, Morocco`}
+          placeholder={p.placeholder}
+          action={`See the ${p.trips} itineraries`}
+        />
+      ))}
 
-      {/* The wall */}
-      <section className="mx-auto max-w-[1220px] px-6 pb-24 lg:px-12 md:pb-32">
-        <CoverageMeter metrics={metrics} />
-        <RegionRail counts={rail} />
-        <Wall>
-          <Tile
-            wide
-            priority
-            eyebrow="Signature · fixed departure"
-            title={GRAND_TRAVERSE.name}
-            href="/tours/the-grand-traverse"
-            image={{ src: GRAND_TRAVERSE.hero, alt: "The Grand Traverse route across Morocco" }}
-            placeholder
-            lines={[
-              { label: "Departs", value: GRAND_TRAVERSE.dates },
-              {
-                label: "Route",
-                value: `${GRAND_TRAVERSE.start} → ${GRAND_TRAVERSE.end} · ${GRAND_TRAVERSE.distanceMi} mi`,
-              },
-            ]}
-            footLeft={`${GRAND_TRAVERSE.days} days · ${GRAND_TRAVERSE.nights} nights`}
-            price={`$${GRAND_TRAVERSE.priceFrom.toLocaleString("en-US")} per person · final`}
-          />
-
-          {places.map((p, i) => (
-            <Tile
-              key={p.id}
-              priority={i < 3}
-              alt={i % 4 === 1 || i % 4 === 2}
-              eyebrow={REGIONS[p.region]}
-              title={p.name}
-              href={`/places/${p.id}`}
-              image={p.image}
-              placeholder={p.placeholder}
-              blurb={p.blurb}
-              footLeft={`In ${p.trips} itineraries`}
-            />
-          ))}
-        </Wall>
-
-        <p className="mono-note mt-6 !normal-case !tracking-[0.06em] text-faint">
-          {places.length} of {PLACES.length} places, ranked by how many itineraries reach them.{" "}
-          <Link href="/places" className="text-gold underline underline-offset-4">
-            See every place →
+      {/* Ways in */}
+      <Plane alt>
+        <Eyebrow>Or start from where you land</Eyebrow>
+        <PlaneTitle as="h2">Four departure cities</PlaneTitle>
+        <Ledger
+          entries={Object.entries(CITY_META).map(([id, meta]) => ({
+            label: meta.name,
+            value: `${TOURS.filter((t) => t.city === id).length} itineraries`,
+          }))}
+        />
+        <p className="rise" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
+          <Link href="/tours" className="plane__cta">
+            Every itinerary
+          </Link>
+          <Link href="/places" className="plane__cta">
+            All {PLACES.length} places
+          </Link>
+          <Link href="/customize" className="plane__cta">
+            Plan your own
           </Link>
         </p>
-      </section>
-
-      {/* Departure cities — the second way in */}
-      <section className="border-t border-bone/[0.07] bg-abyss">
-        <div className="mx-auto max-w-[1220px] px-6 py-20 lg:px-12 md:py-28">
-          <h2 className="font-display text-[clamp(1.5rem,3vw,2.2rem)] font-light text-bone">
-            Or start from where you land
-          </h2>
-          <Wall>
-            {Object.entries(CITY_META).map(([id, meta], i) => (
-              <Tile
-                key={id}
-                alt={i % 4 === 1 || i % 4 === 2}
-                eyebrow={meta.epithet}
-                title={`Tours from ${meta.name}`}
-                href={`/tours/${id}`}
-                image={{ src: meta.image, alt: `${meta.name}, Morocco` }}
-                footLeft={`${TOURS.filter((t) => t.city === id).length} itineraries`}
-              />
-            ))}
-          </Wall>
-        </div>
-      </section>
+      </Plane>
     </main>
   );
 }
