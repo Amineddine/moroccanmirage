@@ -98,6 +98,9 @@ export default function Navbar() {
           <Link href="/excursions" className="nav-link" onMouseEnter={() => setPanel(null)}>
             Day trips
           </Link>
+          <Link href="/customize" className="nav-link" onMouseEnter={() => setPanel(null)}>
+            Plan your own
+          </Link>
           <Link href="/about" className="nav-link" onMouseEnter={() => setPanel(null)}>
             About
           </Link>
@@ -213,6 +216,9 @@ export default function Navbar() {
             </ul>
 
             <div className="mt-10 flex flex-col gap-3">
+              <Link href="/customize" className="nav-cta !block !text-center">
+                Plan your own
+              </Link>
               <Link href="/about" className="nav-cta !block !text-center">
                 About us
               </Link>

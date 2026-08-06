@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Pair, Plane, Eyebrow, PlaneTitle, Blurb, Ledger, Opening } from "@/components/plane/Plane";
-import { CoverageMeter } from "@/components/plane/CoverageMeter";
-import { homepagePlaces, coverage, REGIONS, GRAND_TRAVERSE, CITY_META } from "@/lib/catalogue";
+import { homepagePlaces, REGIONS, GRAND_TRAVERSE, CITY_META } from "@/lib/catalogue";
 import { TOURS, CITY_IDS } from "@/data/tours";
 import { EXCURSIONS } from "@/data/excursions";
 import { PLACES } from "@/data/places";
@@ -26,7 +25,6 @@ export default function Home() {
   const places = homepagePlaces().slice(0, 3);
   const signatureTrips = TOURS.filter((t) => [8, 10, 12].includes(t.days)).slice(0, 3);
   const dayTrips = EXCURSIONS.slice(0, 2);
-  const metrics = coverage().filter((m) => m.label !== "Real photographs");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -95,8 +93,7 @@ export default function Home() {
           <Link key={p.id} href={`/places/${p.id}`} className="strip__card rise">
             <span className="strip__img">
               <Image src={p.image.src} alt={p.image.alt} width={900} height={600} sizes="(min-width:900px) 32vw, 92vw" />
-              {p.placeholder && <span className="opening__flag">Placeholder</span>}
-            </span>
+              </span>
             <span className="strip__meta">
               <span className="strip__eyebrow">{REGIONS[p.region]}</span>
               <span className="strip__title">{p.name}</span>
@@ -127,7 +124,6 @@ export default function Home() {
         ]}
         image={{ src: GRAND_TRAVERSE.hero, alt: "The Grand Traverse route across Morocco" }}
         caption="The only itinerary on the site with a published price"
-        placeholder
         action="See the twelve days"
       />
 
@@ -213,9 +209,6 @@ export default function Home() {
           and what happens if something goes wrong — so that is all on one page, including what we
           have not finished documenting yet.
         </Blurb>
-        <div className="rise" style={{ maxWidth: "760px" }}>
-          <CoverageMeter metrics={metrics} />
-        </div>
         <p className="rise" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
           <Link href="/about" className="plane__cta">
             About us

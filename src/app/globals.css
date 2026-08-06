@@ -554,14 +554,29 @@ select.field option { background: var(--color-panel); color: var(--color-bone); 
             line-height: 1.2; color: var(--color-bone); margin: 0; }
   .faq dd { margin: 10px 0 0; font-size: 15.5px; line-height: 1.75; color: var(--color-bone-dim); max-width: 62ch; }
 
-  .foot-logo { height: clamp(52px, 5cqi, 76px); width: auto; display: block; }
-  .foot-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-               gap: 30px 40px; border-top: 1px solid var(--bone-line); padding-top: clamp(22px,2.6cqi,34px); }
+  .foot-mark { color: var(--color-bone); max-width: none; }
+  .foot-nav {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: clamp(26px,3cqi,44px);
+    border-top: 1px solid var(--bone-line);
+    padding-top: clamp(24px,3cqi,40px);
+  }
   .foot-h { font-family: var(--font-plex-mono), monospace; font-size: 9.5px; letter-spacing: .22em;
-            text-transform: uppercase; color: var(--color-gold); margin: 0 0 16px; }
-  .foot-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 11px; }
-  .foot-list a { font-size: 15px; color: var(--color-bone-dim); text-decoration: none; transition: color .3s ease; }
+            text-transform: uppercase; color: var(--color-gold); margin: 0 0 18px; }
+  .foot-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .foot-list a { font-size: 15.5px; color: var(--color-bone-dim); text-decoration: none;
+                 transition: color .3s ease; }
   .foot-list a:hover { color: var(--color-gold); }
+  .foot-close {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 18px 30px; border-top: 1px solid var(--bone-line);
+    padding-top: clamp(24px,3cqi,38px);
+  }
+  .foot-close__t {
+    font-family: var(--font-fraunces), serif; font-size: clamp(1.2rem,2.4cqi,1.8rem);
+    line-height: 1.2; color: var(--color-bone); margin: 0;
+  }
+  .foot-close__t strong { font-weight: 400; color: var(--color-amber); }
   .foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 30px;
                border-top: 1px solid var(--bone-line); padding-top: 20px; }
   .foot-legal { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 0; padding: 0; list-style: none; }
@@ -642,4 +657,43 @@ select.field option { background: var(--color-panel); color: var(--color-bone); 
     border: 1px solid var(--bone-line); padding: 12px 14px; width: 100%;
   }
   .flow__form select:focus { outline: 2px solid var(--color-gold); outline-offset: -1px; }
+}
+
+@layer components {
+  /* ── the planning handoff — the one place the motion does more ──
+     Outgoing options fall away, incoming ones rise into place, on the same
+     easing and stagger as every opening. Reduced motion gets neither. */
+  .flow__panel.is-in .choice__q,
+  .flow__panel.is-in .choice__help,
+  .flow__panel.is-in .choice__opt,
+  .flow__panel.is-in .flow__form > * {
+    animation: step-in 520ms cubic-bezier(.22,1,.36,1) both;
+  }
+  .flow__panel.is-in .choice__help { animation-delay: 60ms; }
+  .flow__panel.is-in .choice__opt:nth-child(1) { animation-delay: 110ms; }
+  .flow__panel.is-in .choice__opt:nth-child(2) { animation-delay: 165ms; }
+  .flow__panel.is-in .choice__opt:nth-child(3) { animation-delay: 220ms; }
+  .flow__panel.is-in .choice__opt:nth-child(4) { animation-delay: 275ms; }
+  .flow__panel.is-in .choice__opt:nth-child(5) { animation-delay: 330ms; }
+  .flow__panel.is-out { animation: step-out 260ms cubic-bezier(.4,0,1,1) both; }
+
+  @keyframes step-in {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes step-out {
+    from { opacity: 1; transform: none; }
+    to   { opacity: 0; transform: translateY(-14px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flow__panel.is-in .choice__q, .flow__panel.is-in .choice__help,
+    .flow__panel.is-in .choice__opt, .flow__panel.is-in .flow__form > *,
+    .flow__panel.is-out { animation: none; opacity: 1; transform: none; }
+  }
+
+  /* customize, fully on the plane type scale */
+  .choice__q { font-size: clamp(2.1rem, 5.2cqi, 3.6rem); letter-spacing: -.02em; line-height: 1.02; }
+  .choice__help { font-size: clamp(1rem, 1.3cqi, 1.14rem); }
+  .choice__label { font-family: var(--font-fraunces), serif; font-size: clamp(1.15rem, 1.7cqi, 1.42rem); }
+  .flow__count { font-size: clamp(2.2rem, 3.4cqi, 3.2rem); }
 }

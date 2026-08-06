@@ -120,7 +120,6 @@ export default async function ToursPage({
           ]}
           image={{ src: GRAND_TRAVERSE.hero, alt: GRAND_TRAVERSE.subtitle }}
           caption="The only itinerary with a published price"
-          placeholder
           action="See the twelve days"
         />
       )}

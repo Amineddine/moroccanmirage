@@ -79,7 +79,7 @@ export default function GrandTraversePage() {
             </Link>
           </p>
         </Plane>
-        <Opening src={GT.hero} alt={GT.subtitle} caption="Twelve days, one driver, a fixed price" placeholder priority />
+        <Opening src={GT.hero} alt={GT.subtitle} caption="Twelve days, one driver, a fixed price" priority />
       </div>
 
       {/* The only price on the site, with its terms */}
@@ -111,13 +111,11 @@ export default function GrandTraversePage() {
             {
               label: "Night",
               value: d.overnight ? `${d.overnight.property}, ${d.overnight.city}` : "departure day",
-              missing: !d.overnight,
             },
             { label: "Meals", value: d.meals },
           ]}
           image={d.image ?? { src: GT.hero, alt: d.title }}
           caption={`Day ${d.day} — ${d.route}`}
-          placeholder
         />
       ))}
 

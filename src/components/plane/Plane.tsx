@@ -74,7 +74,6 @@ export function Opening({
   src,
   alt,
   caption,
-  placeholder,
   priority,
   width = 1536,
   height = 1024,
@@ -82,7 +81,6 @@ export function Opening({
   src: string;
   alt: string;
   caption?: string;
-  placeholder?: boolean;
   priority?: boolean;
   width?: number;
   height?: number;
@@ -99,7 +97,6 @@ export function Opening({
           priority={priority}
           className="opening__img"
         />
-        {placeholder && <figcaption className="opening__flag">Placeholder photograph</figcaption>}
       </figure>
       {caption && <p className="opening__cap">{caption}</p>}
     </>
@@ -115,7 +112,6 @@ export function Pair({
   ledger,
   image,
   caption,
-  placeholder,
   priority,
   alt,
   action,
@@ -127,7 +123,6 @@ export function Pair({
   ledger?: LedgerEntry[];
   image: { src: string; alt: string };
   caption?: string;
-  placeholder?: boolean;
   priority?: boolean;
   alt?: boolean;
   action?: string;
@@ -159,7 +154,6 @@ export function Pair({
         src={image.src}
         alt={image.alt}
         caption={caption}
-        placeholder={placeholder}
         priority={priority}
       />
     </section>

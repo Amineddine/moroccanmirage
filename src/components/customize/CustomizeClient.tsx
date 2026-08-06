@@ -54,7 +54,7 @@ const PARTIES = [
   { id: "8+", label: "Eight or more", note: "More than one vehicle" },
 ];
 
-const STEPS = ["Duration", "Arrival", "Regions", "Pace", "Season", "Party"] as const;
+const STEPS = ["Duration", "Arrival", "Regions", "Pace", "Season", "Party", "Details"] as const;
 
 export default function CustomizeClient({
   regionsByTrip,
@@ -62,6 +62,26 @@ export default function CustomizeClient({
   regionsByTrip: Record<string, RegionId[]>;
 }) {
   const [step, setStep] = useState(0);
+  const [phase, setPhase] = useState<"in" | "out">("in");
+
+  /**
+   * The one place the motion does more. A step does not swap — it hands off:
+   * the outgoing options fall away downward while the incoming ones rise into
+   * place, using the same easing and stagger as every opening on the site.
+   * Under reduced motion the handoff is instant and nothing is lost.
+   */
+  const go = (next: number) => {
+    if (next === step) return;
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return setStep(next);
+    setPhase("out");
+    window.setTimeout(() => {
+      setStep(next);
+      setPhase("in");
+    }, 260);
+  };
   const [a, setA] = useState<Answers>({ duration: "", from: "", regions: [], pace: "", season: "", party: "" });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -92,7 +112,7 @@ export default function CustomizeClient({
       regions: p.regions.includes(r) ? p.regions.filter((x) => x !== r) : [...p.regions, r],
     }));
 
-  const answered = [a.duration, a.from, a.regions.length ? "y" : "", a.pace, a.season, a.party];
+  const answered = [a.duration, a.from, a.regions.length ? "y" : "", a.pace, a.season, a.party, ""];
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -144,7 +164,7 @@ export default function CustomizeClient({
               <button
                 type="button"
                 className={`flow__step${i === step ? " is-on" : ""}${answered[i] ? " is-done" : ""}`}
-                onClick={() => setStep(i)}
+                onClick={() => go(i)}
                 aria-current={i === step ? "step" : undefined}
               >
                 <span>{String(i + 1).padStart(2, "0")}</span> {s}
@@ -153,10 +173,10 @@ export default function CustomizeClient({
           ))}
         </ol>
 
-        <div className="flow__panel">
+        <div className={`flow__panel is-${phase}`} key={step}>
           {step === 0 && (
             <Choice q="How long do you have?" help="Including the days you fly. Most people underestimate the driving."
-              options={DURATIONS} value={a.duration} onPick={(v) => { set("duration", v); setStep(1); }} />
+              options={DURATIONS} value={a.duration} onPick={(v) => { set("duration", v); go(1); }} />
           )}
           {step === 1 && (
             <Choice q="Where do you land?" help="We meet you at arrivals, and the route is built outward from there."
@@ -165,7 +185,7 @@ export default function CustomizeClient({
                 label: CITY_META[c].name,
                 note: `${CITY_META[c].epithet} · ${TOURS.filter((t) => t.city === c).length} routes`,
               }))}
-              value={a.from} onPick={(v) => { set("from", v); setStep(2); }} />
+              value={a.from} onPick={(v) => { set("from", v); go(2); }} />
           )}
           {step === 2 && (
             <fieldset className="choice">
@@ -180,25 +200,25 @@ export default function CustomizeClient({
                   </button>
                 ))}
               </div>
-              <button type="button" className="plane__cta" onClick={() => setStep(3)}>Continue</button>
+              <button type="button" className="plane__cta" onClick={() => go(3)}>Continue</button>
             </fieldset>
           )}
           {step === 3 && (
             <Choice q="What pace suits you?" help="This decides how many nights you spend in one place."
-              options={PACES} value={a.pace} onPick={(v) => { set("pace", v); setStep(4); }} />
+              options={PACES} value={a.pace} onPick={(v) => { set("pace", v); go(4); }} />
           )}
           {step === 4 && (
             <Choice q="When are you thinking?" help="Season changes what the country looks like more than anything else."
-              options={SEASONS} value={a.season} onPick={(v) => { set("season", v); setStep(5); }} />
+              options={SEASONS} value={a.season} onPick={(v) => { set("season", v); go(5); }} />
           )}
           {step === 5 && (
             <Choice q="How many of you?" help="This decides the vehicle, and it affects the price per person."
-              options={PARTIES} value={a.party} onPick={(v) => set("party", v)} />
+              options={PARTIES} value={a.party} onPick={(v) => { set("party", v); go(6); }} />
           )}
 
-          {step < 5 && (
+          {step < 6 && (
             <p className="flow__skip">
-              <button type="button" onClick={() => setStep((s) => Math.min(5, s + 1))}>Skip this →</button>
+              <button type="button" onClick={() => go(Math.min(6, step + 1))}>Skip this →</button>
             </p>
           )}
         </div>

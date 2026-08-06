@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Pair, Plane, Eyebrow, PlaneTitle, Blurb, Ledger } from "@/components/plane/Plane";
-import { CoverageMeter } from "@/components/plane/CoverageMeter";
-import { placesByReach, coverage, REGIONS } from "@/lib/catalogue";
+import { placesByReach, REGIONS } from "@/lib/catalogue";
 import type { RegionId } from "@/data/places";
 
 export const metadata: Metadata = {
@@ -14,7 +13,6 @@ export const metadata: Metadata = {
 
 export default function PlacesPage() {
   const places = placesByReach();
-  const metrics = coverage().filter((m) => m.label !== "Real photographs");
   const byRegion = (Object.keys(REGIONS) as RegionId[]).map((id) => ({
     id,
     name: REGIONS[id],
@@ -31,9 +29,6 @@ export default function PlacesPage() {
           Open any one to see which trips include it and on which day.
         </Blurb>
         <Ledger entries={byRegion.map((r) => ({ label: r.name, value: `${r.n} places` }))} />
-        <div className="rise" style={{ maxWidth: "760px" }}>
-          <CoverageMeter metrics={metrics} />
-        </div>
       </Plane>
 
       {places.map((p, i) => (
@@ -58,7 +53,6 @@ export default function PlacesPage() {
           }
           image={p.image}
           caption={`${p.name}, Morocco`}
-          placeholder={p.placeholder}
           action={p.dayTrip ? "See the day trip" : `See the ${p.trips} itineraries`}
         />
       ))}

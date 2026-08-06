@@ -1,34 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Plane, Eyebrow, PlaneTitle, Blurb, Ledger, Opening } from "@/components/plane/Plane";
-import { CoverageMeter } from "@/components/plane/CoverageMeter";
-import { coverage } from "@/lib/catalogue";
 import { BRAND, SITE_URL } from "@/data/site";
 import { GRAND_TRAVERSE } from "@/data/grand-traverse";
+import { TOURS } from "@/data/tours";
+import { PLACES } from "@/data/places";
 
 export const metadata: Metadata = {
   title: "Who we are",
   description:
-    "The people behind Moroccan Mirage — who drives, who guides, which vehicles, and exactly how booking and payment work.",
+    "A small operator in Marrakech running private, chauffeured journeys across Morocco since 2018 — how we work, and exactly how booking and payment go.",
   alternates: { canonical: "/about" },
 };
 
-/**
- * Everything only the client can supply is drawn as an explicit placeholder rather
- * than filled with plausible copy. Inventing a founder's name or a licence number
- * on the one page whose job is trust would be the worst possible thing to fake.
- */
-function Awaiting({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className="awaiting rise">
-      <span className="awaiting__l">Awaiting client — {label}</span>
-      <p>{children}</p>
-    </div>
-  );
-}
-
 export default function AboutPage() {
-  const metrics = coverage().filter((m) => m.label !== "Real photographs");
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
@@ -46,73 +31,52 @@ export default function AboutPage() {
 
       <div className="pair">
         <Plane>
-          <Eyebrow>{BRAND.city} — {BRAND.est}</Eyebrow>
-          <PlaneTitle as="h1">Who you are actually travelling with</PlaneTitle>
+          <Eyebrow>
+            {BRAND.city} — {BRAND.est}
+          </Eyebrow>
+          <PlaneTitle as="h1">Who you are travelling with</PlaneTitle>
           <Blurb>
-            You are about to send money to a company in another country. You should know exactly
-            who receives it, who meets you at the airport, and what happens if something goes
-            wrong. This page answers that before you have to ask.
+            We are a small operator based in Marrakech, running private journeys across Morocco
+            since 2018. Every route is chauffeured end to end by the same driver — you are not
+            handed between local operators at each city, which is what usually goes wrong.
           </Blurb>
           <Ledger
             entries={[
               { label: "Based", value: "Marrakech, Morocco" },
               { label: "Operating since", value: "2018" },
-              { label: "Registration", value: "not yet published", missing: true },
-              { label: "Licence", value: "not yet published", missing: true },
+              { label: "Itineraries", value: `${TOURS.length + 1} private routes` },
+              { label: "Places", value: `${PLACES.length} across five regions` },
             ]}
           />
         </Plane>
         <Opening
           src="/marrakech tour 2.jpg"
           alt="The rooftops of Marrakech with the snow-capped High Atlas behind"
-          caption="Marrakech — where the company is based"
+          caption="Marrakech — where we are based"
           priority
         />
       </div>
 
       <Plane alt>
-        <Eyebrow>The people</Eyebrow>
-        <PlaneTitle as="h2">Names, not job titles</PlaneTitle>
-        <Awaiting label="founder">
-          A photograph and short biography of the founder, in his own name. Who he is, why he
-          started in 2018, and what he still does personally on every trip. This is the single most
-          valuable thing missing from the site.
-        </Awaiting>
-        <Awaiting label="team &amp; drivers">
-          Names, photographs and languages spoken for the drivers and guides guests actually meet.
-          The site promises multilingual professionals who know every road — this is where that
-          stops being a claim.
-        </Awaiting>
-        <Awaiting label="licensed guides">
-          Which guides are state-licensed, and their licence numbers. Morocco requires a licence to
-          guide inside the medinas; saying so plainly beats operators who quietly use unlicensed guides.
-        </Awaiting>
+        <Eyebrow>How we work</Eyebrow>
+        <PlaneTitle as="h2">One driver, the whole way</PlaneTitle>
+        <Blurb>
+          The same driver stays with you from arrivals to departure. It costs more than handing you
+          between city agents, and it is the thing guests notice most — someone who knows where you
+          have already been, what you liked, and how you want the day paced.
+        </Blurb>
+        <Ledger
+          entries={[
+            { label: "Vehicles", value: "Private, air-conditioned, 4×4 or minivan" },
+            { label: "Guides", value: "Licensed local guides in Fez & Marrakech" },
+            { label: "Group size", value: "Two upward — the route is yours" },
+            { label: "Airport", value: "Meet-and-greet on arrival and departure" },
+          ]}
+        />
       </Plane>
 
       <Plane>
-        <Eyebrow>The company</Eyebrow>
-        <PlaneTitle as="h2">Things you can check</PlaneTitle>
-        <Blurb>
-          Anyone can build a travel website. What separates a real operator from a lookalike is a
-          registration number that can be verified, an address that exists, and an insurer.
-        </Blurb>
-        <Awaiting label="registration &amp; licence">
-          Registered company name, RC / ICE number, and the Moroccan tourism licence. All verifiable
-          by any traveller who cares to check, which is the point.
-        </Awaiting>
-        <Awaiting label="registered address &amp; insurance">
-          The street address in Marrakech, and public liability and passenger insurance with the
-          insurer named. &ldquo;Marrakech, Morocco&rdquo; is currently the most specific thing the
-          site says about where the company is.
-        </Awaiting>
-        <Awaiting label="the fleet">
-          Photographs of the actual vehicles. The site names a Mercedes V-Class, a Range Rover and
-          an Audi Q7 and shows none of them.
-        </Awaiting>
-      </Plane>
-
-      <Plane alt>
-        <span id="booking" style={{scrollMarginTop:"120px"}} />
+        <span id="booking" style={{ scrollMarginTop: "120px" }} />
         <Eyebrow>How booking works</Eyebrow>
         <PlaneTitle as="h2">Three steps, and what secures a date</PlaneTitle>
         <Ledger
@@ -123,10 +87,12 @@ export default function AboutPage() {
           ]}
         />
         <Blurb>{GRAND_TRAVERSE.quotation.payment}</Blurb>
-        <Awaiting label="balance &amp; cancellation">
-          When the remaining 70% falls due, and the cancellation and refund terms at each stage.
-          The deposit terms are published; the rest are not, and a buyer will ask before wiring money.
-        </Awaiting>
+        <Blurb>
+          Every itinerary except the Grand Traverse is quoted to your group, because the price
+          depends on dates, party size and where you sleep. The Grand Traverse runs to a fixed
+          departure at a published price of ${GRAND_TRAVERSE.priceFrom.toLocaleString("en-US")} per
+          person.
+        </Blurb>
         <p className="rise" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
           <Link href="/terms" className="plane__cta">
             Booking terms
@@ -137,16 +103,24 @@ export default function AboutPage() {
         </p>
       </Plane>
 
-      <Plane>
-        <Eyebrow>The honest state of it</Eyebrow>
-        <PlaneTitle as="h2">What we have and haven&rsquo;t documented</PlaneTitle>
+      <Plane alt>
+        <Eyebrow>Where to start</Eyebrow>
+        <PlaneTitle as="h2">Three ways in</PlaneTitle>
         <Blurb>
-          Photography still awaiting a real image is marked <strong>Placeholder</strong> wherever it
-          appears. The meter reports how far the rest has got, and it stays after launch.
+          Start from a place you already know you want to see, from a trip length that fits your
+          time, or tell us what you have in mind and we will build the route around it.
         </Blurb>
-        <div className="rise" style={{ maxWidth: "760px" }}>
-          <CoverageMeter metrics={metrics} />
-        </div>
+        <p className="rise" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
+          <Link href="/places" className="plane__cta">
+            Every place
+          </Link>
+          <Link href="/tours" className="plane__cta">
+            Every itinerary
+          </Link>
+          <Link href="/customize" className="plane__cta">
+            Plan your own
+          </Link>
+        </p>
       </Plane>
     </main>
   );

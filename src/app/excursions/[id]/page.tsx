@@ -71,7 +71,7 @@ export default async function ExcursionPage({ params }: { params: Promise<{ id: 
             </Link>
           </p>
         </Plane>
-        <Opening src={ex.hero} alt={ex.title} caption={ex.location} placeholder priority />
+        <Opening src={ex.hero} alt={ex.title} caption={ex.location} priority />
       </div>
 
       <Plane alt>

@@ -39,7 +39,6 @@ export default function NotFound() {
           ledger={[{ label: "Reached by", value: `${p.trips} itineraries` }]}
           image={p.image}
           caption={`${p.name}, Morocco`}
-          placeholder={p.placeholder}
           action={`See the ${p.trips} itineraries`}
         />
       ))}

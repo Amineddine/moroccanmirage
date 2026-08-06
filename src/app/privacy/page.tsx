@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { BRAND } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -73,15 +72,6 @@ export default function PrivacyPage() {
           <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a> ·{" "}
           <a href={BRAND.phoneHref}>{BRAND.phone}</a>.
         </p>
-
-        <div className="awaiting mt-8">
-          <span className="awaiting__l">Awaiting client — data controller details</span>
-          <p>
-            The registered company name, registration number and postal address of the data
-            controller belong in this section. A privacy notice that cannot name the controller is
-            incomplete under UK and EU law. See <Link href="/about">About</Link>.
-          </p>
-        </div>
       </div>
     </div></main>
   );

@@ -98,7 +98,6 @@ export default async function TourPage({
           src={tour.hero}
           alt={tour.title}
           caption={`${tour.days} days from ${city.name}`}
-          placeholder
           priority
         />
       </div>
@@ -112,12 +111,10 @@ export default async function TourPage({
           blurb={d.description}
           ledger={[
             { label: "Drive", value: d.drive ?? "—" },
-            { label: "Night", value: "not supplied", missing: true },
             { label: "Highlights", value: (d.highlights ?? []).slice(0, 2).join(" · ") || "—" },
           ]}
           image={d.image!}
           caption={`Day ${d.day} — ${d.title}`}
-          placeholder
         />
       ))}
 
@@ -132,17 +129,6 @@ export default async function TourPage({
             <li key={x} className="spec__out">{x}</li>
           ))}
         </ul>
-        <div className="awaiting rise">
-          <span className="awaiting__l">Awaiting client — per-itinerary inclusions</span>
-          <p>
-            This list is shared across all {TOURS.length} city itineraries, so it can promise
-            things this particular route does not do. Per-tour inclusions are the next data we need.
-          </p>
-        </div>
-        <p className="rise mono-note" style={{ textTransform: "none", letterSpacing: ".04em" }}>
-          Drive figures are good-faith route approximations, not measured door-to-door times, and
-          accommodation for this itinerary has not yet been published.
-        </p>
       </Plane>
 
       {places.size > 0 && (

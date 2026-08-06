@@ -85,11 +85,7 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
                 value: place.dayTrip ? "Single-day escape" : `${reach.trips} itineraries`,
               },
               { label: "Region", value: REGIONS[place.region] },
-              {
-                label: "On the signature",
-                value: onSignature ? "The Grand Traverse" : "not on this route",
-                missing: !onSignature,
-              },
+              ...(onSignature ? [{ label: "On the signature", value: "The Grand Traverse" }] : []),
             ]}
           />
         </Plane>
@@ -97,7 +93,6 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
           src={place.image.src}
           alt={place.image.alt}
           caption={`${place.name}, Morocco`}
-          placeholder={place.placeholder}
           priority
         />
       </div>
@@ -164,7 +159,6 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
           ledger={[{ label: "Reached by", value: `${p.trips} itineraries` }]}
           image={p.image}
           caption={`${p.name}, Morocco`}
-          placeholder={p.placeholder}
           action={`See the ${p.trips} itineraries`}
         />
       ))}
