@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Tile from "@/components/wall/Tile";
-import { Wall, Stack } from "@/components/wall/Wall";
+import { Pair, Plane, Eyebrow, PlaneTitle, Blurb, Ledger, Opening } from "@/components/plane/Plane";
 import { TOURS, CITY_META, INCLUDED, EXCLUDED, type CityId } from "@/data/tours";
 import { enrichDay } from "@/data/itinerary-scenes";
 import { placesInDay, REGIONS, type RegionId } from "@/data/places";
@@ -24,21 +23,11 @@ export async function generateMetadata({
     title: tour.title,
     description: tour.summary,
     alternates: { canonical: `/tours/${tour.city}/${tour.id}` },
-    openGraph: {
-      title: `${tour.title} — Moroccan Mirage`,
-      description: tour.tagline,
-      images: [{ url: tour.hero, alt: tour.title }],
-    },
+    openGraph: { title: `${tour.title} — Moroccan Mirage`, description: tour.tagline, images: [{ url: tour.hero }] },
   };
 }
 
-/**
- * An itinerary is read in sequence, so the days are a stack of wide tiles rather
- * than a grid — a grid is for scanning. Same tile component, wide variant, day order.
- *
- * No price anywhere: only the Grand Traverse has one. Absence of a price is the
- * normal condition here, not a gap, so it is never drawn as a missing value.
- */
+/** An itinerary is read in sequence, so each day is its own plane and opening. */
 export default async function TourPage({
   params,
 }: {
@@ -50,8 +39,6 @@ export default async function TourPage({
 
   const city = CITY_META[tour.city as CityId];
   const days = tour.itinerary.map(enrichDay);
-
-  // Regions and places this route crosses — derived from the days, not tagged by hand.
   const regions = new Set<RegionId>();
   const places = new Map<string, string>();
   for (const d of days) {
@@ -60,8 +47,7 @@ export default async function TourPage({
       places.set(p.id, p.name);
     }
   }
-
-  const related = TOURS.filter((t) => t.city === tour.city && t.id !== tour.id).slice(0, 4);
+  const related = TOURS.filter((t) => t.city === tour.city && t.id !== tour.id).slice(0, 2);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -72,187 +58,121 @@ export default async function TourPage({
     itinerary: {
       "@type": "ItemList",
       numberOfItems: days.length,
-      itemListElement: days.map((d) => ({
-        "@type": "ListItem",
-        position: d.day,
-        name: d.title,
-      })),
+      itemListElement: days.map((d) => ({ "@type": "ListItem", position: d.day, name: d.title })),
     },
     provider: { "@type": "TravelAgency", name: "Moroccan Mirage", url: SITE_URL },
   };
 
   return (
     <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="mx-auto max-w-[1220px] px-6 pt-28 pb-12 lg:px-12 md:pt-36">
-        <nav className="mono-note mb-7">
-          <Link href="/tours" className="hover:text-gold">
-            Itineraries
-          </Link>
-          <span className="text-faint"> / </span>
-          <Link href={`/tours/${tour.city}`} className="hover:text-gold">
-            From {city.name}
-          </Link>
-        </nav>
-
-        <p className="tile__eyebrow !text-[10.5px] !tracking-[0.30em]">
-          <span aria-hidden className="tile__star">
-            ✦
-          </span>
-          Departing {city.name}
-        </p>
-        <h1 className="font-display mt-5 max-w-[20ch] text-[clamp(2.1rem,5vw,3.5rem)] leading-[1.05] font-light text-bone">
-          {tour.title}
-        </h1>
-        <p className="mt-6 max-w-[56ch] text-[16px] leading-[1.8] text-muted">{tour.tagline}</p>
-
-        <dl className="mt-10 grid gap-px border border-gold bg-gold sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { k: "Duration", v: `${tour.days} days / ${tour.nights} nights` },
-            { k: "Route", v: `${tour.start} → ${tour.end}` },
-            {
-              k: "Crosses",
-              v: [...regions].map((r) => REGIONS[r].replace(/^The /, "")).join(" · ") || "—",
-            },
-            { k: "Price", v: "Quote on enquiry" },
-          ].map((f) => (
-            <div key={f.k} className="bg-panel px-6 py-5">
-              <dt className="mono-note">{f.k}</dt>
-              <dd className="mt-2 text-[15px] leading-snug text-bone">{f.v}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="mt-8 flex flex-wrap items-center gap-5">
-          <Link href="/contact" className="nav-cta !ml-0 !px-7 !py-4">
-            Request a quote
-          </Link>
-          <p className="mono-note !normal-case !tracking-[0.06em] text-faint">
-            Private departure on your dates — we reply within 24 hours.
+      <div className="pair">
+        <Plane>
+          <Eyebrow>
+            <Link href={`/tours/${tour.city}`} className="plane__link">
+              From {city.name}
+            </Link>
+            <span style={{ opacity: 0.6 }}>/ {tour.days} days</span>
+          </Eyebrow>
+          <PlaneTitle as="h1">{tour.title}</PlaneTitle>
+          <Blurb>{tour.summary}</Blurb>
+          <Ledger
+            entries={[
+              { label: "Duration", value: `${tour.days} days / ${tour.nights} nights` },
+              { label: "Route", value: `${tour.start} → ${tour.end}` },
+              {
+                label: "Crosses",
+                value: [...regions].map((r) => REGIONS[r].replace(/^The /, "")).join(" · ") || "—",
+              },
+              { label: "Price", value: "Quote on enquiry" },
+            ]}
+          />
+          <p className="rise">
+            <Link href="/contact" className="plane__cta">
+              Request a quote
+            </Link>
           </p>
-        </div>
-      </section>
+        </Plane>
+        <Opening
+          src={tour.hero}
+          alt={tour.title}
+          caption={`${tour.days} days from ${city.name}`}
+          placeholder
+          priority
+        />
+      </div>
 
-      <section className="mx-auto max-w-[1220px] px-6 pb-20 lg:px-12 md:pb-24">
-        <h2 className="font-display mb-6 text-[clamp(1.4rem,2.8vw,2rem)] font-light text-bone">
-          Day by day
-        </h2>
-        <Stack>
-          {days.map((d, i) => (
-            <Tile
-              key={d.day}
-              wide
-              alt={i % 2 === 1}
-              priority={i === 0}
-              eyebrow={`Day ${String(d.day).padStart(2, "0")}`}
-              title={d.title}
-              image={d.image!}
-              placeholder
-              blurb={d.description}
-              lines={[
-                { label: "Drive", value: d.drive ?? "—", note: "unverified" },
-                { label: "Night", value: "not supplied", missing: true },
-              ]}
-              chips={d.highlights}
-            />
+      {days.map((d, i) => (
+        <Pair
+          key={d.day}
+          alt={i % 2 === 1}
+          eyebrow={`Day ${String(d.day).padStart(2, "0")}`}
+          title={d.title}
+          blurb={d.description}
+          ledger={[
+            { label: "Drive", value: d.drive ?? "—" },
+            { label: "Night", value: "not supplied", missing: true },
+            { label: "Highlights", value: (d.highlights ?? []).slice(0, 2).join(" · ") || "—" },
+          ]}
+          image={d.image!}
+          caption={`Day ${d.day} — ${d.title}`}
+          placeholder
+        />
+      ))}
+
+      <Plane>
+        <Eyebrow>Included</Eyebrow>
+        <PlaneTitle as="h2">What the price covers</PlaneTitle>
+        <ul className="spec rise">
+          {INCLUDED.map((x) => (
+            <li key={x} className="spec__in">{x}</li>
           ))}
-        </Stack>
-        <p className="mono-note mt-5 !normal-case !tracking-[0.06em] text-faint">
-          Drive figures are good-faith route approximations and are being verified against measured
-          door-to-door times. Accommodation for this itinerary has not yet been published.
-        </p>
-      </section>
-
-      {places.size > 0 && (
-        <section className="border-t border-bone/[0.07] bg-abyss">
-          <div className="mx-auto max-w-[1220px] px-6 py-16 lg:px-12 md:py-20">
-            <h2 className="font-display mb-5 text-[clamp(1.3rem,2.6vw,1.9rem)] font-light text-bone">
-              Places on this route
-            </h2>
-            <ul className="flex flex-wrap gap-2">
-              {[...places.entries()].map(([id, name]) => (
-                <li key={id}>
-                  <Link href={`/places/${id}`} className="tile__chip hover:!border-gold">
-                    {name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
-
-      <section className="mx-auto max-w-[1220px] px-6 py-16 lg:px-12 md:py-20">
-        <div className="grid gap-px border border-gold bg-gold md:grid-cols-2">
-          <div className="bg-panel p-7 md:p-9">
-            <p className="plate-label">Included</p>
-            <ul className="mt-6 space-y-3">
-              {INCLUDED.map((x) => (
-                <li
-                  key={x}
-                  className="flex items-start gap-3 text-[14.5px] leading-[1.7] text-bone-dim"
-                >
-                  <span aria-hidden className="mt-[7px] h-[5px] w-[5px] shrink-0 rotate-45 bg-gold" />
-                  <span>{x}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="bg-panel-2 p-7 md:p-9">
-            <p className="plate-label !text-clay">Not included</p>
-            <ul className="mt-6 space-y-3">
-              {EXCLUDED.map((x) => (
-                <li
-                  key={x}
-                  className="flex items-start gap-3 text-[14.5px] leading-[1.7] text-muted"
-                >
-                  <span
-                    aria-hidden
-                    className="mt-[7px] h-[5px] w-[5px] shrink-0 rotate-45 border border-faint"
-                  />
-                  <span>{x}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <div className="awaiting mt-6">
+          {EXCLUDED.map((x) => (
+            <li key={x} className="spec__out">{x}</li>
+          ))}
+        </ul>
+        <div className="awaiting rise">
           <span className="awaiting__l">Awaiting client — per-itinerary inclusions</span>
           <p>
-            This list is currently shared across all {TOURS.length} city itineraries, so it can
-            promise things this particular route does not do. Per-tour inclusions and exclusions
-            are the next data we need.
+            This list is shared across all {TOURS.length} city itineraries, so it can promise
+            things this particular route does not do. Per-tour inclusions are the next data we need.
           </p>
         </div>
-      </section>
+        <p className="rise mono-note" style={{ textTransform: "none", letterSpacing: ".04em" }}>
+          Drive figures are good-faith route approximations, not measured door-to-door times, and
+          accommodation for this itinerary has not yet been published.
+        </p>
+      </Plane>
 
-      {related.length > 0 && (
-        <section className="border-t border-bone/[0.07] bg-abyss">
-          <div className="mx-auto max-w-[1220px] px-6 py-16 lg:px-12 md:py-20">
-            <h2 className="font-display mb-6 text-[clamp(1.3rem,2.6vw,1.9rem)] font-light text-bone">
-              Other departures from {city.name}
-            </h2>
-            <Wall>
-              {related.map((t, i) => (
-                <Tile
-                  key={t.id}
-                  alt={i % 4 === 1 || i % 4 === 2}
-                  eyebrow={`${t.days} days / ${t.nights} nights`}
-                  title={t.title}
-                  href={`/tours/${t.city}/${t.id}`}
-                  image={{ src: t.image, alt: t.title }}
-                  blurb={t.tagline}
-                  footLeft={`${t.start} → ${t.end}`}
-                />
-              ))}
-            </Wall>
-          </div>
-        </section>
+      {places.size > 0 && (
+        <Plane alt>
+          <Eyebrow>Places on this route</Eyebrow>
+          <PlaneTitle as="h2">Where it reaches</PlaneTitle>
+          <p className="rise" style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+            {[...places.entries()].map(([id, name]) => (
+              <Link key={id} href={`/places/${id}`} className="filter-chip">
+                {name}
+              </Link>
+            ))}
+          </p>
+        </Plane>
       )}
+
+      {related.map((t, i) => (
+        <Pair
+          key={t.id}
+          alt={i % 2 === 0}
+          eyebrow={`Also from ${city.name}`}
+          title={t.title}
+          href={`/tours/${t.city}/${t.id}`}
+          blurb={t.tagline}
+          ledger={[{ label: "Duration", value: `${t.days} days / ${t.nights} nights` }]}
+          image={{ src: t.image, alt: t.title }}
+          caption={`${t.days} days from ${city.name}`}
+          action="See the day-by-day"
+        />
+      ))}
     </main>
   );
 }

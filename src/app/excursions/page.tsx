@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Tile from "@/components/wall/Tile";
-import { Wall } from "@/components/wall/Wall";
+import { Pair, Plane, Eyebrow, PlaneTitle, Blurb } from "@/components/plane/Plane";
 import { EXCURSIONS } from "@/data/excursions";
 import { SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Day trips",
   description:
-    "Seven single-day escapes from Marrakech and the north — the High Atlas, the stone desert, the waterfalls and the blue city, each back the same evening.",
+    "Seven single-day escapes — the High Atlas, the stone desert, the waterfalls and the blue city, each back the same evening.",
   alternates: { canonical: "/excursions" },
 };
 
@@ -27,51 +26,50 @@ export default function ExcursionsPage() {
   };
 
   return (
-    <main className="mx-auto max-w-[1220px] px-6 pt-28 pb-24 lg:px-12 md:pt-36 md:pb-32">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <p className="tile__eyebrow !text-[10.5px] !tracking-[0.30em]">
-        <span aria-hidden className="tile__star">
-          ✦
-        </span>
-        Out and back the same day
-      </p>
-      <h1 className="font-display mt-5 max-w-[16ch] text-[clamp(2.2rem,5.4vw,3.8rem)] leading-[1.03] font-light text-bone">
-        Day trips
-      </h1>
-      <p className="mt-7 max-w-[58ch] text-[16px] leading-[1.8] text-muted">
-        {EXCURSIONS.length} single-day escapes, private and chauffeured. Useful on their own, and
-        useful for filling the day either side of a longer route.
-      </p>
+      <Plane>
+        <Eyebrow>Out and back the same day</Eyebrow>
+        <PlaneTitle as="h1">Day trips</PlaneTitle>
+        <Blurb>
+          {EXCURSIONS.length} single-day escapes, private and chauffeured. Useful on their own, and
+          useful for filling the day either side of a longer route.
+        </Blurb>
+      </Plane>
 
-      <div className="mt-12">
-        <Wall>
-          {EXCURSIONS.map((e, i) => (
-            <Tile
-              key={e.id}
-              alt={i % 4 === 1 || i % 4 === 2}
-              priority={i < 3}
-              eyebrow={e.location}
-              title={e.title}
-              href={`/excursions/${e.id}`}
-              image={{ src: e.image, alt: e.title }}
-              blurb={e.blurb}
-              lines={[{ label: "Duration", value: e.duration }]}
-              footLeft="Quote on enquiry"
-            />
-          ))}
-        </Wall>
-      </div>
+      {EXCURSIONS.map((e, i) => (
+        <Pair
+          key={e.id}
+          alt={i % 2 === 1}
+          priority={i === 0}
+          eyebrow={`${e.location} · ${e.duration}`}
+          title={e.title}
+          href={`/excursions/${e.id}`}
+          blurb={e.blurb}
+          ledger={[
+            { label: "Duration", value: e.duration },
+            { label: "Departs", value: "Your accommodation" },
+            { label: "Price", value: "Quote on enquiry" },
+          ]}
+          image={{ src: e.image, alt: e.title }}
+          caption={e.location}
+          action="See the day"
+        />
+      ))}
 
-      <p className="mono-note mt-6 !normal-case !tracking-[0.06em] text-faint">
-        Prefer several days?{" "}
-        <Link href="/tours" className="text-gold underline underline-offset-4">
-          See the full itineraries →
-        </Link>
-      </p>
+      <Plane alt>
+        <Eyebrow>Prefer several days?</Eyebrow>
+        <PlaneTitle as="h2">The full itineraries</PlaneTitle>
+        <Blurb>
+          Twenty-three multi-day routes run the length of the country, from three days to fifteen.
+        </Blurb>
+        <p className="rise">
+          <Link href="/tours" className="plane__cta">
+            Every itinerary
+          </Link>
+        </p>
+      </Plane>
     </main>
   );
 }

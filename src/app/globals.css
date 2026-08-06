@@ -327,21 +327,6 @@ body {
   .navbar--solid .nav-cta:hover { background: var(--color-gold); color: var(--color-panel); }
 
   /* ── legacy nav panels ── */
-  .nav-link {
-    font-family: var(--font-plex-mono), monospace;
-    font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase;
-    color: var(--color-bone-dim); padding: 10px 14px; background: none; border: 0;
-    cursor: pointer; transition: color .3s ease;
-  }
-  .nav-link:hover, .nav-link--on { color: var(--color-gold); }
-  .nav-cta {
-    font-family: var(--font-plex-mono), monospace;
-    font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase;
-    color: var(--color-gold); border: 1px solid var(--color-gold);
-    padding: 10px 18px; margin-left: 8px; background: rgba(168,118,29,.07);
-    transition: background-color .3s ease, color .3s ease;
-  }
-  .nav-cta:hover { background: var(--color-gold); color: var(--color-panel); }
 
   .nav-grid {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
@@ -546,4 +531,66 @@ select.field option { background: var(--color-panel); color: var(--color-bone); 
     font-family: var(--font-plex-mono), monospace; font-size: 10px;
     letter-spacing: .16em; text-transform: uppercase; color: var(--color-muted);
   }
+}
+
+@layer components {
+  /* ── strip — the homepage's fast form. Small cards, uncropped images,
+     two or three at a time. Deliberately NOT the plane/opening rhythm, so the
+     front page reads faster and more varied than any subpage. ── */
+  .strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--bone-line); border-block: 1px solid var(--bone-line);
+    container-type: inline-size;
+  }
+  .strip--2 { grid-template-columns: repeat(2, 1fr); }
+  .strip__card {
+    display: flex; flex-direction: column; background: var(--color-panel);
+    text-decoration: none; transition: background-color .35s ease;
+  }
+  .strip__card:hover { background: var(--color-panel-2); }
+  .strip__img { position: relative; display: block; overflow: hidden; }
+  .strip__img img { display: block; width: 100%; height: auto; }
+  .strip__meta { display: flex; flex-direction: column; gap: 8px; padding: clamp(18px,2.2cqi,30px) clamp(18px,2.2cqi,32px) clamp(22px,2.6cqi,34px); }
+  .strip__eyebrow {
+    font-family: var(--font-plex-mono), monospace; font-size: 9.5px;
+    letter-spacing: .24em; text-transform: uppercase; color: var(--color-gold);
+  }
+  .strip__title {
+    font-family: var(--font-fraunces), serif; font-weight: 400;
+    font-size: clamp(1.3rem, 2.2cqi, 1.9rem); line-height: 1.12; color: var(--color-bone);
+    letter-spacing: -.012em;
+  }
+  .strip__note { font-size: 14.5px; line-height: 1.6; color: var(--color-bone-dim); }
+
+  /* cream CTA for use over photography */
+  .plane__cta--light { color: #F4EDDD; border-color: rgba(244,237,221,.75); background: rgba(18,14,9,.3); }
+  .plane__cta--light:hover { background: #F4EDDD; color: #161616; }
+
+  @media (max-width: 860px) {
+    .strip, .strip--2 { grid-template-columns: 1fr; }
+  }
+}
+
+@layer components {
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 6px; }
+  .filters__div { width: 1px; height: 18px; background: var(--bone-line); margin: 0 6px; }
+  .filters__n { margin-left: auto; font-family: var(--font-plex-mono), monospace; font-size: 10px;
+                letter-spacing: .16em; text-transform: uppercase; color: var(--color-muted); }
+  .filter-chip {
+    font-family: var(--font-plex-mono), monospace; font-size: 10px; letter-spacing: .16em;
+    text-transform: uppercase; border: 1px solid var(--bone-line); padding: 9px 14px;
+    color: var(--color-bone-dim); text-decoration: none; transition: border-color .3s ease, color .3s ease;
+  }
+  .filter-chip:hover { border-color: var(--color-gold); color: var(--color-gold); }
+  .filter-chip--on { border-color: var(--color-gold); color: var(--color-gold); background: rgba(168,118,29,.08); }
+
+  .spec { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px 34px;
+          grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .spec li { font-size: 15px; line-height: 1.65; padding-left: 20px; position: relative; }
+  .spec__in { color: var(--color-bone-dim); }
+  .spec__out { color: var(--color-muted); }
+  .spec__in::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 6px;
+                      transform: rotate(45deg); background: var(--color-gold); }
+  .spec__out::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 6px;
+                       transform: rotate(45deg); border: 1px solid var(--color-faint); }
 }

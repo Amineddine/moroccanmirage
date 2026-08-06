@@ -1,61 +1,48 @@
 import Link from "next/link";
-import Tile from "@/components/wall/Tile";
-import { Wall } from "@/components/wall/Wall";
+import { Pair, Plane, Eyebrow, PlaneTitle, Blurb } from "@/components/plane/Plane";
 import { homepagePlaces, REGIONS } from "@/lib/catalogue";
 
-/** A 404 is still a page of the site, so it gets the wall — four real ways onward. */
+/** A 404 is still a page of the site, so it gets a plane and two real ways onward. */
 export default function NotFound() {
-  const places = homepagePlaces().slice(0, 4);
+  const places = homepagePlaces().slice(0, 2);
 
   return (
-    <main className="mx-auto max-w-[1220px] px-6 pt-32 pb-24 lg:px-12 md:pt-40 md:pb-32">
-      <p className="tile__eyebrow !text-[10.5px] !tracking-[0.30em]">
-        <span aria-hidden className="tile__star">
-          ✦
-        </span>
-        404
-      </p>
-      <h1 className="font-display mt-5 max-w-[16ch] text-[clamp(2.2rem,5.4vw,3.8rem)] leading-[1.03] font-light text-bone">
-        That road doesn&rsquo;t go anywhere
-      </h1>
-      <p className="mt-7 max-w-[52ch] text-[16px] leading-[1.8] text-muted">
-        The page you asked for isn&rsquo;t here. These four are, and they are where most journeys
-        start.
-      </p>
+    <main>
+      <Plane>
+        <Eyebrow>404</Eyebrow>
+        <PlaneTitle as="h1">That road doesn&rsquo;t go anywhere</PlaneTitle>
+        <Blurb>
+          The page you asked for isn&rsquo;t here. These two are, and they are where most journeys
+          start.
+        </Blurb>
+        <p className="rise" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
+          <Link href="/" className="plane__cta">
+            Homepage
+          </Link>
+          <Link href="/tours" className="plane__cta">
+            Every itinerary
+          </Link>
+          <Link href="/contact" className="plane__cta">
+            Talk to us
+          </Link>
+        </p>
+      </Plane>
 
-      <div className="mt-12">
-        <Wall>
-          {places.map((p, i) => (
-            <Tile
-              key={p.id}
-              alt={i % 4 === 1 || i % 4 === 2}
-              eyebrow={REGIONS[p.region]}
-              title={p.name}
-              href={`/places/${p.id}`}
-              image={p.image}
-              placeholder={p.placeholder}
-              blurb={p.blurb}
-              footLeft={`In ${p.trips} itineraries`}
-            />
-          ))}
-        </Wall>
-      </div>
-
-      <p className="mono-note mt-8 !normal-case !tracking-[0.06em] text-faint">
-        Or go to{" "}
-        <Link href="/" className="text-gold underline underline-offset-4">
-          the homepage
-        </Link>
-        ,{" "}
-        <Link href="/tours" className="text-gold underline underline-offset-4">
-          every itinerary
-        </Link>{" "}
-        or{" "}
-        <Link href="/contact" className="text-gold underline underline-offset-4">
-          talk to us
-        </Link>
-        .
-      </p>
+      {places.map((p, i) => (
+        <Pair
+          key={p.id}
+          alt={i % 2 === 1}
+          eyebrow={REGIONS[p.region]}
+          title={p.name}
+          href={`/places/${p.id}`}
+          blurb={p.blurb}
+          ledger={[{ label: "Reached by", value: `${p.trips} itineraries` }]}
+          image={p.image}
+          caption={`${p.name}, Morocco`}
+          placeholder={p.placeholder}
+          action={`See the ${p.trips} itineraries`}
+        />
+      ))}
     </main>
   );
 }
