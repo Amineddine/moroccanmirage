@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <main className="mx-auto max-w-[760px] px-6 pt-28 pb-24 lg:px-12 md:pt-36 md:pb-32">
-      <p className="tile__eyebrow !text-[10.5px] !tracking-[0.30em]">
-        <span aria-hidden className="tile__star">
+    <main className="pair"><div className="plane">
+      <p className="plane__eyebrow">
+        <i aria-hidden>
           ✦
-        </span>
+        </i>
         Legal
       </p>
       <h1 className="font-display mt-5 text-[clamp(2rem,4.6vw,3.2rem)] leading-[1.05] font-light text-bone">
@@ -88,6 +88,6 @@ export default function TermsPage() {
           </p>
         </div>
       </div>
-    </main>
+    </div></main>
   );
 }

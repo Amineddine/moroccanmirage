@@ -1,406 +1,284 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
+import { useMemo, useState } from "react";
 import { sendInquiry } from "@/lib/inquiry";
-import Reveal from "@/components/ui/Reveal";
+import { CITY_META, CITY_IDS, TOURS, type CityId } from "@/data/tours";
+import { REGIONS, type RegionId } from "@/data/places";
 
-const STEPS = [
-  "Who is traveling?",
-  "Arrival Timeline",
-  "Travel Composition",
-  "Distinct Regions",
-  "Pacing & Energy",
-  "Accommodations",
-  "Inspirations",
-  "Final Details",
-] as const;
+/**
+ * A planning flow, not a form.
+ *
+ * Six real choices — how long, where you land, which regions, what pace, which
+ * season, how many of you. As the answers accumulate, the panel beside them
+ * narrows the actual catalogue to the itineraries that match, so the flow ends in
+ * a genuine enquiry with a shortlist attached rather than a blank message box.
+ *
+ * Every figure comes from the catalogue. Nothing is invented, and no price is
+ * implied — only the Grand Traverse has one.
+ */
 
-const COMPOSITION = ["Solo Traveler", "Couple / Pair", "Family with Kids", "Group of Friends"];
-const REGIONS = [
-  "Sahara & Golden Dunes",
-  "Atlas Mountain Valleys",
-  "Imperial Medinas",
-  "Coastal Retreats",
-  "Undecided",
-];
-const PACING = ["Relaxed & Immersive", "Curated Balance", "Intense Exploration"];
-const STAYS = [
-  "Authentic Palatial Riads",
-  "Sahara Luxury Tents",
-  "Modern 5-Star Resorts",
-  "A Mix of Everything",
-];
-const INSPIRATIONS = [
-  "Architecture & History",
-  "Gastronomy & Tasting",
-  "Atlas Trekking",
-  "Desert Photography",
-  "Hammams & Wellness",
-];
-
-type FormState = {
-  name: string;
-  email: string;
-  whatsapp: string;
-  arrival: string;
+type Answers = {
   duration: string;
-  composition: string;
-  region: string;
-  pacing: string;
-  stay: string;
-  inspirations: string[];
-  budget: string;
-  desires: string;
+  from: string;
+  regions: RegionId[];
+  pace: string;
+  season: string;
+  party: string;
 };
 
-const INITIAL: FormState = {
-  name: "",
-  email: "",
-  whatsapp: "",
-  arrival: "",
-  duration: "",
-  composition: "",
-  region: "",
-  pacing: "",
-  stay: "",
-  inspirations: [],
-  budget: "",
-  desires: "",
-};
+const DURATIONS = [
+  { id: "3-5", label: "3–5 days", min: 3, max: 5, note: "A first taste — the desert or the north" },
+  { id: "6-8", label: "6–8 days", min: 6, max: 8, note: "The classic loop, unhurried" },
+  { id: "9-12", label: "9–12 days", min: 9, max: 12, note: "Coast, cities, Sahara and Atlas" },
+  { id: "13-15", label: "13–15 days", min: 13, max: 15, note: "The whole country, strait to ocean" },
+];
 
-export default function CustomizeClient() {
+const PACES = [
+  { id: "slow", label: "Slow", note: "Two nights in most places, short drives" },
+  { id: "balanced", label: "Balanced", note: "A mix of moving days and settled ones" },
+  { id: "full", label: "See everything", note: "Long, spectacular driving days" },
+];
+
+const SEASONS = [
+  { id: "spring", label: "March – May", note: "Rose valley in bloom, comfortable everywhere" },
+  { id: "summer", label: "June – August", note: "Hot inland; coast and mountains stay pleasant" },
+  { id: "autumn", label: "September – November", note: "Clear desert skies, the busiest season" },
+  { id: "winter", label: "December – February", note: "Crisp days, possible Atlas snow" },
+];
+
+const PARTIES = [
+  { id: "2", label: "Two of us", note: "Saloon or 4×4" },
+  { id: "3-4", label: "Three or four", note: "4×4" },
+  { id: "5-7", label: "Five to seven", note: "Minivan" },
+  { id: "8+", label: "Eight or more", note: "More than one vehicle" },
+];
+
+const STEPS = ["Duration", "Arrival", "Regions", "Pace", "Season", "Party"] as const;
+
+export default function CustomizeClient({
+  regionsByTrip,
+}: {
+  regionsByTrip: Record<string, RegionId[]>;
+}) {
   const [step, setStep] = useState(0);
-  const [form, setForm] = useState<FormState>(INITIAL);
-  const [done, setDone] = useState(false);
+  const [a, setA] = useState<Answers>({ duration: "", from: "", regions: [], pace: "", season: "", party: "" });
   const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const set = <K extends keyof FormState>(key: K, value: FormState[K]) =>
-    setForm((f) => ({ ...f, [key]: value }));
+  /** The live shortlist — the real catalogue, narrowed by the answers so far. */
+  const matches = useMemo(
+    () =>
+      TOURS.filter((t) => {
+        if (a.duration) {
+          const d = DURATIONS.find((x) => x.id === a.duration);
+          if (d && (t.days < d.min || t.days > d.max)) return false;
+        }
+        if (a.from && t.city !== a.from) return false;
+        if (a.regions.length) {
+          const rs = regionsByTrip[t.id] ?? [];
+          if (!a.regions.every((r) => rs.includes(r))) return false;
+        }
+        return true;
+      }),
+    [a, regionsByTrip]
+  );
 
-  const submit = async () => {
-    if (sending) return;
+  const set = <K extends keyof Answers>(k: K, v: Answers[K]) => setA((p) => ({ ...p, [k]: v }));
+  const toggleRegion = (r: RegionId) =>
+    setA((p) => ({
+      ...p,
+      regions: p.regions.includes(r) ? p.regions.filter((x) => x !== r) : [...p.regions, r],
+    }));
+
+  const answered = [a.duration, a.from, a.regions.length ? "y" : "", a.pace, a.season, a.party];
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
     setSending(true);
     setError(null);
-    const out = await sendInquiry({
-      subject: `New trip commission — ${form.name}`,
-      name: form.name,
-      email: form.email,
-      whatsapp: form.whatsapp,
-      arrival: form.arrival,
-      duration: form.duration,
-      composition: form.composition,
-      regions: form.region,
-      pacing: form.pacing,
-      accommodation: form.stay,
-      inspirations: form.inspirations.join(", "),
-      budget: form.budget,
-      desires: form.desires,
+    const fd = new FormData(e.currentTarget);
+    const res = await sendInquiry({
+      subject: `Trip plan — ${a.duration || "any length"} from ${a.from ? CITY_META[a.from as CityId].name : "anywhere"}`,
+      name: String(fd.get("name") ?? ""),
+      email: String(fd.get("email") ?? ""),
+      whatsapp: String(fd.get("whatsapp") ?? ""),
+      arrival: String(fd.get("arrival") ?? ""),
+      message: String(fd.get("message") ?? ""),
+      botcheck: String(fd.get("botcheck") ?? ""),
+      duration: DURATIONS.find((d) => d.id === a.duration)?.label ?? "not specified",
+      arrivalCity: a.from ? CITY_META[a.from as CityId].name : "not specified",
+      regions: a.regions.map((r) => REGIONS[r]).join(", ") || "not specified",
+      pace: PACES.find((p) => p.id === a.pace)?.label ?? "not specified",
+      season: SEASONS.find((s) => s.id === a.season)?.label ?? "not specified",
+      party: PARTIES.find((p) => p.id === a.party)?.label ?? "not specified",
+      shortlist: matches.slice(0, 5).map((t) => t.title).join(" | ") || "no exact match in catalogue",
     });
     setSending(false);
-    if (out.success) {
-      setDone(true);
-      window.scrollTo({ top: 0 });
-    } else {
-      setError(out.error ?? "Something went wrong sending your commission. Please try again.");
-    }
-  };
+    if (res.success) setSent(true);
+    else setError(res.error ?? "Something went wrong. Please try again.");
+  }
 
-  const canAdvance = (() => {
-    switch (step) {
-      case 0:
-        return form.name.trim() !== "" && /\S+@\S+\.\S+/.test(form.email);
-      case 2:
-        return form.composition !== "";
-      case 3:
-        return form.region !== "";
-      case 4:
-        return form.pacing !== "";
-      case 5:
-        return form.stay !== "";
-      default:
-        return true;
-    }
-  })();
-
-  const next = () => {
-    if (step === STEPS.length - 1) {
-      void submit();
-      return;
-    }
-    setStep((s) => s + 1);
-    window.scrollTo({ top: 0 });
-  };
-
-  if (done) {
+  if (sent) {
     return (
-      <main data-horizon="55,0,COMMISSIONED" className="flex min-h-screen items-center bg-night">
-        <div className="mx-auto max-w-2xl px-6 py-40 text-center">
-          <Reveal>
-            <span aria-hidden className="font-display text-6xl text-gold">✓</span>
-            <h1 className="font-display mt-8 text-4xl font-light text-bone md:text-5xl">
-              Your journey is <span className="italic text-amber">commissioned</span>
-            </h1>
-            <p className="mt-8 text-[16px] leading-[1.85] text-bone-dim">
-              Thank you. Our luxury travel curators are reviewing your exact requirements and will
-              return an exquisitely detailed proposal within 24 hours.
-            </p>
-            <p className="mono-note mt-12">
-              Specification MM-{new Date().getFullYear()} · filed for {form.name || "you"}
-            </p>
-          </Reveal>
-        </div>
-      </main>
+      <div className="plane">
+        <p className="plane__eyebrow"><i aria-hidden>✦</i> Sent</p>
+        <h2 className="plane__title">We have your plan</h2>
+        <p className="plane__blurb">
+          It arrived with your answers and the {Math.min(matches.length, 5)} closest itineraries
+          attached, so the reply will be a real proposal rather than a request for more detail. We
+          answer within 24 hours.
+        </p>
+        <p><Link href="/tours" className="plane__cta">Browse while you wait</Link></p>
+      </div>
     );
   }
 
   return (
-    <main data-horizon="60,-2,COMMISSION" className="min-h-screen bg-night">
-      <div className="mx-auto max-w-[1240px] px-6 pb-32 pt-40 lg:px-12">
-        {/* header */}
-        <Reveal>
-          <div className="flex items-center gap-4">
-            <span className="plate-label">The Commission</span>
-            <span className="rule-gold w-16" />
-            <span className="mono-note">Eight questions</span>
-          </div>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <h1 className="font-display mt-7 max-w-3xl text-[clamp(2.6rem,5.4vw,5rem)] font-light leading-[1.03] text-bone">
-            Craft Your <span className="italic text-amber">Signature</span> Journey.
-          </h1>
-        </Reveal>
+    <div className="flow">
+      <div className="flow__main">
+        <ol className="flow__rail" aria-label="Progress">
+          {STEPS.map((s, i) => (
+            <li key={s}>
+              <button
+                type="button"
+                className={`flow__step${i === step ? " is-on" : ""}${answered[i] ? " is-done" : ""}`}
+                onClick={() => setStep(i)}
+                aria-current={i === step ? "step" : undefined}
+              >
+                <span>{String(i + 1).padStart(2, "0")}</span> {s}
+              </button>
+            </li>
+          ))}
+        </ol>
 
-        {/* progress */}
-        <div className="mt-16 mb-12">
-          <div className="flex items-baseline justify-between">
-            <p className="font-mono text-[11px] tracking-[0.3em] text-gold uppercase">
-              {String(step + 1).padStart(2, "0")} — {STEPS[step]}
+        <div className="flow__panel">
+          {step === 0 && (
+            <Choice q="How long do you have?" help="Including the days you fly. Most people underestimate the driving."
+              options={DURATIONS} value={a.duration} onPick={(v) => { set("duration", v); setStep(1); }} />
+          )}
+          {step === 1 && (
+            <Choice q="Where do you land?" help="We meet you at arrivals, and the route is built outward from there."
+              options={CITY_IDS.map((c) => ({
+                id: c,
+                label: CITY_META[c].name,
+                note: `${CITY_META[c].epithet} · ${TOURS.filter((t) => t.city === c).length} routes`,
+              }))}
+              value={a.from} onPick={(v) => { set("from", v); setStep(2); }} />
+          )}
+          {step === 2 && (
+            <fieldset className="choice">
+              <legend className="choice__q">What do you want to see?</legend>
+              <p className="choice__help">Pick any number. Choosing fewer leaves more room to go deep.</p>
+              <div className="choice__grid">
+                {(Object.keys(REGIONS) as RegionId[]).map((r) => (
+                  <button key={r} type="button" aria-pressed={a.regions.includes(r)}
+                    className={`choice__opt${a.regions.includes(r) ? " is-on" : ""}`}
+                    onClick={() => toggleRegion(r)}>
+                    <span className="choice__label">{REGIONS[r]}</span>
+                  </button>
+                ))}
+              </div>
+              <button type="button" className="plane__cta" onClick={() => setStep(3)}>Continue</button>
+            </fieldset>
+          )}
+          {step === 3 && (
+            <Choice q="What pace suits you?" help="This decides how many nights you spend in one place."
+              options={PACES} value={a.pace} onPick={(v) => { set("pace", v); setStep(4); }} />
+          )}
+          {step === 4 && (
+            <Choice q="When are you thinking?" help="Season changes what the country looks like more than anything else."
+              options={SEASONS} value={a.season} onPick={(v) => { set("season", v); setStep(5); }} />
+          )}
+          {step === 5 && (
+            <Choice q="How many of you?" help="This decides the vehicle, and it affects the price per person."
+              options={PARTIES} value={a.party} onPick={(v) => set("party", v)} />
+          )}
+
+          {step < 5 && (
+            <p className="flow__skip">
+              <button type="button" onClick={() => setStep((s) => Math.min(5, s + 1))}>Skip this →</button>
             </p>
-            <p className="mono-note">
-              {String(step + 1).padStart(2, "0")} / {String(STEPS.length).padStart(2, "0")}
-            </p>
-          </div>
-          <div className="mt-4 h-px w-full bg-bone/10">
-            <div
-              className="h-px bg-gold transition-all duration-700 ease-out"
-              style={{ width: `${((step + 1) / STEPS.length) * 100}%`, boxShadow: "0 0 8px rgba(168,118,29,0.4)" }}
-            />
-          </div>
+          )}
         </div>
 
-        {/* step body */}
-        <div className="min-h-[360px]">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={step}
-              initial={{ opacity: 0, y: 26 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -18 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {step === 0 && (
-                <div className="grid max-w-2xl gap-9">
-                  <Field label="Name *">
-                    <input
-                      className="field"
-                      placeholder="Your full name"
-                      value={form.name}
-                      onChange={(e) => set("name", e.target.value)}
-                    />
-                  </Field>
-                  <Field label="Email *">
-                    <input
-                      type="email"
-                      className="field"
-                      placeholder="you@example.com"
-                      value={form.email}
-                      onChange={(e) => set("email", e.target.value)}
-                    />
-                  </Field>
-                  <Field label="WhatsApp">
-                    <input
-                      className="field"
-                      placeholder="+1 ..."
-                      value={form.whatsapp}
-                      onChange={(e) => set("whatsapp", e.target.value)}
-                    />
-                  </Field>
-                </div>
-              )}
-
-              {step === 1 && (
-                <div className="grid max-w-2xl gap-9">
-                  <Field label="Arrival — month & year">
-                    <input
-                      className="field"
-                      placeholder="e.g. October 2026"
-                      value={form.arrival}
-                      onChange={(e) => set("arrival", e.target.value)}
-                    />
-                  </Field>
-                  <Field label="Duration">
-                    <input
-                      className="field"
-                      placeholder="e.g. 8–10 days"
-                      value={form.duration}
-                      onChange={(e) => set("duration", e.target.value)}
-                    />
-                  </Field>
-                </div>
-              )}
-
-              {step === 2 && (
-                <OptionGrid
-                  options={COMPOSITION}
-                  selected={[form.composition]}
-                  onSelect={(v) => set("composition", v)}
-                />
-              )}
-              {step === 3 && (
-                <OptionGrid
-                  options={REGIONS}
-                  selected={[form.region]}
-                  onSelect={(v) => set("region", v)}
-                />
-              )}
-              {step === 4 && (
-                <OptionGrid
-                  options={PACING}
-                  selected={[form.pacing]}
-                  onSelect={(v) => set("pacing", v)}
-                />
-              )}
-              {step === 5 && (
-                <OptionGrid
-                  options={STAYS}
-                  selected={[form.stay]}
-                  onSelect={(v) => set("stay", v)}
-                />
-              )}
-              {step === 6 && (
-                <>
-                  <p className="mono-note mb-8">Select all that call to you</p>
-                  <OptionGrid
-                    options={INSPIRATIONS}
-                    selected={form.inspirations}
-                    onSelect={(v) =>
-                      set(
-                        "inspirations",
-                        form.inspirations.includes(v)
-                          ? form.inspirations.filter((x) => x !== v)
-                          : [...form.inspirations, v]
-                      )
-                    }
-                  />
-                </>
-              )}
-
-              {step === 7 && (
-                <div className="grid max-w-2xl gap-9">
-                  <Field label="Budget Estimation">
-                    <input
-                      className="field"
-                      placeholder="e.g. $3,000 – $5,000 per person"
-                      value={form.budget}
-                      onChange={(e) => set("budget", e.target.value)}
-                    />
-                  </Field>
-                  <Field label="Additional desires">
-                    <textarea
-                      rows={5}
-                      className="field resize-none"
-                      placeholder="Private chefs, hot-air balloons, anniversary surprises — nothing is too much to ask."
-                      value={form.desires}
-                      onChange={(e) => set("desires", e.target.value)}
-                    />
-                  </Field>
-                </div>
-              )}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        {/* controls */}
-        <div className="mt-16 flex items-center justify-between border-t border-bone/10 pt-8">
-          <button
-            onClick={() => setStep((s) => Math.max(0, s - 1))}
-            disabled={step === 0}
-            className="font-mono text-[11px] tracking-[0.3em] text-muted uppercase transition-colors enabled:hover:text-gold disabled:opacity-30"
-          >
-            ← Back
-          </button>
-          <button
-            onClick={next}
-            disabled={!canAdvance || sending}
-            className="border border-gold/60 bg-gold/10 px-10 py-4 font-mono text-[11px] tracking-[0.3em] text-gold uppercase transition-colors duration-300 enabled:hover:bg-gold enabled:hover:text-abyss disabled:opacity-30"
-          >
-            {step === STEPS.length - 1 ? (sending ? "Sending…" : "Submit Commission →") : "Continue →"}
-          </button>
-        </div>
-
-        {error && (
-          <p className="mt-6 text-right text-[13px] leading-relaxed text-clay" role="alert">
-            {error}
-          </p>
+        {step === 5 && (
+          <form className="flow__form" onSubmit={submit}>
+            <h3 className="plane__sub">And where do we send it?</h3>
+            <input type="text" name="botcheck" tabIndex={-1} autoComplete="off" className="hp" aria-hidden />
+            <div className="flow__fields">
+              <label>Name *<input name="name" required autoComplete="name" /></label>
+              <label>Email *<input name="email" type="email" required autoComplete="email" /></label>
+              <label>WhatsApp<input name="whatsapp" autoComplete="tel" /></label>
+              <label>Arrival date<input name="arrival" placeholder="e.g. April 2027" /></label>
+            </div>
+            <label className="flow__msg">
+              Anything else we should know
+              <textarea name="message" rows={4} placeholder="Mobility, dietary needs, a place you must see, an anniversary…" />
+            </label>
+            {error && <p className="flow__err">{error}</p>}
+            <button type="submit" className="plane__cta" disabled={sending}>
+              {sending ? "Sending…" : "Send my plan"}
+            </button>
+            <p className="flow__note">No payment now. We reply within 24 hours with a written itinerary and a price.</p>
+          </form>
         )}
       </div>
-    </main>
+
+      <aside className="flow__side" aria-live="polite">
+        <p className="foot-h">Matching now</p>
+        <p className="flow__count">
+          {matches.length}
+          <span> of {TOURS.length} itineraries</span>
+        </p>
+        <ul className="flow__matches">
+          {matches.slice(0, 5).map((t) => (
+            <li key={t.id}>
+              <Link href={`/tours/${t.city}/${t.id}`}>
+                <span className="flow__m-d">{t.days}D</span>
+                <span className="flow__m-t">{t.title}</span>
+              </Link>
+            </li>
+          ))}
+          {matches.length === 0 && (
+            <li className="flow__none">
+              Nothing in the catalogue matches yet — which is fine. Every route is private and built
+              to order, so this becomes a new one.
+            </li>
+          )}
+        </ul>
+        <p className="flow__side-note">
+          Narrowed from the real catalogue as you answer. Only the Grand Traverse has a published
+          price; everything else is quoted to your group.
+        </p>
+      </aside>
+    </div>
   );
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <label className="block">
-      <span className="mono-note mb-2 block">{label}</span>
-      {children}
-    </label>
-  );
-}
-
-function OptionGrid({
-  options,
-  selected,
-  onSelect,
+function Choice({
+  q, help, options, value, onPick,
 }: {
-  options: string[];
-  selected: string[];
-  onSelect: (value: string) => void;
+  q: string;
+  help: string;
+  options: { id: string; label: string; note?: string }[];
+  value: string;
+  onPick: (v: string) => void;
 }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {options.map((opt, i) => {
-        const active = selected.includes(opt);
-        return (
-          <button
-            key={opt}
-            onClick={() => onSelect(opt)}
-            className={`group relative border p-7 text-left transition-all duration-300 ${
-              active
-                ? "border-gold bg-gold/[0.08]"
-                : "border-bone/15 bg-panel hover:border-gold/50"
-            }`}
-          >
-            <span className="font-mono text-[10px] tracking-[0.3em] text-gold">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <span
-              className={`font-display mt-3 block text-xl font-light transition-colors ${
-                active ? "text-amber" : "text-bone group-hover:text-amber"
-              }`}
-            >
-              {opt}
-            </span>
-            <span
-              aria-hidden
-              className={`absolute right-5 top-5 h-[9px] w-[9px] rotate-45 border transition-colors duration-300 ${
-                active ? "border-amber bg-gold" : "border-faint"
-              }`}
-            />
+    <fieldset className="choice">
+      <legend className="choice__q">{q}</legend>
+      <p className="choice__help">{help}</p>
+      <div className="choice__grid">
+        {options.map((o) => (
+          <button key={o.id} type="button" aria-pressed={value === o.id}
+            className={`choice__opt${value === o.id ? " is-on" : ""}`} onClick={() => onPick(o.id)}>
+            <span className="choice__label">{o.label}</span>
+            {o.note && <span className="choice__note">{o.note}</span>}
           </button>
-        );
-      })}
-    </div>
+        ))}
+      </div>
+    </fieldset>
   );
 }
