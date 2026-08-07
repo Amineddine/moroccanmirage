@@ -2,8 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, IBM_Plex_Mono, Instrument_Sans, Marcellus } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/data/site";
-import SmoothScroll from "@/components/providers/SmoothScroll";
-import GrainOverlay from "@/components/atlas/GrainOverlay";
 import Navbar from "@/components/nav/Navbar";
 import Footer from "@/components/nav/Footer";
 import RevealScript from "@/components/plane/Reveal";
@@ -119,12 +117,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(AGENCY_JSON_LD) }}
         />
         <RevealScript />
-        <SmoothScroll>
-          <Navbar />
-          {children}
-          <Footer />
-        </SmoothScroll>
-        <GrainOverlay />
+        <Navbar />
+        <div className="site">{children}</div>
+        <Footer />
       </body>
     </html>
   );

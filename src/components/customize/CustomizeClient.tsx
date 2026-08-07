@@ -223,7 +223,7 @@ export default function CustomizeClient({
           )}
         </div>
 
-        {step === 5 && (
+        {step === 6 && (
           <form className="flow__form" onSubmit={submit}>
             <h3 className="plane__sub">And where do we send it?</h3>
             <input type="text" name="botcheck" tabIndex={-1} autoComplete="off" className="hp" aria-hidden />
@@ -239,7 +239,7 @@ export default function CustomizeClient({
             </label>
             {error && <p className="flow__err">{error}</p>}
             <button type="submit" className="plane__cta" disabled={sending}>
-              {sending ? "Sending…" : "Send my plan"}
+              {sending ? "Sending…" : "Send my plan →"}
             </button>
             <p className="flow__note">No payment now. We reply within 24 hours with a written itinerary and a price.</p>
           </form>

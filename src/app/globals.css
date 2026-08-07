@@ -33,6 +33,9 @@
 :root {
   --gold-line: rgba(143, 111, 20, 0.34);
   --bone-line: rgba(43, 34, 20, 0.14);
+  /* Navbar is fixed, so every page owes it this much clearance. Set once here,
+     consumed by .site and cancelled by .hero — never repeated per page. */
+  --nav-h: clamp(88px, 6vw + 34px, 118px);
 }
 
 html {
@@ -554,7 +557,12 @@ select.field option { background: var(--color-panel); color: var(--color-bone); 
             line-height: 1.2; color: var(--color-bone); margin: 0; }
   .faq dd { margin: 10px 0 0; font-size: 15.5px; line-height: 1.75; color: var(--color-bone-dim); max-width: 62ch; }
 
-  .foot-mark { color: var(--color-bone); max-width: none; }
+  .foot-logo {
+    display: block; height: auto;
+    width: clamp(180px, 34cqi, 300px);
+    max-width: 100%;
+    object-fit: contain;
+  }
   .foot-nav {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: clamp(26px,3cqi,44px);
@@ -696,4 +704,26 @@ select.field option { background: var(--color-panel); color: var(--color-bone); 
   .choice__help { font-size: clamp(1rem, 1.3cqi, 1.14rem); }
   .choice__label { font-family: var(--font-fraunces), serif; font-size: clamp(1.15rem, 1.7cqi, 1.42rem); }
   .flow__count { font-size: clamp(2.2rem, 3.4cqi, 3.2rem); }
+}
+
+
+@layer components {
+  /* ── fixed-navbar clearance, once, at the layout level ──
+     Every page starts below the bar; the hero alone reaches back up under it,
+     which is the only place the overlap is intentional. */
+  .site { padding-top: var(--nav-h); }
+  .site > main > .hero:first-child,
+  .site > main > header.hero:first-child {
+    margin-top: calc(var(--nav-h) * -1);
+    min-height: 100svh;
+  }
+
+  /* ── mobile navbar: logo centred ── */
+  @media (max-width: 767px) {
+    .navbar__inner { position: relative; justify-content: center; }
+    .navbar__inner > a:first-child { order: 2; }
+    .navbar__inner > button { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); }
+    .navbar__logo { height: clamp(52px, 13vw, 70px); }
+    .foot-logo { width: clamp(200px, 62%, 280px); }
+  }
 }

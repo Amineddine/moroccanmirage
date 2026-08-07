@@ -1,7 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { BRAND } from "@/data/site";
 import { CITY_META, CITY_IDS, TOURS } from "@/data/tours";
-import { GRAND_TRAVERSE } from "@/data/grand-traverse";
 
 /**
  * The footer is the last plane of the site, not a slab bolted underneath it.
@@ -20,7 +20,13 @@ export default function Footer() {
           {BRAND.city} — {BRAND.est}
         </p>
 
-        <p className="plane__title foot-mark">Moroccan Mirage</p>
+        <Image
+          src="/moroccan mirage new logoo.png"
+          alt="Moroccan Mirage"
+          width={600}
+          height={400}
+          className="foot-logo"
+        />
 
         <p className="plane__blurb">
           Private, chauffeured journeys the length of Morocco. {TOURS.length + 1} routes, one
@@ -59,15 +65,6 @@ export default function Footer() {
               <li><Link href="/contact">Enquire</Link></li>
             </ul>
           </div>
-        </div>
-
-        <div className="foot-close">
-          <p className="foot-close__t">
-            Next fixed departure — <strong>{GRAND_TRAVERSE.dates}</strong>
-          </p>
-          <Link href="/contact" className="plane__cta">
-            Start a journey
-          </Link>
         </div>
 
         <div className="foot-base">

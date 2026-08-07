@@ -203,11 +203,11 @@ export default function Home() {
       {/* ── About — trust, and the honest state of the catalogue ── */}
       <Plane>
         <Eyebrow>Who you travel with</Eyebrow>
-        <PlaneTitle as="h2">A small operator in Marrakech</PlaneTitle>
+        <PlaneTitle as="h2">Morocco is what we do</PlaneTitle>
         <Blurb>
-          Running since 2018. You should know who receives your deposit, who meets you at arrivals
-          and what happens if something goes wrong — so that is all on one page, including what we
-          have not finished documenting yet.
+          Running since 2018, out of Marrakech. We know who meets you at arrivals, which road is
+          closed this week, and which riad actually has the room it advertises — because we drive
+          these routes ourselves rather than book them through anyone.
         </Blurb>
         <p className="rise" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
           <Link href="/about" className="plane__cta">

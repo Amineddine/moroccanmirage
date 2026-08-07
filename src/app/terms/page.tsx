@@ -66,10 +66,9 @@ export default function TermsPage() {
 
         <h2>Photography on this site</h2>
         <p>
-          Some images are marked <span className="text-bone">Placeholder</span>. Those are
-          illustrative and are being replaced with photographs of the actual locations. Where an
-          image is marked, do not treat it as a photograph of the specific property or vehicle you
-          will receive.
+          Photography on this site is illustrative of the region and the style of travel. It is not
+          a photograph of the specific property, room or vehicle you will receive; those are
+          confirmed in writing in your itinerary before you pay.
         </p>
 
         <h2>Contact</h2>

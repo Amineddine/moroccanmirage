@@ -36,9 +36,9 @@ export default function AboutPage() {
           </Eyebrow>
           <PlaneTitle as="h1">Who you are travelling with</PlaneTitle>
           <Blurb>
-            We are a small operator based in Marrakech, running private journeys across Morocco
-            since 2018. Every route is chauffeured end to end by the same driver — you are not
-            handed between local operators at each city, which is what usually goes wrong.
+            We have been running private journeys across Morocco from Marrakech since 2018. Every
+            route is chauffeured end to end by the same driver — you are never handed between local
+            operators city by city, which is what usually goes wrong on a trip this long.
           </Blurb>
           <Ledger
             entries={[
