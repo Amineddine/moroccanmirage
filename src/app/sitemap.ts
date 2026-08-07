@@ -3,13 +3,14 @@ import { SITE_URL } from "@/data/site";
 import { CITY_IDS, TOURS } from "@/data/tours";
 import { EXCURSIONS } from "@/data/excursions";
 import { PLACES } from "@/data/places";
+import { JOURNAL } from "@/data/journal";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   return [
     { url: SITE_URL, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    ...["/tours", "/places", "/excursions", "/about", "/customize", "/contact"].map((path) => ({
+    ...["/tours", "/places", "/excursions", "/journal", "/about", "/customize", "/contact"].map((path) => ({
       url: `${SITE_URL}${path}`,
       lastModified: now,
       changeFrequency: "weekly" as const,
@@ -22,6 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.75,
+    })),
+    ...JOURNAL.map((e) => ({
+      url: `${SITE_URL}/journal/${e.slug}`,
+      lastModified: new Date(e.published),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
     ...["/privacy", "/terms"].map((path) => ({
       url: `${SITE_URL}${path}`,

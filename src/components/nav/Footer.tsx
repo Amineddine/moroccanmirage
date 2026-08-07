@@ -42,6 +42,7 @@ export default function Footer() {
               <li><Link href="/places">Every place</Link></li>
               <li><Link href="/excursions">Day trips</Link></li>
               <li><Link href="/customize">Plan your own</Link></li>
+              <li><Link href="/journal">Journal</Link></li>
             </ul>
           </nav>
 
