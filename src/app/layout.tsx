@@ -69,6 +69,15 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     images: ["/generated/hero-tours-hub.jpg"],
   },
+  manifest: "/favicons/site.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicons/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicons/favicon.ico", sizes: "any" },
+    ],
+    apple: [{ url: "/favicons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   robots: {
     index: true,
     follow: true,
@@ -90,7 +99,7 @@ const AGENCY_JSON_LD = {
   "@type": "TravelAgency",
   name: "Moroccan Mirage",
   url: SITE_URL,
-  logo: `${SITE_URL}/moroccanmiragelogo.png`,
+  logo: `${SITE_URL}/moroccan mirage new logoo.png`,
   description: DESCRIPTION,
   foundingDate: "2018",
   address: {
