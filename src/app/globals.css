@@ -754,3 +754,23 @@ select.field option { background: var(--color-panel); color: var(--color-bone); 
   .claim__rows dd { margin: 0; font-size: 15px; line-height: 1.6; color: var(--color-bone-dim); }
   @media (max-width: 620px) { .claim__rows > div { grid-template-columns: 1fr; } }
 }
+
+@layer components {
+  /* ── journal figures — inset editorial images, not full-bleed openings.
+     ~80% of the plane's text column with cream on all four sides, and a
+     credit line every future entry inherits. ── */
+  .journal-fig {
+    margin: clamp(8px,1.4cqi,22px) auto clamp(14px,2cqi,30px);
+    width: 80%;
+    max-width: 100%;
+  }
+  .journal-fig img { display: block; width: 100%; height: auto; }
+  .journal-fig__cap {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px;
+    font-family: var(--font-plex-mono), monospace; font-size: 10px;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: var(--color-muted); padding-top: 12px;
+  }
+  .journal-fig__credit { color: var(--color-faint); }
+  @media (max-width: 620px) { .journal-fig { width: 92%; } }
+}

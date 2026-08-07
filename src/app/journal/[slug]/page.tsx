@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Plane, Eyebrow, PlaneTitle, Blurb, Ledger, Opening } from "@/components/plane/Plane";
+import { Plane, Eyebrow, PlaneTitle, Blurb, Ledger } from "@/components/plane/Plane";
 import { JOURNAL, JOURNAL_BY_SLUG } from "@/data/journal";
 import { PLACES_BY_ID } from "@/data/places";
 import { TOURS, CITY_META } from "@/data/tours";
@@ -76,7 +76,6 @@ export default async function JournalEntryPage({ params }: { params: Promise<{ s
             ]}
           />
         </Plane>
-        <Opening src={e.hero.src} alt={e.hero.alt} caption={e.tags.slice(1).join(" · ")} priority />
       </div>
 
       <Plane>
@@ -152,9 +151,19 @@ export default async function JournalEntryPage({ params }: { params: Promise<{ s
               );
             }
             return (
-              <figure key={i} className="article__fig rise">
-                <Image src={b.src} alt={b.alt} width={1536} height={1024} sizes="100vw" />
-                <figcaption>{b.caption}</figcaption>
+              <figure key={i} className="journal-fig rise">
+                <Image
+                  src={b.src}
+                  alt={b.alt}
+                  width={b.width}
+                  height={b.height}
+                  sizes="(min-width: 900px) 68vw, 88vw"
+                  priority={i === 0}
+                />
+                <figcaption className="journal-fig__cap">
+                  <span>{b.caption}</span>
+                  {b.credit && <span className="journal-fig__credit">© {b.credit}</span>}
+                </figcaption>
               </figure>
             );
           })}

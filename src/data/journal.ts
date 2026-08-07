@@ -14,7 +14,7 @@ export type Block =
   | { kind: "confirmed"; title: string; rows: { label: string; value: string }[] }
   | { kind: "reported"; title: string; note: string; rows: { label: string; value: string }[] }
   | { kind: "trips"; title: string; note: string; ids: string[] }
-  | { kind: "opening"; src: string; alt: string; caption: string };
+  | { kind: "figure"; src: string; alt: string; caption: string; credit?: string; width: number; height: number };
 
 export type JournalEntry = {
   slug: string;
@@ -39,12 +39,21 @@ export const JOURNAL: JournalEntry[] = [
     publishedLabel: "7 August 2026",
     readingMinutes: 6,
     hero: {
-      src: "/ait-ben-haddou.jpg",
-      alt: "The fortified ksar of Aït Ben Haddou stacked against its hillside above green fields",
+      src: "/the-odyssey-trailer photo.jpg",
+      alt: "Still from the trailer for Christopher Nolan's The Odyssey",
     },
     tags: ["Film locations", "Aït Ben Haddou", "Essaouira"],
     places: ["ait-ben-haddou", "essaouira", "ouarzazate"],
     blocks: [
+      {
+        kind: "figure",
+        src: "/the-odyssey-trailer photo.jpg",
+        alt: "Still from the trailer for Christopher Nolan's The Odyssey",
+        caption: "The Odyssey (2026)",
+        credit: "Universal Pictures",
+        width: 1200,
+        height: 625,
+      },
       {
         kind: "para",
         text:
@@ -77,10 +86,12 @@ export const JOURNAL: JournalEntry[] = [
           "At the ksar the production added roughly sixty temporary structures, including a pillared Temple of Athena and a set of city gates, covering about two and a half acres. None of it survives. Everything built for the film was removed after the shoot, which is worth saying plainly: what you visit is Aït Ben Haddou itself, not a standing set. That has been the draw for a thousand years and it did not need a film to become one.",
       },
       {
-        kind: "opening",
-        src: "/ouarzazate.png",
-        alt: "The crenellated rammed-earth towers of the Taourirt Kasbah at Ouarzazate in late light",
-        caption: "Ouarzazate — the kasbah town twenty minutes from the ksar",
+        kind: "figure",
+        src: "/the odyssey in aitbenhaddou.png",
+        alt: "The ksar of Aït Ben Haddou standing in as the ancient city of Troy",
+        caption: "Aït Ben Haddou — the ksar that played Troy",
+        width: 1654,
+        height: 951,
       },
 
       { kind: "heading", text: "What is only reported" },
@@ -126,10 +137,12 @@ export const JOURNAL: JournalEntry[] = [
           "Worth being straight about one thing: our signature trip, the Grand Traverse, reaches Essaouira but not Aït Ben Haddou. It is the best twelve days we run and it is not the route for this. If both locations are the reason you are travelling, take one of the three above, or let us build the short version around them.",
       },
       {
-        kind: "opening",
-        src: "/ESSAOUIRA.jpg",
-        alt: "The sea ramparts of Essaouira above the Atlantic with the white medina behind",
-        caption: "Essaouira — the ramparts that stood behind the Trojan Horse",
+        kind: "figure",
+        src: "/the odyssey in essaouira.png",
+        alt: "The Atlantic sand and sea walls at Essaouira, where the Trojan Horse sequence was filmed",
+        caption: "Essaouira — the coast that carried the Trojan Horse",
+        width: 1672,
+        height: 941,
       },
       {
         kind: "para",
