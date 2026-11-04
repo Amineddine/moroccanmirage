@@ -159,9 +159,10 @@ export function TripRow({ r }: { r: TripRowData }) {
   );
 }
 
-export function TripList({ rows, pad }: { rows: TripRowData[]; pad?: boolean }) {
+/** `compact` keeps the two-column phone layout at every width, for narrow columns. */
+export function TripList({ rows, pad, compact }: { rows: TripRowData[]; pad?: boolean; compact?: boolean }) {
   return (
-    <ul className={`trips${pad ? " trips--pad" : ""}`}>
+    <ul className={`trips${pad ? " trips--pad" : ""}${compact ? " trips--compact" : ""}`}>
       {rows.map((r) => (
         <li key={r.id}>
           <TripRow r={r} />

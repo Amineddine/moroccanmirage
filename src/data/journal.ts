@@ -13,7 +13,8 @@ export type Block =
   | { kind: "heading"; text: string }
   | { kind: "confirmed"; title: string; rows: { label: string; value: string }[] }
   | { kind: "reported"; title: string; note: string; rows: { label: string; value: string }[] }
-  | { kind: "trips"; title: string; note: string; ids: string[] }
+  /** Every route in the catalogue that reaches all of `through`, counted live so the list can never drift. */
+  | { kind: "trips"; title: string; note: string; through: string[] }
   | { kind: "figure"; src: string; alt: string; caption: string; credit?: string; width: number; height: number };
 
 export type JournalEntry = {
@@ -22,8 +23,15 @@ export type JournalEntry = {
   standfirst: string;
   published: string;      // ISO
   publishedLabel: string;
+  /** Set when the piece was corrected after publication. */
+  corrected?: { date: string; label: string; note: string };
   readingMinutes: number;
-  hero: { src: string; alt: string };
+  /** The licensed or third-party lead image, shown with its credit inside the piece. */
+  hero: { src: string; alt: string; caption: string; credit?: string; width: number; height: number };
+  /** The closing sign over the booking paths. */
+  close?: string;
+  /** A real photograph from the registry (lib/photos.ts) for listings, structured data and sharing. */
+  cover: string;
   tags: string[];
   places: string[];       // ids in places.ts
   blocks: Block[];
@@ -38,22 +46,25 @@ export const JOURNAL: JournalEntry[] = [
     published: "2026-08-07",
     publishedLabel: "7 August 2026",
     readingMinutes: 6,
+    corrected: {
+      date: "2026-11-04",
+      label: "4 November 2026",
+      note:
+        "An earlier version of this piece said the Grand Traverse does not reach Aït Ben Haddou. It does, on its eighth day, so twenty-one of our routes reach the ksar, not twenty, and four reach both locations, not three. It also gave the drive from Ouarzazate airport to the ksar as two and a half hours; it is under an hour.",
+    },
     hero: {
       src: "/the-odyssey-trailer photo.jpg",
       alt: "Still from the trailer for Christopher Nolan's The Odyssey",
+      caption: "The Odyssey (2026)",
+      credit: "Universal Pictures",
+      width: 1200,
+      height: 625,
     },
+    close: "Stand where they filmed.",
+    cover: "/photos/aitbenhaddou.jpg",
     tags: ["Film locations", "Aït Ben Haddou", "Essaouira"],
     places: ["ait-ben-haddou", "essaouira", "ouarzazate"],
     blocks: [
-      {
-        kind: "figure",
-        src: "/the-odyssey-trailer photo.jpg",
-        alt: "Still from the trailer for Christopher Nolan's The Odyssey",
-        caption: "The Odyssey (2026)",
-        credit: "Universal Pictures",
-        width: 1200,
-        height: 625,
-      },
       {
         kind: "para",
         text:
@@ -87,11 +98,11 @@ export const JOURNAL: JournalEntry[] = [
       },
       {
         kind: "figure",
-        src: "/the odyssey in aitbenhaddou.png",
-        alt: "The ksar of Aït Ben Haddou standing in as the ancient city of Troy",
-        caption: "Aït Ben Haddou — the ksar that played Troy",
-        width: 1654,
-        height: 951,
+        src: "/photos/aitbenhaddou.jpg",
+        alt: "The rooftops and towers of Aït Ben Haddou above the riverbed",
+        caption: "Aït Ben Haddou, the ksar that played Troy",
+        width: 0,
+        height: 0,
       },
 
       { kind: "heading", text: "What is only reported" },
@@ -116,38 +127,38 @@ export const JOURNAL: JournalEntry[] = [
       {
         kind: "para",
         text:
-          "Dakhla sits roughly twelve hundred kilometres south of Essaouira, on the Atlantic edge of Western Sahara. It is a flight, not a drive, and it does not join any overland route in our catalogue. If you want to see it we will arrange it as a separate leg with its own flights either side — tell us and we will build it in.",
+          "Dakhla sits roughly 750 miles (1,200 km) south of Essaouira, on the Atlantic edge of Western Sahara. It is a flight, not a drive, and it does not join any overland route in our catalogue. If you want to see it we will arrange it as a separate leg with its own flights either side — tell us and we will build it in.",
       },
 
       { kind: "heading", text: "Which of our routes already go there" },
       {
         kind: "para",
         text:
-          "Twenty of our twenty-three itineraries reach Aït Ben Haddou. Only four reach Essaouira. Exactly three reach both, which is the answer most people are actually looking for.",
+          "Twenty-one of our twenty-three itineraries reach Aït Ben Haddou. Only four reach Essaouira, and all four of those reach Aït Ben Haddou too, which is the answer most people are actually looking for.",
       },
       {
         kind: "trips",
-        title: "The three that reach both locations",
+        title: "The four that reach both locations",
         note: "Aït Ben Haddou and Essaouira, on one route.",
-        ids: ["casablanca-15-days", "casablanca-12-days", "tangier-14-days"],
+        through: ["ait-ben-haddou", "essaouira"],
       },
       {
         kind: "para",
         text:
-          "Worth being straight about one thing: our signature trip, the Grand Traverse, reaches Essaouira but not Aït Ben Haddou. It is the best twelve days we run and it is not the route for this. If both locations are the reason you are travelling, take one of the three above, or let us build the short version around them.",
+          "One of them is our signature trip, the Grand Traverse: its eighth day crosses Aït Ben Haddou on the way over the Tizi n'Tichka, and its tenth is on the coast at Essaouira. It runs on set dates in April 2027. The other three are twelve days or longer and run on your own dates. If both locations are the reason you are travelling and you have less time than that, let us build the short version around them.",
       },
       {
         kind: "figure",
-        src: "/the odyssey in essaouira.png",
-        alt: "The Atlantic sand and sea walls at Essaouira, where the Trojan Horse sequence was filmed",
-        caption: "Essaouira — the coast that carried the Trojan Horse",
-        width: 1672,
-        height: 941,
+        src: "/photos/essaouira-2.jpg",
+        alt: "The stone sea fort of Essaouira above the harbour",
+        caption: "Essaouira's sea walls, on the coast that carried the Trojan Horse",
+        width: 0,
+        height: 0,
       },
       {
         kind: "para",
         text:
-          "Aït Ben Haddou is a two-and-a-half hour drive from Ouarzazate airport and about four hours from Marrakech over the Tizi n'Tichka pass. Essaouira is three hours west of Marrakech on the coast road. The two are a full day apart, which is why so few routes carry both — and why the ones that do tend to be the longer ones.",
+          "Aït Ben Haddou is under an hour's drive from Ouarzazate airport and about four hours from Marrakech over the Tizi n'Tichka pass. Essaouira is three hours west of Marrakech on the coast road. The two are a full day apart, which is why so few routes carry both — and why the ones that do tend to be the longer ones.",
       },
     ],
   },

@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import Sign from "@/components/fs/Sign";
 import { Btn, Go, WhatsApp } from "@/components/fs/Btn";
 import { PhotoBox } from "@/components/fs/Media";
 import { Board, Card, Faq, Promises, RouteLine, Steps } from "@/components/fs/Blocks";
 import MarketTabs from "@/components/fs/MarketTabs";
-import { homepagePlaces, CITY_META, GRAND_TRAVERSE } from "@/lib/catalogue";
-import { CITY_IDS } from "@/data/tours";
+import Airports from "@/components/fs/Airports";
+import { homepagePlaces, GRAND_TRAVERSE } from "@/lib/catalogue";
 import { GRAND_DAYS } from "@/data/grand-traverse";
 import { EXCURSIONS } from "@/data/excursions";
 import { PLACES, REGIONS } from "@/data/places";
-import { AIRPORTS, plainName } from "@/data/plain";
+import { plainName } from "@/data/plain";
 import { SITE_FAQ } from "@/data/faq";
-import { tripName } from "@/data/names";
 import { allRoutes, routeById } from "@/lib/routes";
 import { photo, placePhoto } from "@/lib/photos";
 import { quoteHref } from "@/lib/contact";
@@ -157,36 +155,7 @@ export default function Home() {
             <Sign id="land-h" size="xl" text="Land in four cities." />
             <p className="lead">Pick the airport your flight lands at. Your driver is waiting inside arrivals, and the trip runs outward from there.</p>
           </div>
-          <div className="airports">
-            {CITY_IDS.map((c) => {
-              const rs = routes.filter((r) => r.city === c);
-              return (
-                <article key={c} className="airport">
-                  <p className="airport__code">
-                    {AIRPORTS[c].code} · {AIRPORTS[c].name}
-                  </p>
-                  <h3>
-                    <Link href={`/tours/${c}`} style={{ textDecoration: "none" }}>
-                      <Sign as="span" size="m" text={CITY_META[c].name} />
-                    </Link>
-                  </h3>
-                  <p className="label">
-                    {rs.length} trips · {Math.min(...rs.map((r) => r.days))}–{Math.max(...rs.map((r) => r.days))} days
-                  </p>
-                  <ul className="airport__list">
-                    {rs.map((r) => (
-                      <li key={r.id}>
-                        <Link href={r.href}>
-                          <b className="num">{r.days}d</b>
-                          <span>{tripName(r.id, r.title)}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              );
-            })}
-          </div>
+          <Airports />
         </div>
       </section>
 
