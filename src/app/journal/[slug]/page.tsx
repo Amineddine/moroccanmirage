@@ -58,13 +58,13 @@ export default async function JournalEntryPage({ params }: { params: Promise<{ s
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <div className="pair">
+      <div className="article-head">
         <Plane>
           <Eyebrow>
             <Link href="/journal" className="plane__link">
               Journal
             </Link>
-            <span style={{ opacity: 0.6 }}>/ {e.publishedLabel}</span>
+            <span className="eyebrow__sep">/ {e.publishedLabel}</span>
           </Eyebrow>
           <PlaneTitle as="h1">{e.title}</PlaneTitle>
           <Blurb>{e.standfirst}</Blurb>
@@ -90,7 +90,7 @@ export default async function JournalEntryPage({ params }: { params: Promise<{ s
             }
             if (b.kind === "heading") {
               return (
-                <h2 key={i} className="plane__sub rise" style={{ marginTop: "0.4em" }}>
+                <h2 key={i} className="plane__sub article__h mirage">
                   {b.text}
                 </h2>
               );
@@ -134,9 +134,9 @@ export default async function JournalEntryPage({ params }: { params: Promise<{ s
                 <div key={i} className="claim rise">
                   <p className="claim__h">{b.title}</p>
                   <p className="claim__note">{b.note}</p>
-                  <ul className="listing" style={{ borderTop: "1px solid var(--bone-line)" }}>
+                  <ul className="listing rows">
                     {trips.map((t) => (
-                      <li key={t.id} style={{ borderBottom: "1px solid var(--bone-line)" }}>
+                      <li key={t.id}>
                         <Link href={`/tours/${t.city}/${t.id}`} className="trip-row">
                           <span className="trip-row__d">
                             {t.days}D / {t.nights}N
@@ -173,7 +173,7 @@ export default async function JournalEntryPage({ params }: { params: Promise<{ s
       <Plane alt>
         <Eyebrow>Go there</Eyebrow>
         <PlaneTitle as="h2">The places in this piece</PlaneTitle>
-        <p className="rise" style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+        <p className="rise chip-row">
           {e.places.map((id) => {
             const p = PLACES_BY_ID[id];
             return p ? (
@@ -183,7 +183,7 @@ export default async function JournalEntryPage({ params }: { params: Promise<{ s
             ) : null;
           })}
         </p>
-        <p className="rise" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
+        <p className="rise cta-row">
           <Link href="/tours" className="plane__cta">
             Every itinerary
           </Link>

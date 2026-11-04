@@ -3,44 +3,75 @@
 import { useEffect } from "react";
 
 /**
- * The single motion gesture, for the entire site.
+ * The single reveal, for the entire site — "the mirage resolving".
  *
- * An opening widens from 92% to full width as it enters; the plane's type rises 16px
- * behind it in a stagger. That is the whole vocabulary — it appears on every opening
- * on every page and nowhere else.
+ * Display titles travel Archivo's width axis from condensed to 118% while they
+ * come out of blur and loose tracking; body text resolves from blur; photographs
+ * open outward from a horizon across their middle; route maps ink their lines.
+ * The CSS carries every state (see the MOTION block at the end of globals.css);
+ * this only adds `is-open`, once, with a `--i` stagger index per group.
  *
- * Implemented as one document-level observer rather than a component per element:
- * the CSS carries the states, this only adds `is-open` once. Under reduced motion the
- * observer never runs and the CSS shows everything in its final position, so nothing
- * is withheld from anyone — the page is simply already arrived.
+ * Nothing is hidden unless <html> carries `mm-motion`, which an inline script in
+ * the layout's <head> sets before first paint — and only when the reader has not
+ * asked for reduced motion. No JS, or reduced motion: everything is simply there.
+ * `mm-live` tells the CSS this observer is running; until it does, a failsafe
+ * animation shows everything after a few seconds so a slow hydrate never leaves
+ * the page blank.
+ *
+ * While the Horizon transition has the screen shut (`mm-hold`), openings are
+ * queued rather than played behind the curtain, and released when it parts.
  */
+const SELECTOR = ".rise, .reveal, .mirage, .rmap--reveal";
+
 export default function RevealScript() {
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduced.matches) return;
+    const root = document.documentElement;
+    if (!root.classList.contains("mm-motion")) return;
+    root.classList.add("mm-live");
+
+    let queue: Element[] = [];
+    const open = (el: Element) => {
+      if (root.classList.contains("mm-hold")) queue.push(el);
+      else el.classList.add("is-open");
+    };
+    const release = () => {
+      const q = queue;
+      queue = [];
+      q.forEach((el) => el.classList.add("is-open"));
+    };
+    window.addEventListener("mm:release", release);
 
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add("is-open");
-            io.unobserve(e.target);
-          }
+          // In view, or already scrolled past: either way the reader has been
+          // shown it, and it must not be left sitting at opacity 0 behind them.
+          if (!e.isIntersecting && e.boundingClientRect.bottom > 0) continue;
+          open(e.target);
+          io.unobserve(e.target);
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -4% 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -6% 0px" }
     );
 
     const seen = new WeakSet<Element>();
     const scan = () => {
-      document.querySelectorAll(".reveal, .rise").forEach((el) => {
+      const fresh: Element[] = [];
+      document.querySelectorAll(SELECTOR).forEach((el) => {
         if (seen.has(el)) return;
         seen.add(el);
-        // Already in view on load — show without animating in from below the fold.
-        const r = el.getBoundingClientRect();
-        if (r.top < window.innerHeight * 0.9) el.classList.add("is-open");
-        else io.observe(el);
+        fresh.push(el);
       });
+      // Stagger within a group: siblings that arrive together cascade.
+      const groups = new Map<Element | null, number>();
+      for (const el of fresh) {
+        const n = groups.get(el.parentElement) ?? 0;
+        groups.set(el.parentElement, n + 1);
+        (el as HTMLElement).style.setProperty("--i", String(Math.min(n, 8)));
+        // Observed even when already in view: the observer fires for those at
+        // once, so the first screen resolves too instead of simply appearing.
+        io.observe(el);
+      }
     };
 
     scan();
@@ -50,6 +81,8 @@ export default function RevealScript() {
     return () => {
       io.disconnect();
       mo.disconnect();
+      window.removeEventListener("mm:release", release);
+      root.classList.remove("mm-live");
     };
   }, []);
 

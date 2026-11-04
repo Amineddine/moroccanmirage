@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { sendInquiry } from "@/lib/inquiry";
 import { CITY_META, CITY_IDS, TOURS, type CityId } from "@/data/tours";
 import { REGIONS, type RegionId } from "@/data/places";
@@ -54,13 +54,17 @@ const PARTIES = [
   { id: "8+", label: "Eight or more", note: "More than one vehicle" },
 ];
 
-const STEPS = ["Duration", "Arrival", "Regions", "Pace", "Season", "Party", "Details"] as const;
+const STEPS = ["How long", "Fly into", "What to see", "Pace", "When", "Who", "Where to send it"] as const;
 
 export default function CustomizeClient({
   regionsByTrip,
+  map,
 }: {
   regionsByTrip: Record<string, RegionId[]>;
+  /** The route map, rendered on the server; this lights it to match the answers. */
+  map?: ReactNode;
 }) {
+  const mapRef = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(0);
   const [phase, setPhase] = useState<"in" | "out">("in");
 
@@ -105,6 +109,28 @@ export default function CustomizeClient({
     [a, regionsByTrip]
   );
 
+  /**
+   * The map answers too: the regions you pick light up, the arrival city is
+   * marked, and only the itineraries still in the running stay inked.
+   */
+  useEffect(() => {
+    const fig = mapRef.current;
+    if (!fig) return;
+    const keep = new Set(matches.map((t) => t.id));
+    const narrowed = matches.length < TOURS.length;
+    fig.querySelectorAll<SVGElement>("[data-line]").forEach((el) => {
+      const on = keep.has(el.dataset.line!);
+      el.classList.toggle("is-hot", narrowed && on);
+      el.classList.toggle("is-out", !on);
+    });
+    fig.querySelectorAll<HTMLElement | SVGElement>("[data-region]").forEach((el) => {
+      el.classList.toggle("is-lit", a.regions.includes(el.dataset.region as RegionId));
+    });
+    fig.querySelectorAll<HTMLElement | SVGElement>("[data-stop]").forEach((el) => {
+      el.classList.toggle("is-current", !!a.from && el.dataset.stop === a.from);
+    });
+  }, [matches, a.regions, a.from]);
+
   const set = <K extends keyof Answers>(k: K, v: Answers[K]) => setA((p) => ({ ...p, [k]: v }));
   const toggleRegion = (r: RegionId) =>
     setA((p) => ({
@@ -113,6 +139,29 @@ export default function CustomizeClient({
     }));
 
   const answered = [a.duration, a.from, a.regions.length ? "y" : "", a.pace, a.season, a.party, ""];
+
+  /**
+   * What each stop on the survey says once it has been answered.
+   *
+   * The old rail showed only which steps were done, which meant the choices
+   * themselves were invisible the moment you moved on — to re-read your own
+   * answer you had to click back to the step. Writing the value under the
+   * marker turns the progress indicator into a summary of the route so far,
+   * which is the thing you actually want to see while deciding the next one.
+   */
+  const summary: string[] = [
+    DURATIONS.find((d) => d.id === a.duration)?.label ?? "",
+    a.from ? CITY_META[a.from as CityId].name : "",
+    a.regions.length
+      ? a.regions.length === 1
+        ? REGIONS[a.regions[0]]
+        : `${a.regions.length} regions`
+      : "",
+    PACES.find((x) => x.id === a.pace)?.label ?? "",
+    SEASONS.find((x) => x.id === a.season)?.label ?? "",
+    PARTIES.find((x) => x.id === a.party)?.label ?? "",
+    "",
+  ];
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -143,14 +192,14 @@ export default function CustomizeClient({
   if (sent) {
     return (
       <div className="plane">
-        <p className="plane__eyebrow"><i aria-hidden>✦</i> Sent</p>
-        <h2 className="plane__title">We have your plan</h2>
+        <p className="plane__eyebrow"><i aria-hidden /> Sent</p>
+        <h2 className="plane__title mirage">We have your plan</h2>
         <p className="plane__blurb">
-          It arrived with your answers and the {Math.min(matches.length, 5)} closest itineraries
-          attached, so the reply will be a real proposal rather than a request for more detail. We
-          answer within 24 hours.
+          It reached us with your answers and the {Math.min(matches.length, 5)} closest trips
+          attached, so what comes back is a real plan rather than a request for more detail. We
+          reply within 24 hours — check your junk folder if you use Gmail.
         </p>
-        <p><Link href="/tours" className="plane__cta">Browse while you wait</Link></p>
+        <p><Link href="/tours" className="plane__cta">Look around while you wait</Link></p>
       </div>
     );
   }
@@ -158,16 +207,23 @@ export default function CustomizeClient({
   return (
     <div className="flow">
       <div className="flow__main">
-        <ol className="flow__rail" aria-label="Progress">
+        {/* The survey. Seven stops on one line — the shape of the thing being
+            planned, drawn as the control that plans it. */}
+        <ol className="survey" aria-label="Your route so far">
           {STEPS.map((s, i) => (
             <li key={s}>
               <button
                 type="button"
-                className={`flow__step${i === step ? " is-on" : ""}${answered[i] ? " is-done" : ""}`}
+                className={`survey__stop${i === step ? " is-on" : ""}${answered[i] ? " is-done" : ""}`}
                 onClick={() => go(i)}
                 aria-current={i === step ? "step" : undefined}
               >
-                <span>{String(i + 1).padStart(2, "0")}</span> {s}
+                <span className="survey__n">{String(i + 1).padStart(2, "0")}</span>
+                <span className="survey__node" aria-hidden />
+                <span className="survey__k">{s}</span>
+                <span className="survey__v" data-empty={summary[i] ? undefined : "true"}>
+                  {summary[i] || (i === 6 ? "" : "—")}
+                </span>
               </button>
             </li>
           ))}
@@ -175,11 +231,11 @@ export default function CustomizeClient({
 
         <div className={`flow__panel is-${phase}`} key={step}>
           {step === 0 && (
-            <Choice q="How long do you have?" help="Including the days you fly. Most people underestimate the driving."
+            <Choice q="How long do you have?" help="Count the days you fly, too. Morocco is bigger than it looks on a map."
               options={DURATIONS} value={a.duration} onPick={(v) => { set("duration", v); go(1); }} />
           )}
           {step === 1 && (
-            <Choice q="Where do you land?" help="We meet you at arrivals, and the route is built outward from there."
+            <Choice q="Which airport do you fly into?" help="We meet you inside the terminal, and the route is built outward from there."
               options={CITY_IDS.map((c) => ({
                 id: c,
                 label: CITY_META[c].name,
@@ -189,8 +245,8 @@ export default function CustomizeClient({
           )}
           {step === 2 && (
             <fieldset className="choice">
-              <legend className="choice__q">What do you want to see?</legend>
-              <p className="choice__help">Pick any number. Choosing fewer leaves more room to go deep.</p>
+              <legend className="choice__q">What do you most want to see?</legend>
+              <p className="choice__help">Pick as many as you like. Choosing fewer leaves more time in each one.</p>
               <div className="choice__grid">
                 {(Object.keys(REGIONS) as RegionId[]).map((r) => (
                   <button key={r} type="button" aria-pressed={a.regions.includes(r)}
@@ -204,15 +260,15 @@ export default function CustomizeClient({
             </fieldset>
           )}
           {step === 3 && (
-            <Choice q="What pace suits you?" help="This decides how many nights you spend in one place."
+            <Choice q="What pace suits you?" help="This decides how many nights you stay put, and how long the driving days are."
               options={PACES} value={a.pace} onPick={(v) => { set("pace", v); go(4); }} />
           )}
           {step === 4 && (
-            <Choice q="When are you thinking?" help="Season changes what the country looks like more than anything else."
+            <Choice q="When are you thinking of coming?" help="The season changes what the country looks like more than anything else."
               options={SEASONS} value={a.season} onPick={(v) => { set("season", v); go(5); }} />
           )}
           {step === 5 && (
-            <Choice q="How many of you?" help="This decides the vehicle, and it affects the price per person."
+            <Choice q="How many of you are travelling?" help="This decides the vehicle, and it changes the price per person."
               options={PARTIES} value={a.party} onPick={(v) => { set("party", v); go(6); }} />
           )}
 
@@ -225,7 +281,7 @@ export default function CustomizeClient({
 
         {step === 6 && (
           <form className="flow__form" onSubmit={submit}>
-            <h3 className="plane__sub">And where do we send it?</h3>
+            <h3 className="plane__sub">Where do we send the plan?</h3>
             <input type="text" name="botcheck" tabIndex={-1} autoComplete="off" className="hp" aria-hidden />
             <div className="flow__fields">
               <label>Name *<input name="name" required autoComplete="name" /></label>
@@ -241,16 +297,28 @@ export default function CustomizeClient({
             <button type="submit" className="plane__cta" disabled={sending}>
               {sending ? "Sending…" : "Send my plan →"}
             </button>
-            <p className="flow__note">No payment now. We reply within 24 hours with a written itinerary and a price.</p>
+            <p className="flow__note">
+              No payment, now or on this website. You get a written day-by-day plan and a price
+              within 24 hours.
+            </p>
           </form>
         )}
       </div>
 
-      <aside className="flow__side" aria-live="polite">
-        <p className="foot-h">Matching now</p>
-        <p className="flow__count">
-          {matches.length}
-          <span> of {TOURS.length} itineraries</span>
+      <aside className="flow__side">
+        {map && (
+          <div className="flow__map" ref={mapRef}>
+            {map}
+          </div>
+        )}
+        <p className="foot-h">Trips that still fit</p>
+        <p className="flow__count" aria-live="polite">
+          <b key={matches.length}>{matches.length}</b>
+          <span>
+            {matches.length === TOURS.length
+              ? `of our ${TOURS.length} trips — answer a question to narrow it`
+              : `of our ${TOURS.length} trips still fit`}
+          </span>
         </p>
         <ul className="flow__matches">
           {matches.slice(0, 5).map((t) => (
@@ -269,8 +337,8 @@ export default function CustomizeClient({
           )}
         </ul>
         <p className="flow__side-note">
-          Narrowed from the real catalogue as you answer. Only the Grand Traverse has a published
-          price; everything else is quoted to your group.
+          These are real trips, narrowing as you answer. Only The Grand Traverse has a set price;
+          everything else is priced for your group.
         </p>
       </aside>
     </div>

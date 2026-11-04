@@ -6,27 +6,32 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CITY_META, CITY_IDS } from "@/data/tours";
 import { EXCURSIONS } from "@/data/excursions";
+import { PLACES_BY_ID } from "@/data/places";
+import { AIRPORTS, plainName } from "@/data/plain";
 
 /**
- * Navigation carries the concept: the dropdowns are miniature walls, not text
- * menus. Each panel is a grid of arch-plated cells with gold hairline grout —
- * the same tessellation as the page beneath it, so opening the nav reads as the
- * wall extending downward rather than as a separate UI layer.
+ * Navigation. A limestone bar held off the page by one hairline; transparent
+ * only where it sits over the home page's photograph. The dropdowns are ruled
+ * index panels — places and departure cities — in the same hairline grid as
+ * the catalogue beneath them.
  */
 
 type Panel = "places" | "trips" | null;
 
-const NAV_PLACES = [
-  { id: "erg-chebbi", name: "Erg Chebbi", note: "The dunes" },
-  { id: "todra", name: "Todra Gorge", note: "The canyon" },
-  { id: "dades", name: "Dades Valley", note: "Kasbah country" },
-  { id: "fes", name: "Fes", note: "The oldest medina" },
-  { id: "marrakech", name: "Marrakech", note: "The red city" },
-  { id: "chefchaouen", name: "Chefchaouen", note: "The blue city" },
-];
+/** The places people arrive already wanting to see, each said plainly. */
+const NAV_PLACES = ["erg-chebbi", "marrakech", "fes", "chefchaouen", "todra", "ait-ben-haddou"];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  /**
+   * The transparent bar exists to sit over the home page's full-bleed
+   * photograph, and it carries its own dark scrim to stay legible there.
+   * Every other route opens on paper, where that scrim is a grey wash over a
+   * white page and the cream links have nothing to hold them. So the bar is
+   * solid by default and only goes transparent where there is actually a
+   * photograph underneath it.
+   */
+  const [overHero, setOverHero] = useState(false);
   const [panel, setPanel] = useState<Panel>(null);
   const [mobile, setMobile] = useState(false);
   const pathname = usePathname();
@@ -41,6 +46,7 @@ export default function Navbar() {
   useEffect(() => {
     setPanel(null);
     setMobile(false);
+    setOverHero(Boolean(document.querySelector(".hero")));
   }, [pathname]);
 
   useEffect(() => {
@@ -63,7 +69,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`navbar${scrolled || panel || mobile ? " navbar--solid" : ""}`}
+      className={`navbar${!overHero || scrolled || panel || mobile ? " navbar--solid" : ""}`}
       onMouseLeave={() => setPanel(null)}
     >
       <div className="navbar__inner mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-6 py-4 lg:px-10">
@@ -85,7 +91,7 @@ export default function Navbar() {
             onClick={() => setPanel(panel === "places" ? null : "places")}
             aria-expanded={panel === "places"}
           >
-            Places
+            Destinations
           </button>
           <button
             className={`nav-link ${panel === "trips" ? "nav-link--on" : ""}`}
@@ -93,22 +99,22 @@ export default function Navbar() {
             onClick={() => setPanel(panel === "trips" ? null : "trips")}
             aria-expanded={panel === "trips"}
           >
-            Itineraries
+            Tours
           </button>
           <Link href="/excursions" className="nav-link" onMouseEnter={() => setPanel(null)}>
             Day trips
           </Link>
           <Link href="/customize" className="nav-link" onMouseEnter={() => setPanel(null)}>
-            Plan your own
+            Plan my trip
           </Link>
           <Link href="/journal" className="nav-link" onMouseEnter={() => setPanel(null)}>
-            Journal
+            Travel notes
           </Link>
           <Link href="/about" className="nav-link" onMouseEnter={() => setPanel(null)}>
             About
           </Link>
           <Link href="/contact" className="nav-cta" onMouseEnter={() => setPanel(null)}>
-            Enquire
+            Get a quote
           </Link>
         </nav>
 
@@ -127,44 +133,44 @@ export default function Navbar() {
           <div className="mx-auto max-w-[1220px] px-6 py-8 lg:px-12">
             {panel === "places" && (
               <>
-                <p className="plate-label mb-4">Start from a place</p>
+                <p className="plate-label mb-4">Start from somewhere you want to see</p>
                 <ul className="nav-grid">
-                  {NAV_PLACES.map((p) => (
-                    <li key={p.id}>
-                      <Link href={`/places/${p.id}`} className="nav-cell">
-                        <span className="nav-cell__t">{p.name}</span>
-                        <span className="nav-cell__n">{p.note}</span>
+                  {NAV_PLACES.map((id) => (
+                    <li key={id}>
+                      <Link href={`/places/${id}`} className="nav-cell">
+                        <span className="nav-cell__t">{PLACES_BY_ID[id]?.name ?? id}</span>
+                        <span className="nav-cell__n">{plainName(id)}</span>
                       </Link>
                     </li>
                   ))}
                 </ul>
                 <Link href="/places" className="nav-more">
-                  Every place →
+                  All destinations →
                 </Link>
               </>
             )}
 
             {panel === "trips" && (
               <>
-                <p className="plate-label mb-4">Start from a departure city</p>
+                <p className="plate-label mb-4">Start from the airport you land at</p>
                 <ul className="nav-grid">
                   <li>
                     <Link href="/tours/the-grand-traverse" className="nav-cell nav-cell--sig">
                       <span className="nav-cell__t">The Grand Traverse</span>
-                      <span className="nav-cell__n">12 days · $4,800 · 1 April 2027</span>
+                      <span className="nav-cell__n">Flagship · 12 days · US$4,800 · April 2027</span>
                     </Link>
                   </li>
                   {CITY_IDS.map((id) => (
                     <li key={id}>
                       <Link href={`/tours/${id}`} className="nav-cell">
-                        <span className="nav-cell__t">From {CITY_META[id].name}</span>
-                        <span className="nav-cell__n">{CITY_META[id].epithet}</span>
+                        <span className="nav-cell__t">Land in {CITY_META[id].name}</span>
+                        <span className="nav-cell__n">{AIRPORTS[id].code} · {CITY_META[id].epithet}</span>
                       </Link>
                     </li>
                   ))}
                 </ul>
                 <Link href="/tours" className="nav-more">
-                  All itineraries →
+                  All 23 trips →
                 </Link>
               </>
             )}
@@ -176,31 +182,31 @@ export default function Navbar() {
       {mobile && (
         <div className="h-[calc(100dvh-72px)] overflow-y-auto border-t border-gold/30 bg-night md:hidden">
           <div className="px-6 py-8">
-            <p className="plate-label mb-4">Places</p>
+            <p className="plate-label mb-4">Destinations</p>
             <ul className="nav-grid nav-grid--m">
-              {NAV_PLACES.map((p) => (
-                <li key={p.id}>
-                  <Link href={`/places/${p.id}`} className="nav-cell">
-                    <span className="nav-cell__t">{p.name}</span>
-                    <span className="nav-cell__n">{p.note}</span>
+              {NAV_PLACES.map((id) => (
+                <li key={id}>
+                  <Link href={`/places/${id}`} className="nav-cell">
+                    <span className="nav-cell__t">{PLACES_BY_ID[id]?.name ?? id}</span>
+                    <span className="nav-cell__n">{plainName(id)}</span>
                   </Link>
                 </li>
               ))}
             </ul>
 
-            <p className="plate-label mt-9 mb-4">Itineraries</p>
+            <p className="plate-label mt-9 mb-4">Tours</p>
             <ul className="nav-grid nav-grid--m">
               <li>
                 <Link href="/tours/the-grand-traverse" className="nav-cell nav-cell--sig">
                   <span className="nav-cell__t">The Grand Traverse</span>
-                  <span className="nav-cell__n">12 days · $4,800</span>
+                  <span className="nav-cell__n">Flagship · 12 days · US$4,800</span>
                 </Link>
               </li>
               {CITY_IDS.map((id) => (
                 <li key={id}>
                   <Link href={`/tours/${id}`} className="nav-cell">
-                    <span className="nav-cell__t">From {CITY_META[id].name}</span>
-                    <span className="nav-cell__n">{CITY_META[id].epithet}</span>
+                    <span className="nav-cell__t">Land in {CITY_META[id].name}</span>
+                    <span className="nav-cell__n">{AIRPORTS[id].code} · {CITY_META[id].epithet}</span>
                   </Link>
                 </li>
               ))}
@@ -220,16 +226,16 @@ export default function Navbar() {
 
             <div className="mt-10 flex flex-col gap-3">
               <Link href="/customize" className="nav-cta !block !text-center">
-                Plan your own
+                Plan my trip
               </Link>
               <Link href="/journal" className="nav-cta !block !text-center">
-                Journal
+                Travel notes
               </Link>
               <Link href="/about" className="nav-cta !block !text-center">
                 About us
               </Link>
               <Link href="/contact" className="nav-cta !block !text-center">
-                Enquire
+                Get a quote
               </Link>
             </div>
           </div>

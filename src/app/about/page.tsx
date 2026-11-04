@@ -7,9 +7,9 @@ import { TOURS } from "@/data/tours";
 import { PLACES } from "@/data/places";
 
 export const metadata: Metadata = {
-  title: "Who we are",
+  title: "Who you travel with",
   description:
-    "A small operator in Marrakech running private, chauffeured journeys across Morocco since 2018 — how we work, and exactly how booking and payment go.",
+    "A small operator in Marrakech running private, chauffeured trips across Morocco since 2018 — how we work, who drives you, and exactly how booking and payment go.",
   alternates: { canonical: "/about" },
 };
 
@@ -29,23 +29,23 @@ export default function AboutPage() {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <div className="pair">
+      <header className="it-head">
         <Plane>
           <Eyebrow>
             {BRAND.city} — {BRAND.est}
           </Eyebrow>
           <PlaneTitle as="h1">Who you are travelling with</PlaneTitle>
           <Blurb>
-            We have been running private journeys across Morocco from Marrakech since 2018. Every
-            route is chauffeured end to end by the same driver — you are never handed between local
-            operators city by city, which is what usually goes wrong on a trip this long.
+            We have run private trips across Morocco, out of Marrakech, since 2018. The same driver
+            stays with you from the airport to your last day — you are never handed between local
+            operators city by city, which is the thing that usually goes wrong on a trip this long.
           </Blurb>
           <Ledger
             entries={[
-              { label: "Based", value: "Marrakech, Morocco" },
-              { label: "Operating since", value: "2018" },
-              { label: "Itineraries", value: `${TOURS.length + 1} private routes` },
-              { label: "Places", value: `${PLACES.length} across five regions` },
+              { label: "Based in", value: "Marrakech, Morocco" },
+              { label: "Running since", value: "2018" },
+              { label: "Trips", value: `${TOURS.length + 1} private routes` },
+              { label: "Places we reach", value: `${PLACES.length} across the country` },
             ]}
           />
         </Plane>
@@ -55,7 +55,7 @@ export default function AboutPage() {
           caption="Marrakech — where we are based"
           priority
         />
-      </div>
+      </header>
 
       <Plane alt>
         <Eyebrow>How we work</Eyebrow>
@@ -76,24 +76,23 @@ export default function AboutPage() {
       </Plane>
 
       <Plane>
-        <span id="booking" style={{ scrollMarginTop: "120px" }} />
+        <span id="booking" className="anchor" />
         <Eyebrow>How booking works</Eyebrow>
         <PlaneTitle as="h2">Three steps, and what secures a date</PlaneTitle>
         <Ledger
           entries={[
-            { label: "01 · You enquire", value: "Written itinerary and a price within 24 hours" },
+            { label: "01 · You write in", value: "Written plan and a price within 24 hours" },
             { label: "02 · You confirm", value: "30% deposit by bank transfer" },
             { label: "03 · You travel", value: "One driver for the whole route" },
           ]}
         />
         <Blurb>{GRAND_TRAVERSE.quotation.payment}</Blurb>
         <Blurb>
-          Every itinerary except the Grand Traverse is quoted to your group, because the price
-          depends on dates, party size and where you sleep. The Grand Traverse runs to a fixed
-          departure at a published price of ${GRAND_TRAVERSE.priceFrom.toLocaleString("en-US")} per
-          person.
+          Every trip except The Grand Traverse is priced for your group, because the cost depends on
+          your dates, how many of you there are and where you sleep. The Grand Traverse runs to set
+          dates at a published US${GRAND_TRAVERSE.priceFrom.toLocaleString("en-US")} per person.
         </Blurb>
-        <p className="rise" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
+        <p className="rise cta-row">
           <Link href="/terms" className="plane__cta">
             Booking terms
           </Link>
@@ -110,15 +109,15 @@ export default function AboutPage() {
           Start from a place you already know you want to see, from a trip length that fits your
           time, or tell us what you have in mind and we will build the route around it.
         </Blurb>
-        <p className="rise" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
+        <p className="rise cta-row">
           <Link href="/places" className="plane__cta">
-            Every place
+            Where we go
           </Link>
           <Link href="/tours" className="plane__cta">
-            Every itinerary
+            All 23 trips
           </Link>
           <Link href="/customize" className="plane__cta">
-            Plan your own
+            Plan my trip
           </Link>
         </p>
       </Plane>

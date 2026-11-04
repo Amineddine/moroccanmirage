@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Pair, Plane, Eyebrow, PlaneTitle, Blurb, Ledger } from "@/components/plane/Plane";
+import { Plane, Eyebrow, PlaneTitle, Blurb, Ledger } from "@/components/plane/Plane";
+import RouteMap, { smoothPath } from "@/components/route/RouteMap";
+import TourIndex, { type TourRow } from "@/components/tours/TourIndex";
 import { CITY_META, CITY_IDS, TOURS_BY_CITY, type CityId } from "@/data/tours";
-import { regionsByTrip } from "@/lib/catalogue";
 import { REGIONS } from "@/data/places";
+import { MAP_H, MAP_W } from "@/data/geo";
+import { dims } from "@/data/image-sizes";
+import { allRoutes, routeSummary } from "@/lib/routes";
 import { SITE_URL } from "@/data/site";
+import { AIRPORTS } from "@/data/plain";
 
 export function generateStaticParams() {
   return CITY_IDS.map((city) => ({ city }));
@@ -20,8 +25,8 @@ export async function generateMetadata({
   const meta = CITY_META[city as CityId];
   if (!meta) return {};
   return {
-    title: `Tours from ${meta.name}`,
-    description: meta.intro,
+    title: `Morocco tours starting in ${meta.name}`,
+    description: `Private, chauffeured tours that begin where your flight lands, at ${meta.name} (${AIRPORTS[city as CityId].code}). ${meta.intro}`,
     alternates: { canonical: `/tours/${city}` },
   };
 }
@@ -32,7 +37,21 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
   if (!meta) notFound();
 
   const tours = TOURS_BY_CITY(city as CityId);
-  const byTrip = regionsByTrip();
+  const routes = allRoutes().filter((r) => r.city === city);
+
+  const rows: TourRow[] = routes.map((r) => ({
+    id: r.id,
+    href: r.href,
+    title: r.title,
+    days: r.days,
+    nights: r.nights,
+    from: r.cityName,
+    route: routeSummary(r.stops),
+    crosses: r.regions.map((x) => REGIONS[x].replace(/^The /, "")).join(" · "),
+    price: "Priced for your group",
+    d: smoothPath(r.stops),
+    image: { src: r.image, alt: "", ...dims(r.image) },
+  }));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -51,68 +70,61 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <div className="pair">
-        <Plane>
-          <Eyebrow>
-            <Link href="/tours" className="plane__link">
-              Itineraries
-            </Link>
-            <span style={{ opacity: 0.6 }}>/ {meta.epithet}</span>
-          </Eyebrow>
-          <PlaneTitle as="h1">Tours from {meta.name}</PlaneTitle>
-          <Blurb>{meta.intro}</Blurb>
-          <Ledger
-            entries={[
-              { label: "Itineraries", value: `${tours.length}` },
-              {
-                label: "Lengths",
-                value: `${Math.min(...tours.map((t) => t.days))}–${Math.max(...tours.map((t) => t.days))} days`,
-              },
-              { label: "Price", value: "Quote on enquiry" },
-            ]}
-          />
-        </Plane>
-      </div>
-
-      {tours.map((t, i) => (
-        <Pair
-          key={t.id}
-          alt={i % 2 === 1}
-          priority={i === 0}
-          eyebrow={`${t.days} days / ${t.nights} nights`}
-          title={t.title}
-          href={`/tours/${t.city}/${t.id}`}
-          blurb={t.tagline}
-          ledger={[
-            { label: "Route", value: `${t.start} → ${t.end}` },
+      <Plane className="tidx-head">
+        <Eyebrow>
+          <Link href="/tours" className="plane__link">
+            All tours
+          </Link>
+          <span className="eyebrow__sep">/ {meta.epithet}</span>
+        </Eyebrow>
+        <PlaneTitle as="h1">Tours from {meta.name}</PlaneTitle>
+        <p className="place-head__plain rise">
+          Land at {AIRPORTS[city as CityId].name} ({AIRPORTS[city as CityId].code}) and we meet you
+          inside the terminal.
+        </p>
+        <Blurb>{meta.intro}</Blurb>
+        <Ledger
+          entries={[
+            { label: "Trips from here", value: `${tours.length}` },
             {
-              label: "Crosses",
-              value: [...(byTrip.get(t.id) ?? [])].map((r) => REGIONS[r].replace(/^The /, "")).join(" · ") || "—",
+              label: "Lengths",
+              value: `${Math.min(...tours.map((t) => t.days))}–${Math.max(...tours.map((t) => t.days))} days`,
             },
-            { label: "Price", value: "Quote on enquiry" },
+            { label: "Price", value: "Priced for your group" },
           ]}
-          image={{ src: t.image, alt: t.title }}
-          caption={`${t.days} days from ${meta.name}`}
-          action="See the day-by-day"
         />
-      ))}
+      </Plane>
+
+      <TourIndex
+        rows={rows}
+        count={`${rows.length} trips starting in ${meta.name}`}
+        mapW={MAP_W}
+        mapH={MAP_H}
+        map={
+          <RouteMap
+            lines={routes.map((r) => ({ id: r.id, stops: r.stops, tone: "ghost", weight: 2.2 }))}
+            draw="static"
+            focus={city}
+            label={`Map of the routes that start in ${meta.name}`}
+            className="tidx__map"
+          />
+        }
+      />
 
       <Plane alt>
-        <Eyebrow>Landing somewhere else?</Eyebrow>
-        <PlaneTitle as="h2">The other departure cities</PlaneTitle>
-        <Ledger
-          entries={CITY_IDS.filter((c) => c !== city).map((c) => ({
-            label: CITY_META[c].name,
-            value: `${TOURS_BY_CITY(c).length} itineraries`,
-          }))}
-        />
-        <p className="rise" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
+        <Eyebrow>Flying into somewhere else?</Eyebrow>
+        <PlaneTitle as="h2">The other three airports</PlaneTitle>
+        <ul className="listing rows">
           {CITY_IDS.filter((c) => c !== city).map((c) => (
-            <Link key={c} href={`/tours/${c}`} className="plane__cta">
-              From {CITY_META[c].name}
-            </Link>
+            <li key={c}>
+              <Link href={`/tours/${c}`} className="trip-row rise">
+                <span className="trip-row__d">{TOURS_BY_CITY(c).length} trips</span>
+                <span className="trip-row__t">Land in {CITY_META[c].name}</span>
+                <span className="trip-row__m">{CITY_META[c].epithet}</span>
+              </Link>
+            </li>
           ))}
-        </p>
+        </ul>
       </Plane>
     </main>
   );

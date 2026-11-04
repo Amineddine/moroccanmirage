@@ -9,7 +9,7 @@ export const BRAND = {
   city: "Marrakech, Morocco",
   phone: "+212 777-767-855",
   phoneHref: "tel:+212777767855",
-  email: "moroccomirage@gmail.com",
+  email: "yayaberkaoui@gmail.com",
   logo: "/moroccanmiragelogo.png",
   heroVideo: "/backgroundvid.mp4",
 } as const;

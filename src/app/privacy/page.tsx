@@ -15,19 +15,17 @@ export const metadata: Metadata = {
  */
 export default function PrivacyPage() {
   return (
-    <main className="pair"><div className="plane">
+    <main className="legal"><div className="plane">
       <p className="plane__eyebrow">
-        <i aria-hidden>
-          ✦
-        </i>
+        <i aria-hidden />
         Legal
       </p>
-      <h1 className="font-display mt-5 text-[clamp(2rem,4.6vw,3.2rem)] leading-[1.05] font-light text-bone">
+      <h1 className="plane__title mirage">
         Privacy
       </h1>
-      <p className="mono-note mt-5">Last updated 6 August 2026</p>
+      <p className="mono-note">Last updated 6 August 2026</p>
 
-      <div className="prose-mm mt-12">
+      <div className="prose-mm">
         <h2>What we collect</h2>
         <p>
           Only what you type into an enquiry form: your name, email address, and optionally a phone

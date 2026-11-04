@@ -6,9 +6,9 @@ import { BRAND, SITE_URL } from "@/data/site";
 import { GRAND_TRAVERSE } from "@/data/grand-traverse";
 
 export const metadata: Metadata = {
-  title: "Enquire",
+  title: "Get a quote",
   description:
-    "Tell us the dates, the group and roughly what you want. We reply within 24 hours with a written itinerary and a price.",
+    "Tell us your dates, your group and roughly what you want to see. We reply within 24 hours with a written day-by-day plan and a price. No payment is taken on this website.",
   alternates: { canonical: "/contact" },
 };
 
@@ -30,20 +30,22 @@ export default function ContactPage() {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <div className="pair">
+      <header className="it-head">
         <Plane>
-          <Eyebrow>{BRAND.city} — replies within 24 hours</Eyebrow>
-          <PlaneTitle as="h1">Tell us what you want</PlaneTitle>
+          <Eyebrow>{BRAND.city} — we reply within 24 hours</Eyebrow>
+          <PlaneTitle as="h1">Get a price for your trip</PlaneTitle>
           <Blurb>
-            Dates, group, and roughly what you have in mind. We come back with a written itinerary
-            and a price — not a brochure and not a sales call.
+            Tell us your dates, how many of you there are, and roughly what you want to see. What
+            comes back is a written day-by-day plan with a price on it — not a brochure, and not a
+            sales call. We are on Morocco time (UTC+1), so a message sent from the US overnight is
+            usually answered by your morning.
           </Blurb>
           <Ledger
             entries={[
               { label: "Phone / WhatsApp", value: BRAND.phone },
               { label: "Email", value: BRAND.email },
-              { label: "Deposit", value: "30% by bank transfer, on confirmation" },
-              { label: "Payment now", value: "none" },
+              { label: "To hold dates", value: "30% deposit by bank transfer" },
+              { label: "To pay now", value: "Nothing" },
             ]}
           />
         </Plane>
@@ -53,7 +55,7 @@ export default function ContactPage() {
           caption="Essaouira — the Atlantic end of most routes"
           priority
         />
-      </div>
+      </header>
 
       <div className="pair pair--alt">
         <div className="plane">
@@ -65,19 +67,19 @@ export default function ContactPage() {
         <Eyebrow>Before you write</Eyebrow>
         <PlaneTitle as="h2">Two things that speed this up</PlaneTitle>
         <Blurb>
-          If you already know roughly how long you have and where you land, the planning flow asks
-          six questions and sends us a shortlist with your enquiry — the reply comes back as a real
-          proposal rather than a request for more detail.
+          If you know roughly how long you have and which airport you fly into, the six-question
+          planner sends us a shortlist along with your message — and what comes back is a real plan
+          rather than a request for more detail.
         </Blurb>
         <Ledger
           entries={[
-            { label: "Only published price", value: `${GRAND_TRAVERSE.name} — $${GRAND_TRAVERSE.priceFrom.toLocaleString("en-US")} pp` },
-            { label: "Everything else", value: "Quoted to your group" },
+            { label: "Our one set price", value: `${GRAND_TRAVERSE.name} — US$${GRAND_TRAVERSE.priceFrom.toLocaleString("en-US")} per person` },
+            { label: "Everything else", value: "Priced for your group" },
           ]}
         />
-        <p className="rise" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
-          <Link href="/customize" className="plane__cta">Use the planning flow</Link>
-          <Link href="/tours" className="plane__cta">Browse itineraries</Link>
+        <p className="rise cta-row">
+          <Link href="/customize" className="plane__cta">Answer the six questions</Link>
+          <Link href="/tours" className="plane__cta">See all 23 trips</Link>
         </p>
       </Plane>
     </main>

@@ -1,53 +1,64 @@
 import Image from "next/image";
 import Link from "next/link";
+import RouteMap from "@/components/route/RouteMap";
 import { BRAND } from "@/data/site";
 import { CITY_META, CITY_IDS, TOURS } from "@/data/tours";
+import { allRoutes } from "@/lib/routes";
 
 /**
- * The footer is the last plane of the site, not a slab bolted underneath it.
- * Same cream field, same display type, same ledger furniture — it closes the
- * page with a statement at the scale everything else is set at, then the
- * navigation sits beneath as quiet mono rows.
+ * The footer is night: the one indigo ground that closes every page, with the
+ * whole network of routes drawn faintly behind the brand — the same map the
+ * site opens on, seen after dark.
  */
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="pair pair--alt">
-      <div className="plane">
-        <p className="plane__eyebrow">
-          <i aria-hidden>✦</i>
-          {BRAND.city} — {BRAND.est}
-        </p>
+    <footer className="footer">
+      <div className="footer__inner">
+        <div className="footer__brand">
+          <Image
+            src="/moroccan mirage new logoo.png"
+            alt="Moroccan Mirage"
+            width={363}
+            height={289}
+            className="foot-logo"
+          />
+          <p className="footer__line">
+            Private, chauffeured trips the length of Morocco, for travelers from the US, UK and
+            Australia. {TOURS.length + 1} routes, one driver from the airport to your last day.
+          </p>
+          <p className="footer__where">
+            {BRAND.city} — {BRAND.est}
+          </p>
+        </div>
 
-        <Image
-          src="/moroccan mirage new logoo.png"
-          alt="Moroccan Mirage"
-          width={600}
-          height={400}
-          className="foot-logo"
-        />
-
-        <p className="plane__blurb">
-          Private, chauffeured journeys the length of Morocco. {TOURS.length + 1} routes, one
-          driver from arrivals to departure.
-        </p>
+        <div className="footer__map" aria-hidden="true">
+          <RouteMap
+            lines={allRoutes().map((r) => ({ id: r.id, stops: r.stops, tone: "light", weight: 1.4 }))}
+            labels="none"
+            draw="static"
+            graticule
+            label=""
+            className="rmap--on-dark rmap--quiet"
+          />
+        </div>
 
         <div className="foot-nav">
           <nav aria-label="Journeys">
-            <p className="foot-h">Journeys</p>
+            <p className="foot-h">Trips</p>
             <ul className="foot-list">
               <li><Link href="/tours/the-grand-traverse">The Grand Traverse</Link></li>
-              <li><Link href="/tours">Every itinerary</Link></li>
-              <li><Link href="/places">Every place</Link></li>
+              <li><Link href="/tours">All 23 trips</Link></li>
+              <li><Link href="/places">Where we go</Link></li>
               <li><Link href="/excursions">Day trips</Link></li>
-              <li><Link href="/customize">Plan your own</Link></li>
-              <li><Link href="/journal">Journal</Link></li>
+              <li><Link href="/customize">Plan my trip</Link></li>
+              <li><Link href="/journal">Travel notes</Link></li>
             </ul>
           </nav>
 
           <nav aria-label="Departure cities">
-            <p className="foot-h">Departing</p>
+            <p className="foot-h">Fly into</p>
             <ul className="foot-list">
               {CITY_IDS.map((id) => (
                 <li key={id}>
@@ -62,8 +73,8 @@ export default function Footer() {
             <ul className="foot-list">
               <li><a href={BRAND.phoneHref}>{BRAND.phone}</a></li>
               <li><a href={`mailto:${BRAND.email}`}>{BRAND.email}</a></li>
-              <li><Link href="/about">About us</Link></li>
-              <li><Link href="/contact">Enquire</Link></li>
+              <li><Link href="/about">Who we are</Link></li>
+              <li><Link href="/contact">Get a quote</Link></li>
             </ul>
           </div>
         </div>

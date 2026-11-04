@@ -7,11 +7,11 @@
  * real visitors' browsers. The destination address is kept base64-encoded so
  * naive email scrapers crawling the bundle don't harvest it.
  *
- * The inbox needed a one-time "Activate Form" click (done 2026-07-07).
+ * The inbox needs a one-time "Activate Form" click from FormSubmit (switched 2026-10-17).
  */
 
-// amineeddine006@gmail.com
-const TARGET = "YW1pbmVlZGRpbmUwMDZAZ21haWwuY29t";
+// yayaberkaoui@gmail.com
+const TARGET = "eWF5YWJlcmthb3VpQGdtYWlsLmNvbQ==";
 
 export async function sendInquiry(
   fields: Record<string, string>

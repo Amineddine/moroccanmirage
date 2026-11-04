@@ -1,223 +1,344 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Pair, Plane, Eyebrow, PlaneTitle, Blurb, Ledger, Opening } from "@/components/plane/Plane";
-import { homepagePlaces, REGIONS, GRAND_TRAVERSE, CITY_META } from "@/lib/catalogue";
-import { TOURS, CITY_IDS } from "@/data/tours";
+import { Plane, Eyebrow, PlaneTitle, Blurb, SectionHead, isGenerated } from "@/components/plane/Plane";
+import Card from "@/components/plane/Card";
+import RouteMap, { stopFractions } from "@/components/route/RouteMap";
+import TraverseChapter from "@/components/home/TraverseChapter";
+import { Steps, TrustRail, Faq, SITE_FAQ } from "@/components/plain/Plain";
+import MarketTabs from "@/components/plain/MarketTabs";
+import { homepagePlaces, GRAND_TRAVERSE, CITY_META } from "@/lib/catalogue";
+import { CITY_IDS } from "@/data/tours";
+import { GRAND_DAYS } from "@/data/grand-traverse";
 import { EXCURSIONS } from "@/data/excursions";
 import { PLACES } from "@/data/places";
+import { AIRPORTS, plainName } from "@/data/plain";
+import { dims } from "@/data/image-sizes";
+import { allRoutes, legWeights, routeById, dayMarks } from "@/lib/routes";
 import { SITE_URL, BRAND } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Private journeys the length of Morocco",
+  title: "Private Morocco Tours for US, UK & Australian Travelers",
   description:
-    "Twenty-three private, chauffeured itineraries across Morocco — the Sahara, the gorges, the Atlas and the imperial cities, one driver from start to finish.",
+    "Private, chauffeured Morocco tours with one driver from start to finish. 23 routes across the Sahara, the Atlas mountains and the old imperial cities. Visa-free for US, UK and Australian passport holders. Written plan and price within 24 hours.",
   alternates: { canonical: "/" },
 };
 
+function dateFor(dayNo: number) {
+  const [y, m, d] = GRAND_TRAVERSE.startDate.split("-").map(Number);
+  return new Date(y, m - 1, d + (dayNo - 1)).toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+}
+
 /**
- * A front page routes; it does not exhaust a category. Each section is a taste of
- * one part of the site with a way through to it — two or three items at most —
- * and the section forms deliberately differ so the page reads faster and more
- * varied than any subpage. The full plane-and-opening treatment lives on /places.
+ * The front page has one job: make a first-time visitor from Denver, Leeds or
+ * Adelaide understand, in about a minute, what is being sold, where it goes,
+ * what it costs, and what happens if they write in.
+ *
+ * So: the map of every route over the opening photograph, the four things that
+ * are true of every trip, how booking works, where the routes go, the flagship
+ * trip told sideways, where you fly into, the practical answers for each of the
+ * three countries our travellers come from, and the questions they ask.
  */
 export default function Home() {
-  const places = homepagePlaces().slice(0, 3);
-  const signatureTrips = TOURS.filter((t) => [8, 10, 12].includes(t.days)).slice(0, 3);
-  const dayTrips = EXCURSIONS.slice(0, 2);
+  const routes = allRoutes();
+  const legs = legWeights().sort((a, b) => a.n - b.n);
+  const places = homepagePlaces().slice(0, 6);
+  const dayTrips = EXCURSIONS.slice(0, 3);
+  const gt = routeById("grand-traverse")!;
+  const gtMarks = dayMarks(gt, stopFractions(gt.stops));
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "TravelAgency",
-    name: BRAND.name,
-    url: SITE_URL,
-    description: "Private, chauffeured travel across Morocco — 23 itineraries.",
-    areaServed: { "@type": "Country", name: "Morocco" },
-    makesOffer: {
-      "@type": "Offer",
-      name: GRAND_TRAVERSE.name,
-      price: String(GRAND_TRAVERSE.priceFrom),
-      priceCurrency: GRAND_TRAVERSE.currency,
-      availabilityStarts: GRAND_TRAVERSE.startDate,
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "TravelAgency",
+      name: BRAND.name,
+      url: SITE_URL,
+      description: "Private, chauffeured tours of Morocco — 23 routes, one driver from start to finish.",
+      areaServed: { "@type": "Country", name: "Morocco" },
+      makesOffer: {
+        "@type": "Offer",
+        name: GRAND_TRAVERSE.name,
+        price: String(GRAND_TRAVERSE.priceFrom),
+        priceCurrency: GRAND_TRAVERSE.currency,
+        availabilityStarts: GRAND_TRAVERSE.startDate,
+      },
     },
-  };
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: SITE_FAQ.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ];
 
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* One statement, full height. */}
-      <header className="hero">
+      {/* The statement: the photograph, and every route we drive on top of it. */}
+      <header className="hero home-hero">
         <Image
           src="/dades.png"
-          alt="The Dades Valley in southern Morocco, eroded rock above a green valley floor"
+          alt="The Dades Valley in southern Morocco, eroded red rock above a green valley floor"
           fill
           priority
           sizes="100vw"
           className="hero__img"
         />
-        <div aria-hidden className="hero__scrim" />
-        <div className="hero__inner">
-          <p className="hero__eyebrow">
-            <i aria-hidden style={{ fontStyle: "normal" }}>✦</i>
-            {BRAND.city} — {BRAND.est}
-          </p>
-          <h1 className="hero__title">Moroccan Mirage</h1>
-          <p className="hero__sub">
-            Private journeys the length of Morocco — the Sahara, the gorges, the Atlas and the
-            imperial cities, one driver from start to finish.
-          </p>
-          <p style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "6px" }}>
-            <Link href="/tours" className="plane__cta plane__cta--light">
-              See the itineraries
-            </Link>
-            <Link href="/customize" className="plane__cta plane__cta--light">
-              Plan your own
-            </Link>
-          </p>
+        <div aria-hidden className="hero__scrim home-hero__scrim" />
+        <div className="home-hero__grid">
+          <div className="hero__inner home-hero__text">
+            <p className="hero__eyebrow">
+              <i aria-hidden />
+              For travelers from the US, UK &amp; Australia
+            </p>
+            <h1 className="hero__title mirage">Private Morocco tours</h1>
+            <p className="hero__sub rise">
+              One driver, one vehicle, the whole way — across the Sahara, the Atlas mountains and
+              the old walled cities. {routes.length} routes to choose from, or we draw you a new
+              one. You pay nothing on this website.
+            </p>
+            <p className="cta-row rise">
+              <Link href="/tours" className="plane__cta plane__cta--light">
+                See the {routes.length} trips
+              </Link>
+              <Link href="/customize" className="plane__cta plane__cta--light">
+                Plan my own trip
+              </Link>
+            </p>
+          </div>
+          <div className="home-hero__map">
+            <RouteMap
+              lines={legs.map((l) => ({
+                id: `${l.a}|${l.b}`,
+                stops: [l.a, l.b],
+                tone: "light",
+                weight: 1.3 + l.n * 0.42,
+              }))}
+              draw="reveal"
+              label={`Map of Morocco showing all ${routes.length} tour routes. The roads we drive most often are drawn thickest.`}
+              className="rmap--on-dark"
+            />
+            <p className="home-hero__key">
+              <span className="key-line" aria-hidden />
+              Every road we drive. The thicker the line, the more of our trips use it
+            </p>
+          </div>
+        </div>
+        {/* Counted from the catalogue, not written. */}
+        <div className="hero__facts">
+          <span>Visa-free for US, UK &amp; AU passports</span>
+          <span>{routes.length} private routes</span>
+          <span>{CITY_IDS.length} airports to start from</span>
+          <span>Written price in 24 hours</span>
         </div>
       </header>
 
-      {/* ── Places — a taste, three of twenty-one ── */}
-      <Plane>
-        <Eyebrow>Start from a place</Eyebrow>
-        <PlaneTitle as="h2">Morocco, place by place</PlaneTitle>
-        <Blurb>
-          Every place we go is a real stop on real routes, and the figure beside each one is how
-          many of our trips reach it. Pick a place and the itineraries follow.
-        </Blurb>
-      </Plane>
+      <TrustRail />
 
-      <div className="strip">
-        {places.map((p) => (
-          <Link key={p.id} href={`/places/${p.id}`} className="strip__card rise">
-            <span className="strip__img">
-              <Image src={p.image.src} alt={p.image.alt} width={900} height={600} sizes="(min-width:900px) 32vw, 92vw" />
-              </span>
-            <span className="strip__meta">
-              <span className="strip__eyebrow">{REGIONS[p.region]}</span>
-              <span className="strip__title">{p.name}</span>
-              <span className="strip__note">In {p.trips} itineraries</span>
-            </span>
-          </Link>
+      {/* ── How this works ── */}
+      <SectionHead
+        eyebrow="How it works"
+        title="Three steps, no deposit until you have the plan"
+        blurb="Booking a two-week trip in a country you have not been to should not feel like a gamble. Here is the whole process."
+        more={{ href: "/contact", label: "Get a quote" }}
+      />
+      <Steps />
+
+      {/* ── Where the routes go ── */}
+      <SectionHead
+        eyebrow="Where you'll go"
+        title="The places these roads reach"
+        blurb="Names you may not know yet, in plain English. The number beside each one is how many of our trips include it."
+        more={{ href: "/places", label: `All ${PLACES.length} places` }}
+      />
+      <ul className="card-grid card-grid--3 listing">
+        {places.map((p, i) => (
+          <li key={p.id}>
+            <Card
+              href={`/places/${p.id}`}
+              image={p.image}
+              eyebrow={plainName(p.id)}
+              title={p.name}
+              meta={`On ${p.trips} of our trips`}
+              flag={p.placeholder}
+              priority={i < 3}
+            />
+          </li>
         ))}
-      </div>
-      <Plane>
-        <p className="rise">
-          <Link href="/places" className="plane__cta">
-            All {PLACES.length} places
-          </Link>
-        </p>
-      </Plane>
+      </ul>
 
-      {/* ── The signature — the only priced trip, given a full pair ── */}
-      <Pair
-        alt
-        eyebrow="Signature · fixed departure"
-        title={GRAND_TRAVERSE.name}
-        href="/tours/the-grand-traverse"
-        blurb={GRAND_TRAVERSE.subtitle}
-        ledger={[
-          { label: "Departs", value: GRAND_TRAVERSE.dates },
-          { label: "Duration", value: `${GRAND_TRAVERSE.days} days / ${GRAND_TRAVERSE.nights} nights` },
-          { label: "Price", value: `$${GRAND_TRAVERSE.priceFrom.toLocaleString("en-US")} per person · final` },
-        ]}
-        image={{ src: GRAND_TRAVERSE.hero, alt: "The Grand Traverse route across Morocco" }}
-        caption="The only itinerary on the site with a published price"
-        action="See the twelve days"
+      {/* ── The flagship, told sideways ── */}
+      <TraverseChapter
+        mapId="trav-map"
+        marks={gtMarks}
+        days={GRAND_DAYS.map((d) => {
+          const img = d.image ?? { src: GRAND_TRAVERSE.hero, alt: d.title };
+          return {
+            day: d.day,
+            date: dateFor(d.day),
+            title: d.title,
+            route: d.route,
+            drive: d.drive,
+            night: d.overnight ? `${d.overnight.property}, ${d.overnight.city}` : "Fly home",
+            image: { ...img, ...dims(img.src) },
+            flag: isGenerated(img.src),
+          };
+        })}
+        head={
+          <div className="trav__head">
+            <p className="plane__eyebrow">
+              <i aria-hidden />
+              Our flagship trip · set dates
+            </p>
+            <h2 className="trav__h mirage">{GRAND_TRAVERSE.name}</h2>
+            <p className="trav__price">
+              <b>US${GRAND_TRAVERSE.priceFrom.toLocaleString("en-US")}</b> per person, final price ·{" "}
+              {GRAND_TRAVERSE.dates}
+            </p>
+            <p className="trav__note">
+              Twelve days round the whole country, from Casablanca. Scroll to walk through the
+              days — every hotel is named, and the price does not move.
+            </p>
+            <Link href="/tours/the-grand-traverse" className="plane__cta plane__cta--light">
+              See all twelve days
+            </Link>
+          </div>
+        }
+        map={
+          <RouteMap
+            id="trav-map"
+            lines={[
+              { id: "grand-traverse-whole", stops: gt.stops, tone: "ghost", weight: 3 },
+              { id: "grand-traverse", stops: gt.stops, tone: "light", weight: 4 },
+            ]}
+            draw="scroll"
+            label="Map of the twelve-day Grand Traverse route, starting and ending in Casablanca"
+            className="rmap--on-dark rmap--compact"
+          />
+        }
       />
 
-      {/* ── Itineraries — a list, not cards; different shape on purpose ── */}
-      <Plane>
-        <Eyebrow>Or start from a trip</Eyebrow>
-        <PlaneTitle as="h2">{TOURS.length + 1} private itineraries</PlaneTitle>
-        <Blurb>
-          Three to fifteen days, from four departure cities. Every route is private and chauffeured
-          end to end — you are not handed between operators.
-        </Blurb>
-        <ul className="listing rise" style={{ borderTop: "1px solid var(--bone-line)" }}>
-          {signatureTrips.map((t) => (
-            <li key={t.id} style={{ borderBottom: "1px solid var(--bone-line)" }}>
-              <Link href={`/tours/${t.city}/${t.id}`} className="trip-row">
-                <span className="trip-row__d">{t.days}D / {t.nights}N</span>
-                <span className="trip-row__t">{t.title}</span>
-                <span className="trip-row__m">from {CITY_META[t.city].name}</span>
-                <span className="trip-row__m">Quote on enquiry</span>
-              </Link>
+      {/* ── Where you land ── */}
+      <SectionHead
+        eyebrow="Where you fly into"
+        title="Four airports, twenty-two routes"
+        blurb="Pick the city your flight lands in and the trip is built outward from there. We meet you inside the airport — no taxi, no transfer desk."
+        more={{ href: "/tours", label: "See every trip" }}
+      />
+      <ul className="departures listing">
+        {CITY_IDS.map((c) => {
+          const rs = routes.filter((r) => r.city === c);
+          const air = AIRPORTS[c];
+          return (
+            <li key={c} className="departures__city rise">
+              <RouteMap
+                lines={rs.map((r) => ({ id: r.id, stops: r.stops, tone: "hot", weight: 3 }))}
+                nodes={[c]}
+                focus={c}
+                labels="none"
+                draw="reveal"
+                graticule
+                label={`Map of the ${rs.length} routes that start in ${CITY_META[c].name}`}
+                className="rmap--glyph"
+              />
+              <h3 className="departures__h">
+                <Link href={`/tours/${c}`}>Land in {CITY_META[c].name}</Link>
+              </h3>
+              <p className="departures__n">
+                {air.code} · {rs.length} trips · {Math.min(...rs.map((r) => r.days))}–
+                {Math.max(...rs.map((r) => r.days))} days
+              </p>
+              <ul className="departures__list">
+                {rs.map((r) => (
+                  <li key={r.id}>
+                    <Link href={r.href}>
+                      <b>{r.days}D</b> {r.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </li>
-          ))}
-        </ul>
-        <Ledger
-          entries={CITY_IDS.map((id) => ({
-            label: CITY_META[id].name,
-            value: `${TOURS.filter((t) => t.city === id).length} itineraries`,
-          }))}
-        />
-        <p className="rise">
-          <Link href="/tours" className="plane__cta">
-            Every itinerary
-          </Link>
-        </p>
-      </Plane>
+          );
+        })}
+      </ul>
 
-      {/* ── Day trips — two, small ── */}
-      <div className="strip strip--2">
-        {dayTrips.map((e) => (
-          <Link key={e.id} href={`/excursions/${e.id}`} className="strip__card rise">
-            <span className="strip__img">
-              <Image src={e.image} alt={e.title} width={900} height={600} sizes="(min-width:900px) 48vw, 92vw" />
-            </span>
-            <span className="strip__meta">
-              <span className="strip__eyebrow">Day trip · {e.duration}</span>
-              <span className="strip__title">{e.location}</span>
-              <span className="strip__note">{e.blurb}</span>
-            </span>
-          </Link>
-        ))}
-      </div>
-      <Plane>
-        <p className="rise">
-          <Link href="/excursions" className="plane__cta">
-            All {EXCURSIONS.length} day trips
-          </Link>
-        </p>
-      </Plane>
-
-      {/* ── Customize ── */}
-      <div className="pair pair--alt">
+      {/* ── Before you go ── */}
+      <section className="before">
         <Plane>
-          <Eyebrow>Nothing quite right?</Eyebrow>
-          <PlaneTitle as="h2">Plan your own route</PlaneTitle>
+          <Eyebrow>Before you go</Eyebrow>
+          <PlaneTitle as="h2">Visas, flights and the practical part</PlaneTitle>
           <Blurb>
-            Six questions — how long you have, where you land, which regions, what pace, which
-            season, how many of you — and we come back with a written itinerary and a price.
+            The answers change depending on which passport you hold, so pick yours. We have linked
+            your own government&rsquo;s travel advice rather than paraphrasing it.
           </Blurb>
-          <p className="rise">
-            <Link href="/customize" className="plane__cta">
-              Start planning
+          <MarketTabs />
+        </Plane>
+      </section>
+
+      {/* ── Day trips ── */}
+      <SectionHead
+        eyebrow="Only got a day?"
+        title="Day trips, back by evening"
+        blurb="Single days out of the cities — worth doing on their own, and useful either side of a longer trip."
+        more={{ href: "/excursions", label: `All ${EXCURSIONS.length} day trips` }}
+      />
+      <ul className="card-grid card-grid--3 listing">
+        {dayTrips.map((e) => (
+          <li key={e.id}>
+            <Card
+              href={`/excursions/${e.id}`}
+              image={{ src: e.image, alt: e.title }}
+              eyebrow={`Day trip · ${e.duration}`}
+              title={e.location}
+              note={e.blurb}
+            />
+          </li>
+        ))}
+      </ul>
+
+      {/* ── Questions ── */}
+      <section className="qa">
+        <Plane>
+          <Eyebrow>Questions</Eyebrow>
+          <PlaneTitle as="h2">The ones people write in with</PlaneTitle>
+          <Faq items={SITE_FAQ} />
+        </Plane>
+      </section>
+
+      {/* ── The close ── */}
+      <section className="closing">
+        <RouteMap
+          lines={routes.map((r) => ({ id: r.id, stops: r.stops, tone: "ghost", weight: 1.6 }))}
+          labels="none"
+          draw="reveal"
+          label=""
+          className="closing__map rmap--on-dark"
+        />
+        <Plane className="closing__plane">
+          <Eyebrow>Nothing here quite right?</Eyebrow>
+          <PlaneTitle as="h2">Tell us where you land. We draw the rest.</PlaneTitle>
+          <Blurb>
+            Six questions — how long you have, where you fly in, which parts of the country, what
+            pace, which season, how many of you — and a written route with a price comes back
+            within 24 hours. No payment, no sales call, no mailing list.
+          </Blurb>
+          <p className="cta-row rise">
+            <Link href="/customize" className="plane__cta plane__cta--light">
+              Plan my own trip
+            </Link>
+            <Link href="/contact" className="plane__cta plane__cta--light">
+              Get a quote
+            </Link>
+            <Link href="/about" className="plane__cta plane__cta--light">
+              Who we are
             </Link>
           </p>
         </Plane>
-      </div>
-
-      {/* ── About — trust, and the honest state of the catalogue ── */}
-      <Plane>
-        <Eyebrow>Who you travel with</Eyebrow>
-        <PlaneTitle as="h2">Morocco is what we do</PlaneTitle>
-        <Blurb>
-          Running since 2018, out of Marrakech. We know who meets you at arrivals, which road is
-          closed this week, and which riad actually has the room it advertises — because we drive
-          these routes ourselves rather than book them through anyone.
-        </Blurb>
-        <p className="rise" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
-          <Link href="/about" className="plane__cta">
-            About us
-          </Link>
-          <Link href="/contact" className="plane__cta">
-            Enquire
-          </Link>
-        </p>
-      </Plane>
+      </section>
     </main>
   );
 }

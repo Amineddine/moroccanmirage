@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Pair, Plane, Eyebrow, PlaneTitle, Blurb } from "@/components/plane/Plane";
+import { Plane, Eyebrow, PlaneTitle, Blurb } from "@/components/plane/Plane";
+import Card from "@/components/plane/Card";
 import { EXCURSIONS } from "@/data/excursions";
 import { SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Day trips",
+  title: "Morocco day trips",
   description:
-    "Seven single-day escapes — the High Atlas, the stone desert, the waterfalls and the blue city, each back the same evening.",
+    "Seven private day trips from Marrakech and the other cities — the High Atlas mountains, the stony desert, the waterfalls and the blue town, each one back by evening.",
   alternates: { canonical: "/excursions" },
 };
 
@@ -33,30 +34,26 @@ export default function ExcursionsPage() {
         <Eyebrow>Out and back the same day</Eyebrow>
         <PlaneTitle as="h1">Day trips</PlaneTitle>
         <Blurb>
-          {EXCURSIONS.length} single-day escapes, private and chauffeured. Useful on their own, and
-          useful for filling the day either side of a longer route.
+          {EXCURSIONS.length} single days out, private and chauffeured, each one back the same
+          evening. Good on their own, and good for the day either side of a longer trip.
         </Blurb>
       </Plane>
 
-      {EXCURSIONS.map((e, i) => (
-        <Pair
-          key={e.id}
-          alt={i % 2 === 1}
-          priority={i === 0}
-          eyebrow={`${e.location} · ${e.duration}`}
-          title={e.title}
-          href={`/excursions/${e.id}`}
-          blurb={e.blurb}
-          ledger={[
-            { label: "Duration", value: e.duration },
-            { label: "Departs", value: "Your accommodation" },
-            { label: "Price", value: "Quote on enquiry" },
-          ]}
-          image={{ src: e.image, alt: e.title }}
-          caption={e.location}
-          action="See the day"
-        />
-      ))}
+      <ul className="card-grid card-grid--3 listing">
+        {EXCURSIONS.map((e, i) => (
+          <li key={e.id}>
+            <Card
+              href={`/excursions/${e.id}`}
+              image={{ src: e.image, alt: e.title }}
+              eyebrow={`${e.location} · ${e.duration}`}
+              title={e.title}
+              note={e.blurb}
+              meta="Priced for your group"
+              priority={i < 3}
+            />
+          </li>
+        ))}
+      </ul>
 
       <Plane alt>
         <Eyebrow>Prefer several days?</Eyebrow>
@@ -64,7 +61,7 @@ export default function ExcursionsPage() {
         <Blurb>
           Twenty-three multi-day routes run the length of the country, from three days to fifteen.
         </Blurb>
-        <p className="rise">
+        <p className="rise cta-row">
           <Link href="/tours" className="plane__cta">
             Every itinerary
           </Link>

@@ -324,11 +324,11 @@ export const PLACES_BY_ID = Object.fromEntries(PLACES.map((p) => [p.id, p])) as 
  */
 export const PLACE_RULES: { match: RegExp; place: string }[] = [
   { match: /merzouga|erg chebbi|sahara sunrise|deep desert|dunes, nomads|desert day/i, place: "erg-chebbi" },
-  { match: /todra/i, place: "todra" },
-  { match: /dades/i, place: "dades" },
+  { match: /todra|todgha/i, place: "todra" },
+  { match: /dad[eè]s/i, place: "dades" },
   { match: /ziz|midelt/i, place: "ziz" },
   { match: /tichka/i, place: "tichka" },
-  { match: /ait ben haddou|aït ben haddou/i, place: "ait-ben-haddou" },
+  { match: /a[iï]t ?ben ?haddou/i, place: "ait-ben-haddou" },
   { match: /ouarzazate/i, place: "ouarzazate" },
   { match: /skoura|roses/i, place: "skoura" },
   { match: /ifrane|azrou|cedar/i, place: "azrou-cedars" },

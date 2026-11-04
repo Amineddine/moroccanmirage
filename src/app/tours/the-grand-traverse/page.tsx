@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Pair, Plane, Eyebrow, PlaneTitle, Blurb, Ledger, Opening } from "@/components/plane/Plane";
+import { Plane, Eyebrow, PlaneTitle, Blurb, Ledger, Opening, isGenerated } from "@/components/plane/Plane";
+import Logbook from "@/components/route/Logbook";
+import { routeById, routeSummary } from "@/lib/routes";
+import { imperial } from "@/data/plain";
+import { Words } from "@/components/plain/Plain";
 import {
   GRAND_TRAVERSE as GT,
   GRAND_DAYS,
@@ -31,6 +35,7 @@ function dateFor(dayNo: number) {
 
 /** The signature, and the only complete record on the site — hotels, meals, dates, price. */
 export default function GrandTraversePage() {
+  const route = routeById("grand-traverse")!;
   const places = new Map<string, string>();
   for (const d of GRAND_DAYS) for (const p of placesInDay(d.title, d.route, d.highlights)) places.set(p.id, p.name);
 
@@ -60,33 +65,46 @@ export default function GrandTraversePage() {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <div className="pair">
+      <header className="it-head">
         <Plane>
-          <Eyebrow>Signature · fixed departure</Eyebrow>
+          <Eyebrow>Our flagship trip · set dates</Eyebrow>
           <PlaneTitle as="h1">{GT.name}</PlaneTitle>
           <Blurb>{GT.subtitle}</Blurb>
           <Ledger
             entries={[
               { label: "Dates", value: GT.dates },
-              { label: "Duration", value: `${GT.days} days / ${GT.nights} nights` },
-              { label: "Route", value: `${GT.start} → ${GT.end} · ${GT.distanceMi} mi` },
-              { label: "Price", value: `$${GT.priceFrom.toLocaleString("en-US")} per person · final` },
+              { label: "How long", value: `${GT.days} days / ${GT.nights} nights` },
+              { label: "The driving", value: `Round trip from Casablanca · about ${GT.distanceMi.toLocaleString("en-US")} miles` },
+              { label: "Price", value: `US$${GT.priceFrom.toLocaleString("en-US")} per person, final` },
             ]}
           />
-          <p className="rise">
+          <p className="rise cta-row">
             <Link href="/contact" className="plane__cta">
               Reserve a place
             </Link>
+            <a href="#days" className="plane__cta" data-no-horizon>
+              Read the twelve days
+            </a>
           </p>
         </Plane>
-        <Opening src={GT.hero} alt={GT.subtitle} caption="Twelve days, one driver, a fixed price" priority />
-      </div>
+        <Opening
+          src={GT.hero}
+          alt={GT.subtitle}
+          caption="Twelve days, one driver, a fixed price"
+          flag={isGenerated(GT.hero)}
+          priority
+        />
+      </header>
 
       {/* The only price on the site, with its terms */}
       <Plane alt>
         <Eyebrow>Price and terms</Eyebrow>
-        <PlaneTitle as="h2">${GT.priceFrom.toLocaleString("en-US")} per person</PlaneTitle>
-        <Blurb>{GT.priceNote}. Quote valid until {GT.quotation.validBefore}.</Blurb>
+        <PlaneTitle as="h2">US${GT.priceFrom.toLocaleString("en-US")} per person</PlaneTitle>
+        <Blurb>
+          This is the final price for the twelve days, not a starting figure — all of the driving,
+          the hotels named below, the desert camp and the guides are in it. International flights
+          are not. {GT.priceNote}. This price holds until {GT.quotation.validBefore}.
+        </Blurb>
         <ul className="spec rise">
           <li className="spec__in">{GT.quotation.payment}</li>
           <li className="spec__in">
@@ -99,29 +117,36 @@ export default function GrandTraversePage() {
         </ul>
       </Plane>
 
-      {GRAND_DAYS.map((d, i) => (
-        <Pair
-          key={d.day}
-          alt={i % 2 === 1}
-          eyebrow={`Day ${String(d.day).padStart(2, "0")} · ${dateFor(d.day)}`}
-          title={d.title}
-          blurb={d.body}
-          ledger={[
-            { label: "Drive", value: d.drive },
+      <Logbook
+        id="days"
+        route={route}
+        label={`Map of the Grand Traverse: ${routeSummary(route.stops, 17)}`}
+        days={GRAND_DAYS.map((d) => ({
+          day: d.day,
+          eyebrow: `Day ${String(d.day).padStart(2, "0")} · ${dateFor(d.day)}`,
+          title: d.title,
+          body: imperial(d.body),
+          ledger: [
+            { label: "Route", value: d.route },
+            { label: "Drive", value: imperial(d.drive) },
             {
               label: "Night",
               value: d.overnight ? `${d.overnight.property}, ${d.overnight.city}` : "departure day",
             },
             { label: "Meals", value: d.meals },
-          ]}
-          image={d.image ?? { src: GT.hero, alt: d.title }}
-          caption={`Day ${d.day} — ${d.route}`}
-        />
-      ))}
+          ],
+          image: d.image ?? { src: GT.hero, alt: d.title },
+          flag: isGenerated(d.image?.src ?? GT.hero),
+        }))}
+      />
+      <p className="log__declare">
+        The day photographs on this route are generated placeholders, marked on each image, until
+        real photography of these places is in.
+      </p>
 
       <Plane>
         <Eyebrow>Where you sleep</Eyebrow>
-        <PlaneTitle as="h2">Nine stays, all named</PlaneTitle>
+        <PlaneTitle as="h2">Nine hotels, all named up front</PlaneTitle>
         <Blurb>
           The only itinerary on the site with published accommodation. Every other route is quoted
           with its properties confirmed in writing before you pay.
@@ -167,12 +192,13 @@ export default function GrandTraversePage() {
             </div>
           ))}
         </dl>
-        <p className="rise" style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
+        <Words from={[GT.subtitle, ...GRAND_DAYS.map((d) => d.body)]} />
+        <p className="rise cta-row">
           <Link href="/contact" className="plane__cta">
             Reserve a place
           </Link>
           <Link href="/customize" className="plane__cta">
-            Same route, your dates
+            Same route, my own dates
           </Link>
         </p>
       </Plane>
@@ -181,7 +207,7 @@ export default function GrandTraversePage() {
         <Plane>
           <Eyebrow>Places on this route</Eyebrow>
           <PlaneTitle as="h2">Where the twelve days reach</PlaneTitle>
-          <p className="rise" style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+          <p className="rise chip-row">
             {[...places.entries()].map(([id, name]) => (
               <Link key={id} href={`/places/${id}`} className="filter-chip">
                 {name}

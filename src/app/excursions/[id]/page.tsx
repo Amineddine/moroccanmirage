@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Pair, Plane, Eyebrow, PlaneTitle, Blurb, Ledger, Opening } from "@/components/plane/Plane";
+import { Plane, Eyebrow, PlaneTitle, Blurb, Ledger, Opening, isGenerated } from "@/components/plane/Plane";
+import Card from "@/components/plane/Card";
 import { EXCURSIONS } from "@/data/excursions";
 import { PLACES_BY_ID } from "@/data/places";
 import { SITE_URL } from "@/data/site";
+import { imperial } from "@/data/plain";
+import { Words } from "@/components/plain/Plain";
 
 export function generateStaticParams() {
   return EXCURSIONS.map((e) => ({ id: e.id }));
@@ -32,7 +35,7 @@ export default async function ExcursionPage({ params }: { params: Promise<{ id: 
   if (!ex) notFound();
 
   const place = PLACES_BY_ID[ex.id];
-  const others = EXCURSIONS.filter((e) => e.id !== ex.id).slice(0, 2);
+  const others = EXCURSIONS.filter((e) => e.id !== ex.id).slice(0, 3);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -47,44 +50,45 @@ export default async function ExcursionPage({ params }: { params: Promise<{ id: 
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <div className="pair">
+      <header className="it-head">
         <Plane>
           <Eyebrow>
             <Link href="/excursions" className="plane__link">
               Day trips
             </Link>
-            <span style={{ opacity: 0.6 }}>/ {ex.duration}</span>
+            <span className="eyebrow__sep">/ {ex.duration}</span>
           </Eyebrow>
           <PlaneTitle as="h1">{ex.title}</PlaneTitle>
           <Blurb>{ex.blurb}</Blurb>
           <Ledger
             entries={[
-              { label: "Duration", value: ex.duration },
-              { label: "Departs", value: "Your accommodation" },
+              { label: "How long", value: ex.duration },
+              { label: "Pick-up", value: "Your hotel or riad" },
               { label: "Vehicle", value: "Private, air-conditioned" },
-              { label: "Price", value: "Quote on enquiry" },
+              { label: "Price", value: "Priced for your group" },
             ]}
           />
-          <p className="rise">
+          <p className="rise cta-row">
             <Link href="/contact" className="plane__cta">
               Request a quote
             </Link>
           </p>
         </Plane>
-        <Opening src={ex.hero} alt={ex.title} caption={ex.location} priority />
-      </div>
+        <Opening src={ex.hero} alt={ex.title} caption={ex.location} flag={isGenerated(ex.hero)} priority />
+      </header>
 
       <Plane alt>
         <Eyebrow>The day</Eyebrow>
         <PlaneTitle as="h2">What happens</PlaneTitle>
-        <Blurb>{ex.program}</Blurb>
+        <Blurb>{imperial(ex.program)}</Blurb>
         <ul className="spec rise">
           {ex.highlights.map((h) => (
             <li key={h} className="spec__in">{h}</li>
           ))}
         </ul>
+        <Words from={[ex.program, ex.blurb, ...ex.highlights]} />
         {place && (
-          <p className="rise">
+          <p className="rise cta-row">
             <Link href={`/places/${place.id}`} className="plane__cta">
               More about {place.name}
             </Link>
@@ -92,20 +96,24 @@ export default async function ExcursionPage({ params }: { params: Promise<{ id: 
         )}
       </Plane>
 
-      {others.map((e, i) => (
-        <Pair
-          key={e.id}
-          alt={i % 2 === 0}
-          eyebrow={`Also a day trip · ${e.duration}`}
-          title={e.title}
-          href={`/excursions/${e.id}`}
-          blurb={e.blurb}
-          ledger={[{ label: "Duration", value: e.duration }]}
-          image={{ src: e.image, alt: e.title }}
-          caption={e.location}
-          action="See the day"
-        />
-      ))}
+      <section className="more">
+        <Plane>
+          <Eyebrow>Also a day trip</Eyebrow>
+        </Plane>
+        <ul className="card-grid card-grid--3 listing">
+          {others.map((e) => (
+            <li key={e.id}>
+              <Card
+                href={`/excursions/${e.id}`}
+                image={{ src: e.image, alt: e.title }}
+                eyebrow={e.duration}
+                title={e.title}
+                note={e.blurb}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }
