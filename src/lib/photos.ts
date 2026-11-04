@@ -92,6 +92,14 @@ const RAW: { src: string; place: string; alt: string; caption: string }[] = [
   { src: "/photos/palm-trees-nearby-clay-homes.jpg", place: "kasbah-road", alt: "Palms in front of earthen houses in a southern oasis", caption: "An oasis on the southern road" },
   { src: "/photos/kasbahhh.jpg", place: "kasbah-road", alt: "A large restored earthen kasbah", caption: "On the road of the kasbahs" },
   { src: "/photos/kasbah.jpg", place: "kasbah-road", alt: "An earthen village above an oasis", caption: "On the road of the kasbahs" },
+  // The gorges and the High Atlas road (added 2026-11-04)
+  { src: "/photos/img-1888.jpg", place: "todra", alt: "The road running between the sheer red walls of the Todra Gorge", caption: "The Todra Gorge" },
+  { src: "/photos/img-2791.jpg", place: "tichka", alt: "The road switching back and forth across bare High Atlas slopes", caption: "The road over the Tizi n'Tichka" },
+  { src: "/photos/img-2843.jpg", place: "tichka", alt: "A roadside mineral shop, Kasbah Minéraux, on a rocky mountainside", caption: "A mineral shop on the mountain road" },
+  // Supplied as web images, without camera data: provenance and licence to confirm (see docs/HANDOFF.md §8).
+  { src: "/photos/gargantas-del-todra-y-valle-dades.jpg", place: "dades", alt: "The road climbing the Dades Gorge in tight hairpin bends between red cliffs", caption: "The hairpins of the Dades Gorge" },
+  // Location not shown in the frame: the caption names no place.
+  { src: "/photos/skoura-and-valley-of-roses.jpg", place: "skoura", alt: "A field of pink roses in bloom at sunset", caption: "Roses in bloom" },
   // Aït Ben Haddou
   { src: "/photos/aitbenhaddou.jpg", place: "ait-ben-haddou", alt: "The rooftops and towers of Aït Ben Haddou above the riverbed", caption: "Aït Ben Haddou" },
   { src: "/photos/aitbenahddou-kasbah.jpg", place: "ait-ben-haddou", alt: "The ksar of Aït Ben Haddou on its hill, seen from the footbridge", caption: "Aït Ben Haddou from the bridge" },
@@ -102,6 +110,7 @@ const RAW: { src: string; place: string; alt: string; caption: string }[] = [
   { src: "/photos/blue-home.jpg", place: "chefchaouen", alt: "A blue house with pink bougainvillea in Chefchaouen", caption: "Chefchaouen" },
   { src: "/photos/cat-in-alley-in-chefchaouen.jpg", place: "chefchaouen", alt: "A cat on blue steps in Chefchaouen", caption: "Chefchaouen" },
   { src: "/photos/chefchaouen-window.jpg", place: "chefchaouen", alt: "An arched wooden window in a blue wall in Chefchaouen", caption: "Chefchaouen" },
+  { src: "/photos/img-1925.jpg", place: "chefchaouen", alt: "Chefchaouen's white and blue houses spread up the mountainside under cloud", caption: "Chefchaouen under the mountain" },
   // Essaouira
   { src: "/photos/essaouira-2.jpg", place: "essaouira", alt: "The stone sea fort of Essaouira above the harbour", caption: "Essaouira's sea fort" },
   { src: "/photos/essaouira-1.jpg", place: "essaouira", alt: "A white and blue street in Essaouira", caption: "Essaouira" },

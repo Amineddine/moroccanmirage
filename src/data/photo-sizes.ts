@@ -117,4 +117,10 @@ export const PHOTO_SIZES: Record<string, [number, number]> = {
   "/photos/w-fatima-ali-baba-143.jpg": [2400, 1600],
   "/photos/w-fatima-ali-baba-68.jpg": [2400, 1600],
   "/photos/w-fatima-ali-baba-75.jpg": [2400, 1600],
+  "/photos/img-1888.jpg": [2400, 1601],
+  "/photos/img-1925.jpg": [2400, 1601],
+  "/photos/img-2791.jpg": [2400, 1336],
+  "/photos/img-2843.jpg": [2400, 1624],
+  "/photos/gargantas-del-todra-y-valle-dades.jpg": [1376, 600],
+  "/photos/skoura-and-valley-of-roses.jpg": [940, 788],
 };

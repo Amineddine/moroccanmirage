@@ -700,5 +700,41 @@
   "from": "/w_Fatima_Ali_baba-75.jpg",
   "w": 2400,
   "h": 1600
+ },
+ {
+  "src": "/photos/img-1888.jpg",
+  "from": "/IMG_1888.jpg",
+  "w": 2400,
+  "h": 1601
+ },
+ {
+  "src": "/photos/img-1925.jpg",
+  "from": "/IMG_1925.jpg",
+  "w": 2400,
+  "h": 1601
+ },
+ {
+  "src": "/photos/img-2791.jpg",
+  "from": "/IMG_2791.jpg",
+  "w": 2400,
+  "h": 1336
+ },
+ {
+  "src": "/photos/img-2843.jpg",
+  "from": "/IMG_2843.jpg",
+  "w": 2400,
+  "h": 1624
+ },
+ {
+  "src": "/photos/gargantas-del-todra-y-valle-dades.jpg",
+  "from": "/gargantas-del-todra-y-valle-dades.jpg",
+  "w": 1376,
+  "h": 600
+ },
+ {
+  "src": "/photos/skoura-and-valley-of-roses.jpg",
+  "from": "/skoura and valley of roses.png",
+  "w": 940,
+  "h": 788
  }
 ]
