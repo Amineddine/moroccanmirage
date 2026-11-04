@@ -123,3 +123,7 @@
 /public/IMG_2843.jpg
 /public/gargantas-del-todra-y-valle-dades.jpg
 /public/skoura and valley of roses.png
+
+# Local tooling output: screenshots and logs never deploy
+/scripts/shots/
+/scripts/*.log

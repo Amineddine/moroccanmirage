@@ -32,7 +32,7 @@ export default function ContactPage() {
           mainEntity: { "@id": `${SITE_URL}/#agency` },
         }}
       />
-      <section className="field field--tight" aria-labelledby="c-h1">
+      <section className="field field--tight" aria-labelledby="c-h1" style={{ paddingTop: "clamp(20px, 3vw, 40px)" }}>
         <div className="wrap">
           <Crumbs items={[{ name: "Get my price", href: "/contact" }]} />
           <div className="split" style={{ marginTop: "var(--sp-3)" }}>

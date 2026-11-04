@@ -1,6 +1,6 @@
 import { dims } from "@/data/image-sizes";
 import { PHOTO_SIZES } from "@/data/photo-sizes";
-import { placesInDay } from "@/data/places";
+import { placeForDay, placesInDay } from "@/data/places";
 
 /**
  * Every photograph the site is allowed to show.
@@ -183,7 +183,15 @@ export function dayPhoto(
   used: Set<string>
 ): Photo | null {
   const places = placesInDay(day.title, day.route, day.highlights);
-  const ids = [...places.map((pl) => pl.id), ...places.map((pl) => ROAD[pl.id]).filter(Boolean)];
+  // A travel day is pictured by where it goes, not where it starts: the place
+  // it sets out from ("Merzouga → Tinghir → Todgha Gorge…") goes to the back.
+  const from = day.route?.includes("→")
+    ? placeForDay(day.route.split("→")[0].replace(/[()]/g, " ").trim())?.id
+    : / to /i.test(day.title)
+      ? placeForDay(day.title.split(/ to /i)[0])?.id
+      : undefined;
+  const ordered = from ? [...places.filter((pl) => pl.id !== from), ...places.filter((pl) => pl.id === from)] : places;
+  const ids = [...ordered.map((pl) => pl.id), ...ordered.map((pl) => ROAD[pl.id]).filter(Boolean)];
   for (const id of ids) {
     const p = placePhotos(id).find((x) => !used.has(x.src));
     if (p) {

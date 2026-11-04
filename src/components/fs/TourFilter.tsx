@@ -80,7 +80,25 @@ export default function TourFilter({ rows, cities, regions }: { rows: FilterRow[
         {visible.length === 0 ? "No trip matches those filters" : `${visible.length} ${visible.length === 1 ? "trip" : "trips"}${active ? ` of ${rows.length}` : ""}`}
       </p>
       {visible.length > 0 ? (
-        <TripList rows={visible} />
+        <div className="boards">
+          {[{ id: "grand", label: "Our flagship · set dates" }, ...cities.map((c) => ({ id: c.id, label: `Fly into ${c.label}` }))].map((g) => {
+            const rs = visible.filter((r) => r.city === g.id);
+            if (!rs.length) return null;
+            return (
+              <section key={g.id} className="boards__g" aria-labelledby={`b-${g.id}`}>
+                <h2 id={`b-${g.id}`} className="boards__h">
+                  <span className="sign sign--s" data-shade={g.label}>
+                    {g.label}
+                  </span>
+                  <span className="label">
+                    {rs.length} {rs.length === 1 ? "trip" : "trips"}
+                  </span>
+                </h2>
+                <TripList rows={rs} />
+              </section>
+            );
+          })}
+        </div>
       ) : (
         <div className="board board--saffron" style={{ gap: 14 }}>
           <p className="h3">We have not built that one yet.</p>

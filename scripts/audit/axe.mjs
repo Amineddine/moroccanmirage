@@ -3,7 +3,7 @@
 import { chromium } from "file:///C:/moroccanmirage2/node_modules/playwright/index.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 
-const AXE = readFileSync(new URL("./node_modules/axe-core/axe.min.js", import.meta.url), "utf8");
+const AXE = readFileSync(new URL("../../node_modules/axe-core/axe.min.js", import.meta.url), "utf8");
 const OUT = process.argv[2] || "axe-before.json";
 const PAGES = [
   ["home", "/"], ["tours", "/tours"], ["city", "/tours/marrakech"],

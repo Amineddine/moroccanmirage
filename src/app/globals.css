@@ -116,6 +116,9 @@ p, li, dd { text-wrap: pretty; }
   overflow-wrap: break-word;
   hyphens: manual;
 }
+/* A sign is always a block: the shade copy is absolutely placed over the
+   sign's own box, so an inline sign that wraps would cast a shade that does not. */
+span.sign { display: block; }
 .sign[data-shade]::after {
   content: attr(data-shade);
   content: attr(data-shade) / "";
@@ -260,11 +263,16 @@ html[data-sun="blue"] .sunhero { --g: var(--cobalt); --w: var(--white); --sh: va
 html[data-sun="night"] .sunhero { --g: var(--carbon); --w: var(--white); --sh: transparent; }
 html[data-sun="night"] .sunhero .sunhero__word { color: var(--saffron); }
 html[data-sun="blue"] .sunhero :focus-visible, html[data-sun="night"] .sunhero :focus-visible { outline-color: var(--saffron); }
+/* never a cobalt button on the cobalt ground */
+html[data-sun="blue"] .sunhero .btn--cobalt { --b-bg: var(--saffron); --b-fg: var(--carbon); --b-sh: var(--carbon); }
 .sunhero__in { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); }
 .sunhero__word { font-size: 27.2cqw; line-height: .8; white-space: nowrap; z-index: 2; color: var(--w); transition: color .6s ease; }
 .sunhero__word::after { transition: color .6s ease; }
-.sunhero__photo { position: relative; z-index: 1; margin-top: -6.5cqw; overflow: hidden; background: var(--carbon); }
-.sunhero__photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.sunhero__photo { position: relative; z-index: 1; margin-top: -6.5cqw; overflow: hidden; background: var(--carbon); align-self: start; }
+/* Phones and tablets: a picture short enough that the promise and the first
+   button still make the first screen. */
+.sunhero__photo img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; }
+@media (min-width: 600px) and (max-width: 899px) { .sunhero__photo img { aspect-ratio: 16 / 9; } }
 .sunhero__copy { display: flex; flex-direction: column; gap: var(--sp-3); padding-top: var(--sp-4); }
 .sunhero__live { min-height: 2.6em; max-width: 46ch; }
 .sunhero__h { font-weight: 800; font-size: clamp(1.7rem, 3.4vw, 3rem); line-height: 1.04; letter-spacing: -.02em; max-width: 18ch; }
@@ -509,6 +517,8 @@ figure.photo .photo__frame { overflow: hidden; background: #E9E9E4; }
 }
 .chip:hover { background: var(--saffron); }
 .chip[aria-pressed="true"], .chip[aria-current="true"] { background: var(--carbon); color: var(--white); }
+.boards { display: grid; gap: var(--sp-5); }
+.boards__h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 6px 18px; margin-bottom: 14px; }
 .count { font-weight: 800; font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; margin-block: var(--sp-4) 12px; }
 @media (min-width: 900px) { .filters__k { width: 130px; } .filters__g { flex-wrap: nowrap; } .filters__g > div { display: flex; flex-wrap: wrap; gap: 8px; } }
 
