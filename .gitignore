@@ -174,3 +174,7 @@ scripts/*.log
 /public/IMG_2843.jpg
 /public/gargantas-del-todra-y-valle-dades.jpg
 /public/skoura and valley of roses.png
+
+# Sirocco: a separate website template with its own git repository.
+# It must never be committed, built or deployed with this site.
+/sirocco/

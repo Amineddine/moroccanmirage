@@ -127,3 +127,6 @@
 # Local tooling output: screenshots and logs never deploy
 /scripts/shots/
 /scripts/*.log
+
+# Sirocco template: its own repository, never deployed with this site
+/sirocco/
