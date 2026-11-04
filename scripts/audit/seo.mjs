@@ -1,0 +1,34 @@
+const sm = await (await fetch("http://localhost:3000/sitemap.xml")).text();
+const urls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace("https://www.moroccanmirage.com", "http://localhost:3000"));
+const rows = [];
+const titles = new Map(), descs = new Map();
+let issues = [];
+for (const u of urls) {
+  const r = await fetch(u); const h = await r.text();
+  const pick = (re) => (h.match(re) || [])[1];
+  const title = pick(/<title>([^<]*)<\/title>/);
+  const desc = pick(/<meta name="description" content="([^"]*)"/);
+  const canon = pick(/<link rel="canonical" href="([^"]*)"/);
+  const og = pick(/<meta property="og:image" content="([^"]*)"/);
+  const types = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => { try { const j = JSON.parse(m[1]); return (Array.isArray(j) ? j : [j]).map((x) => x["@type"]); } catch { return ["PARSE_ERR"]; } });
+  const h1 = (h.match(/<h1[\s>]/g) || []).length;
+  const hreflang = (h.match(/hreflang=/g) || []).length;
+  const path = u.replace("http://localhost:3000", "") || "/";
+  if (!canon) issues.push(`no canonical: ${path}`);
+  if (h1 !== 1) issues.push(`h1=${h1}: ${path}`);
+  if (!desc) issues.push(`no description: ${path}`);
+  if (title && title.length > 65) issues.push(`title ${title.length}ch: ${path}`);
+  if (desc && (desc.length > 165 || desc.length < 70)) issues.push(`desc ${desc.length}ch: ${path}`);
+  titles.set(title, [...(titles.get(title) || []), path]);
+  descs.set(desc, [...(descs.get(desc) || []), path]);
+  rows.push({ path, status: r.status, og: og?.replace("https://www.moroccanmirage.com", ""), types: types.join(","), hreflang });
+}
+for (const [t, ps] of titles) if (ps.length > 1) issues.push(`dup title x${ps.length}: ${t}`);
+for (const [d, ps] of descs) if (ps.length > 1) issues.push(`dup desc x${ps.length}: ${ps.slice(0,3).join(" ")}`);
+const ogCount = new Map(); rows.forEach((r) => ogCount.set(r.og, (ogCount.get(r.og) || 0) + 1));
+console.log("URLs:", urls.length);
+console.log("OG images:", [...ogCount].map(([k, v]) => `${v}x ${k}`).join("\n  "));
+const typeCount = new Map(); rows.forEach((r) => typeCount.set(r.types, (typeCount.get(r.types)||0)+1));
+console.log("JSON-LD per page:"); [...typeCount].forEach(([k,v]) => console.log(`  ${v}x [${k}]`));
+console.log("hreflang on any page:", rows.some((r) => r.hreflang));
+console.log("ISSUES:\n  " + issues.join("\n  "));

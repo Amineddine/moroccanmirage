@@ -1,0 +1,444 @@
+[
+  {
+    "name": "home",
+    "w": 1440,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "n": 4,
+        "targets": [
+          ".trav__day:nth-child(2) > .trav__num[aria-hidden=\"true\"]  :: Element has insufficient color contrast of 1.53 (foreground color: #363740, background color: #121521, font size: 101.3pt (135px), font weig",
+          ".trav__day:nth-child(3) > .trav__num[aria-hidden=\"true\"]  :: Element has insufficient color contrast of 1.53 (foreground color: #363740, background color: #121521, font size: 101.3pt (135px), font weig",
+          "#mkt-tab-uk > .mkt__flag  :: Element has insufficient color contrast of 3.18 (foreground color: #7a7a82, background color: #e6decf, font size: 7.1pt (9.5px), font weight",
+          "#mkt-tab-au > .mkt__flag  :: Element has insufficient color contrast of 3.18 (foreground color: #7a7a82, background color: #e6decf, font size: 7.1pt (9.5px), font weight"
+        ]
+      },
+      {
+        "id": "svg-img-alt",
+        "impact": "serious",
+        "help": "<svg> elements with an img or image role must have alternative text",
+        "n": 1,
+        "targets": [
+          ".closing__map > svg[aria-label=\"\"][viewBox=\"0 0 1000 995\"][role=\"img\"]  :: Element has no child that is a title"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tours",
+    "w": 1440,
+    "violations": []
+  },
+  {
+    "name": "city",
+    "w": 1440,
+    "violations": []
+  },
+  {
+    "name": "tour",
+    "w": 1440,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "n": 10,
+        "targets": [
+          "li[data-log-day=\"0\"] > .log__num[aria-hidden=\"true\"]  :: Element has insufficient color contrast of 1.63 (foreground color: #c4baa8, background color: #f1ece2, font size: 75.6pt (100.8px), font wei",
+          "li[data-log-day=\"1\"] > .log__num[aria-hidden=\"true\"]  :: Element has insufficient color contrast of 1.63 (foreground color: #c4baa8, background color: #f1ece2, font size: 75.6pt (100.8px), font wei",
+          "li[data-log-day=\"2\"] > .log__num[aria-hidden=\"true\"]  :: Element has insufficient color contrast of 1.63 (foreground color: #c4baa8, background color: #f1ece2, font size: 75.6pt (100.8px), font wei",
+          "li[data-log-day=\"3\"] > .log__num[aria-hidden=\"true\"]  :: Element has insufficient color contrast of 1.63 (foreground color: #c4baa8, background color: #f1ece2, font size: 75.6pt (100.8px), font wei"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "grand",
+    "w": 1440,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "n": 12,
+        "targets": [
+          "li[data-log-day=\"0\"] > .log__num[aria-hidden=\"true\"]  :: Element has insufficient color contrast of 1.63 (foreground color: #c4baa8, background color: #f1ece2, font size: 75.6pt (100.8px), font wei",
+          "li[data-log-day=\"1\"] > .log__num[aria-hidden=\"true\"]  :: Element has insufficient color contrast of 1.63 (foreground color: #c4baa8, background color: #f1ece2, font size: 75.6pt (100.8px), font wei",
+          "li[data-log-day=\"2\"] > .log__num[aria-hidden=\"true\"]  :: Element has insufficient color contrast of 1.63 (foreground color: #c4baa8, background color: #f1ece2, font size: 75.6pt (100.8px), font wei",
+          "li[data-log-day=\"3\"] > .log__num[aria-hidden=\"true\"]  :: Element has insufficient color contrast of 1.63 (foreground color: #c4baa8, background color: #f1ece2, font size: 75.6pt (100.8px), font wei"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "places",
+    "w": 1440,
+    "violations": []
+  },
+  {
+    "name": "place",
+    "w": 1440,
+    "violations": []
+  },
+  {
+    "name": "excursions",
+    "w": 1440,
+    "violations": []
+  },
+  {
+    "name": "excursion",
+    "w": 1440,
+    "violations": []
+  },
+  {
+    "name": "customize",
+    "w": 1440,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "n": 1,
+        "targets": [
+          "li:nth-child(7) > .survey__stop[type=\"button\"] > .survey__n  :: Element has insufficient color contrast of 2.37 (foreground color: #9a9aa3, background color: #f1ece2, font size: 7.1pt (9.5px), font weight"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "contact",
+    "w": 1440,
+    "violations": []
+  },
+  {
+    "name": "about",
+    "w": 1440,
+    "violations": []
+  },
+  {
+    "name": "journal",
+    "w": 1440,
+    "violations": []
+  },
+  {
+    "name": "article",
+    "w": 1440,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "n": 2,
+        "targets": [
+          ".journal-fig__credit  :: Element has insufficient color contrast of 2.37 (foreground color: #9a9aa3, background color: #f1ece2, font size: 7.5pt (10px), font weight:",
+          ".claim--maybe > .claim__h  :: Element has insufficient color contrast of 4.19 (foreground color: #b8492a, background color: #efe5db, font size: 7.1pt (9.5px), font weight"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "privacy",
+    "w": 1440,
+    "violations": []
+  },
+  {
+    "name": "terms",
+    "w": 1440,
+    "violations": []
+  },
+  {
+    "name": "404",
+    "w": 1440,
+    "violations": []
+  },
+  {
+    "name": "home",
+    "w": 375,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "n": 2,
+        "targets": [
+          "#mkt-tab-uk > .mkt__flag  :: Element has insufficient color contrast of 3.18 (foreground color: #7a7a82, background color: #e6decf, font size: 7.1pt (9.5px), font weight",
+          "#mkt-tab-au > .mkt__flag  :: Element has insufficient color contrast of 3.18 (foreground color: #7a7a82, background color: #e6decf, font size: 7.1pt (9.5px), font weight"
+        ]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "help": "All page content should be contained by landmarks",
+        "n": 1,
+        "targets": [
+          ".askbar  :: Some page content is not contained by landmarks"
+        ]
+      },
+      {
+        "id": "svg-img-alt",
+        "impact": "serious",
+        "help": "<svg> elements with an img or image role must have alternative text",
+        "n": 1,
+        "targets": [
+          ".closing__map > svg[aria-label=\"\"][viewBox=\"0 0 1000 995\"][role=\"img\"]  :: Element has no child that is a title"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tours",
+    "w": 375,
+    "violations": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "help": "All page content should be contained by landmarks",
+        "n": 1,
+        "targets": [
+          ".askbar  :: Some page content is not contained by landmarks"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "city",
+    "w": 375,
+    "violations": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "help": "All page content should be contained by landmarks",
+        "n": 1,
+        "targets": [
+          ".askbar  :: Some page content is not contained by landmarks"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tour",
+    "w": 375,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "n": 10,
+        "targets": [
+          "li[data-log-day=\"0\"] > .log__num[aria-hidden=\"true\"]  :: Element has insufficient color contrast of 1.63 (foreground color: #c4baa8, background color: #f1ece2, font size: 32.4pt (43.2px), font weig",
+          "li[data-log-day=\"1\"] > .log__num[aria-hidden=\"true\"]  :: Element has insufficient color contrast of 1.63 (foreground color: #c4baa8, background color: #f1ece2, font size: 32.4pt (43.2px), font weig",
+          "li[data-log-day=\"2\"] > .log__num[aria-hidden=\"true\"]  :: Element has insufficient color contrast of 1.63 (foreground color: #c4baa8, background color: #f1ece2, font size: 32.4pt (43.2px), font weig",
+          "li[data-log-day=\"3\"] > .log__num[aria-hidden=\"true\"]  :: Element has insufficient color contrast of 1.63 (foreground color: #c4baa8, background color: #f1ece2, font size: 32.4pt (43.2px), font weig"
+        ]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "help": "All page content should be contained by landmarks",
+        "n": 1,
+        "targets": [
+          ".askbar  :: Some page content is not contained by landmarks"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "grand",
+    "w": 375,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "n": 12,
+        "targets": [
+          "li[data-log-day=\"0\"] > .log__num[aria-hidden=\"true\"]  :: Element has insufficient color contrast of 1.63 (foreground color: #c4baa8, background color: #f1ece2, font size: 32.4pt (43.2px), font weig",
+          "li[data-log-day=\"1\"] > .log__num[aria-hidden=\"true\"]  :: Element has insufficient color contrast of 1.63 (foreground color: #c4baa8, background color: #f1ece2, font size: 32.4pt (43.2px), font weig",
+          "li[data-log-day=\"2\"] > .log__num[aria-hidden=\"true\"]  :: Element has insufficient color contrast of 1.63 (foreground color: #c4baa8, background color: #f1ece2, font size: 32.4pt (43.2px), font weig",
+          "li[data-log-day=\"3\"] > .log__num[aria-hidden=\"true\"]  :: Element has insufficient color contrast of 1.63 (foreground color: #c4baa8, background color: #f1ece2, font size: 32.4pt (43.2px), font weig"
+        ]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "help": "All page content should be contained by landmarks",
+        "n": 1,
+        "targets": [
+          ".askbar  :: Some page content is not contained by landmarks"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "places",
+    "w": 375,
+    "violations": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "help": "All page content should be contained by landmarks",
+        "n": 1,
+        "targets": [
+          ".askbar  :: Some page content is not contained by landmarks"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "place",
+    "w": 375,
+    "violations": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "help": "All page content should be contained by landmarks",
+        "n": 1,
+        "targets": [
+          ".askbar  :: Some page content is not contained by landmarks"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "excursions",
+    "w": 375,
+    "violations": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "help": "All page content should be contained by landmarks",
+        "n": 1,
+        "targets": [
+          ".askbar  :: Some page content is not contained by landmarks"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "excursion",
+    "w": 375,
+    "violations": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "help": "All page content should be contained by landmarks",
+        "n": 1,
+        "targets": [
+          ".askbar  :: Some page content is not contained by landmarks"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "customize",
+    "w": 375,
+    "violations": []
+  },
+  {
+    "name": "contact",
+    "w": 375,
+    "violations": []
+  },
+  {
+    "name": "about",
+    "w": 375,
+    "violations": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "help": "All page content should be contained by landmarks",
+        "n": 1,
+        "targets": [
+          ".askbar  :: Some page content is not contained by landmarks"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "journal",
+    "w": 375,
+    "violations": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "help": "All page content should be contained by landmarks",
+        "n": 1,
+        "targets": [
+          ".askbar  :: Some page content is not contained by landmarks"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "article",
+    "w": 375,
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "n": 2,
+        "targets": [
+          ".journal-fig__credit  :: Element has insufficient color contrast of 2.37 (foreground color: #9a9aa3, background color: #f1ece2, font size: 7.5pt (10px), font weight:",
+          ".claim--maybe > .claim__h  :: Element has insufficient color contrast of 4.19 (foreground color: #b8492a, background color: #efe5db, font size: 7.1pt (9.5px), font weight"
+        ]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "help": "All page content should be contained by landmarks",
+        "n": 1,
+        "targets": [
+          ".askbar  :: Some page content is not contained by landmarks"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "privacy",
+    "w": 375,
+    "violations": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "help": "All page content should be contained by landmarks",
+        "n": 1,
+        "targets": [
+          ".askbar  :: Some page content is not contained by landmarks"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "terms",
+    "w": 375,
+    "violations": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "help": "All page content should be contained by landmarks",
+        "n": 1,
+        "targets": [
+          ".askbar  :: Some page content is not contained by landmarks"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "404",
+    "w": 375,
+    "violations": [
+      {
+        "id": "region",
+        "impact": "moderate",
+        "help": "All page content should be contained by landmarks",
+        "n": 1,
+        "targets": [
+          ".askbar  :: Some page content is not contained by landmarks"
+        ]
+      }
+    ]
+  }
+]
