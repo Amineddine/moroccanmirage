@@ -1,126 +1,109 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Plane, Eyebrow, PlaneTitle, Blurb, Ledger, Opening } from "@/components/plane/Plane";
-import { BRAND, SITE_URL } from "@/data/site";
-import { GRAND_TRAVERSE } from "@/data/grand-traverse";
+import PageHead from "@/components/fs/PageHead";
+import Sign from "@/components/fs/Sign";
+import { PhotoBox } from "@/components/fs/Media";
+import { Board, Promises, Steps } from "@/components/fs/Blocks";
+import { Btn, Go, WhatsApp } from "@/components/fs/Btn";
+import { BRAND } from "@/data/site";
 import { TOURS } from "@/data/tours";
 import { PLACES } from "@/data/places";
+import { GRAND_TRAVERSE } from "@/data/grand-traverse";
+import { photo } from "@/lib/photos";
 
 export const metadata: Metadata = {
-  title: "Who you travel with",
+  title: "About Moroccan Mirage",
   description:
-    "A small operator in Marrakech running private, chauffeured trips across Morocco since 2018 — how we work, who drives you, and exactly how booking and payment go.",
+    "Founded in Marrakech in 2018 by Omar Elberkaoui: private, chauffeured trips across Morocco with one driver from start to finish, and how booking and payment work.",
   alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "TravelAgency",
-    name: BRAND.name,
-    url: `${SITE_URL}/about`,
-    telephone: BRAND.phone,
-    email: BRAND.email,
-    foundingDate: "2018",
-    address: { "@type": "PostalAddress", addressLocality: "Marrakech", addressCountry: "MA" },
-  };
-
+  const hero = photo("/marrakech tour 2.jpg")!;
+  const camp = photo("/photos/img-7362.jpg")!;
   return (
-    <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    <>
+      <PageHead
+        crumbs={[{ name: "About", href: "/about" }]}
+        label={`${BRAND.city} · since 2018`}
+        title="Who you travel with."
+        lead="Omar Elberkaoui founded Moroccan Mirage in Marrakech in 2018 to run private trips the length of the country, with the same driver from the airport to your last day."
+        media={<PhotoBox p={hero} priority sizes="(min-width: 960px) 56vw, 92vw" caption="Marrakech, where we are based" />}
+      >
+        <Board
+          items={[
+            { k: "Founded", v: "2018, in Marrakech, by Omar Elberkaoui" },
+            { k: "What we run", v: `${TOURS.length + 1} private routes and ${PLACES.length} places, plus day trips` },
+            { k: "Talk to us", v: <a href={BRAND.phoneHref}>{BRAND.phone}</a> },
+          ]}
+        />
+        <div className="row">
+          <WhatsApp text="Hello Omar, I'm planning a trip to Morocco." />
+          <Btn href="/contact">Get my price</Btn>
+        </div>
+      </PageHead>
 
-      <header className="it-head">
-        <Plane>
-          <Eyebrow>
-            {BRAND.city} — {BRAND.est}
-          </Eyebrow>
-          <PlaneTitle as="h1">Who you are travelling with</PlaneTitle>
-          <Blurb>
-            We have run private trips across Morocco, out of Marrakech, since 2018. The same driver
-            stays with you from the airport to your last day — you are never handed between local
-            operators city by city, which is the thing that usually goes wrong on a trip this long.
-          </Blurb>
-          <Ledger
-            entries={[
-              { label: "Based in", value: "Marrakech, Morocco" },
-              { label: "Running since", value: "2018" },
-              { label: "Trips", value: `${TOURS.length + 1} private routes` },
-              { label: "Places we reach", value: `${PLACES.length} across the country` },
+      <section className="field field--saffron" aria-labelledby="how-h">
+        <div className="wrap split">
+          <div className="stack">
+            <Sign id="how-h" size="l" text="One driver, the whole way." />
+            <p className="lead">
+              It costs more than handing you between city agents, and it is the thing guests notice most: someone who knows where you have already been, what you liked, and how you want the day paced.
+            </p>
+          </div>
+          <Board
+            items={[
+              { k: "Vehicles", v: "Private and air-conditioned: saloon, 4×4 or minivan, by group size" },
+              { k: "Guides", v: "Licensed local guides in Fes and Marrakech" },
+              { k: "Group", v: "Your party only, from two people up" },
+              { k: "Airport", v: "Met inside arrivals, and taken back on your last day" },
             ]}
           />
-        </Plane>
-        <Opening
-          src="/marrakech tour 2.jpg"
-          alt="The rooftops of Marrakech with the snow-capped High Atlas behind"
-          caption="Marrakech — where we are based"
-          priority
-        />
-      </header>
+        </div>
+      </section>
 
-      <Plane alt>
-        <Eyebrow>How we work</Eyebrow>
-        <PlaneTitle as="h2">One driver, the whole way</PlaneTitle>
-        <Blurb>
-          The same driver stays with you from arrivals to departure. It costs more than handing you
-          between city agents, and it is the thing guests notice most — someone who knows where you
-          have already been, what you liked, and how you want the day paced.
-        </Blurb>
-        <Ledger
-          entries={[
-            { label: "Vehicles", value: "Private, air-conditioned, 4×4 or minivan" },
-            { label: "Guides", value: "Licensed local guides in Fez & Marrakech" },
-            { label: "Group size", value: "Two upward — the route is yours" },
-            { label: "Airport", value: "Meet-and-greet on arrival and departure" },
-          ]}
-        />
-      </Plane>
+      <section className="field" aria-labelledby="true-h">
+        <div className="wrap split split--rev">
+          <div className="stack">
+            <Sign id="true-h" size="l" text="True of every trip." />
+            <Promises />
+          </div>
+          <PhotoBox p={camp} ratio="tall" sizes="(min-width: 960px) 40vw, 92vw" />
+        </div>
+      </section>
 
-      <Plane>
-        <span id="booking" className="anchor" />
-        <Eyebrow>How booking works</Eyebrow>
-        <PlaneTitle as="h2">Three steps, and what secures a date</PlaneTitle>
-        <Ledger
-          entries={[
-            { label: "01 · You write in", value: "Written plan and a price within 24 hours" },
-            { label: "02 · You confirm", value: "30% deposit by bank transfer" },
-            { label: "03 · You travel", value: "One driver for the whole route" },
-          ]}
-        />
-        <Blurb>{GRAND_TRAVERSE.quotation.payment}</Blurb>
-        <Blurb>
-          Every trip except The Grand Traverse is priced for your group, because the cost depends on
-          your dates, how many of you there are and where you sleep. The Grand Traverse runs to set
-          dates at a published US${GRAND_TRAVERSE.priceFrom.toLocaleString("en-US")} per person.
-        </Blurb>
-        <p className="rise cta-row">
-          <Link href="/terms" className="plane__cta">
-            Booking terms
-          </Link>
-          <Link href="/contact" className="plane__cta">
-            Enquire
-          </Link>
-        </p>
-      </Plane>
+      <section className="field field--carbon on-dark" aria-labelledby="booking">
+        <div className="wrap">
+          <div className="shead">
+            <div className="shead__row">
+              <Sign id="booking" size="l" text="How booking works." />
+              <Go href="/terms">Booking terms</Go>
+            </div>
+            <p className="lead">{GRAND_TRAVERSE.quotation.payment}</p>
+          </div>
+          <Steps />
+          <p className="body" style={{ marginTop: "var(--sp-5)" }}>
+            Every trip except The Grand Traverse is priced for your group, because the cost depends on your dates, how many of you there are and where you sleep. The Grand Traverse runs to set dates at a published US$
+            {GRAND_TRAVERSE.priceFrom.toLocaleString("en-US")} per person.
+          </p>
+        </div>
+      </section>
 
-      <Plane alt>
-        <Eyebrow>Where to start</Eyebrow>
-        <PlaneTitle as="h2">Three ways in</PlaneTitle>
-        <Blurb>
-          Start from a place you already know you want to see, from a trip length that fits your
-          time, or tell us what you have in mind and we will build the route around it.
-        </Blurb>
-        <p className="rise cta-row">
-          <Link href="/places" className="plane__cta">
-            Where we go
-          </Link>
-          <Link href="/tours" className="plane__cta">
-            All 23 trips
-          </Link>
-          <Link href="/customize" className="plane__cta">
-            Plan my trip
-          </Link>
-        </p>
-      </Plane>
-    </main>
+      <section className="field field--cobalt on-dark" aria-labelledby="start-h">
+        <div className="wrap stack">
+          <Sign id="start-h" size="xl" text="Three ways in." />
+          <div className="row">
+            <Btn href="/places" kind="white">
+              Start from a place
+            </Btn>
+            <Btn href="/tours" kind="saffron" arrow>
+              See all {TOURS.length + 1} trips
+            </Btn>
+            <Btn href="/customize" kind="white">
+              Plan my own
+            </Btn>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

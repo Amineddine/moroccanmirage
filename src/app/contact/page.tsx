@@ -1,87 +1,68 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Plane, Eyebrow, PlaneTitle, Blurb, Ledger, Opening } from "@/components/plane/Plane";
-import ContactClient from "@/components/contact/ContactClient";
+import ContactForm from "@/components/fs/ContactForm";
+import Sign from "@/components/fs/Sign";
+import { Board, Crumbs, JsonLd } from "@/components/fs/Blocks";
+import { Btn, WhatsApp } from "@/components/fs/Btn";
 import { BRAND, SITE_URL } from "@/data/site";
+import { TOURS, CITY_META } from "@/data/tours";
+import { EXCURSIONS } from "@/data/excursions";
 import { GRAND_TRAVERSE } from "@/data/grand-traverse";
+import { TRIP_NAMES } from "@/data/names";
 
 export const metadata: Metadata = {
-  title: "Get a quote",
+  title: "Get a price for your trip",
   description:
-    "Tell us your dates, your group and roughly what you want to see. We reply within 24 hours with a written day-by-day plan and a price. No payment is taken on this website.",
+    "Tell us your dates, your group and what you want to see. A written day-by-day plan and a price within 24 hours. Nothing is paid on this website.",
   alternates: { canonical: "/contact" },
 };
 
+/** The form is the page: it starts above the fold, with the human ways in beside it. */
 export default function ContactPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    url: `${SITE_URL}/contact`,
-    mainEntity: {
-      "@type": "TravelAgency",
-      name: BRAND.name,
-      telephone: BRAND.phone,
-      email: BRAND.email,
-      address: { "@type": "PostalAddress", addressLocality: "Marrakech", addressCountry: "MA" },
-    },
-  };
+  const trips: Record<string, string> = { "the-grand-traverse": `${GRAND_TRAVERSE.name} (${GRAND_TRAVERSE.dates})` };
+  for (const t of TOURS) trips[t.id] = `${TRIP_NAMES[t.id] ?? t.title} — ${t.days} days from ${CITY_META[t.city].name}`;
+  for (const e of EXCURSIONS) trips[e.id] = `Day trip: ${e.title}`;
 
   return (
-    <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
-      <header className="it-head">
-        <Plane>
-          <Eyebrow>{BRAND.city} — we reply within 24 hours</Eyebrow>
-          <PlaneTitle as="h1">Get a price for your trip</PlaneTitle>
-          <Blurb>
-            Tell us your dates, how many of you there are, and roughly what you want to see. What
-            comes back is a written day-by-day plan with a price on it — not a brochure, and not a
-            sales call. We are on Morocco time (UTC+1), so a message sent from the US overnight is
-            usually answered by your morning.
-          </Blurb>
-          <Ledger
-            entries={[
-              { label: "Phone / WhatsApp", value: BRAND.phone },
-              { label: "Email", value: BRAND.email },
-              { label: "To hold dates", value: "30% deposit by bank transfer" },
-              { label: "To pay now", value: "Nothing" },
-            ]}
-          />
-        </Plane>
-        <Opening
-          src="/ESSAOUIRA.jpg"
-          alt="The sea ramparts of Essaouira above the Atlantic"
-          caption="Essaouira — the Atlantic end of most routes"
-          priority
-        />
-      </header>
-
-      <div className="pair pair--alt">
-        <div className="plane">
-          <ContactClient />
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          url: `${SITE_URL}/contact`,
+          mainEntity: { "@id": `${SITE_URL}/#agency` },
+        }}
+      />
+      <section className="field field--tight" aria-labelledby="c-h1">
+        <div className="wrap">
+          <Crumbs items={[{ name: "Get my price", href: "/contact" }]} />
+          <div className="split" style={{ marginTop: "var(--sp-3)" }}>
+            <div className="stack">
+              <h1 id="c-h1">
+                <span className="label" style={{ display: "block", marginBottom: 14 }}>
+                  Get a price for your Morocco trip
+                </span>
+                <Sign as="span" size="l" text="Your plan and price in 24 hours." />
+              </h1>
+              <p className="lead">Not a brochure, not a sales call: a written day-by-day plan with a price on it. We are on Morocco time, so a message sent from the US at night is usually answered by your morning.</p>
+              <Board
+                items={[
+                  { k: "WhatsApp or call", v: <a href={BRAND.phoneHref}>{BRAND.phone}</a> },
+                  { k: "Email", v: <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a> },
+                  { k: "To hold dates", v: "A 30% deposit by bank transfer, once the plan is in writing" },
+                  { k: "To pay now", v: "Nothing" },
+                ]}
+              />
+              <div className="row">
+                <WhatsApp text="Hello, I'd like a price for a private Morocco trip." />
+                <Btn href="/customize" kind="cobalt">
+                  Answer six questions instead
+                </Btn>
+              </div>
+            </div>
+            <ContactForm trips={trips} />
+          </div>
         </div>
-      </div>
-
-      <Plane>
-        <Eyebrow>Before you write</Eyebrow>
-        <PlaneTitle as="h2">Two things that speed this up</PlaneTitle>
-        <Blurb>
-          If you know roughly how long you have and which airport you fly into, the six-question
-          planner sends us a shortlist along with your message — and what comes back is a real plan
-          rather than a request for more detail.
-        </Blurb>
-        <Ledger
-          entries={[
-            { label: "Our one set price", value: `${GRAND_TRAVERSE.name} — US$${GRAND_TRAVERSE.priceFrom.toLocaleString("en-US")} per person` },
-            { label: "Everything else", value: "Priced for your group" },
-          ]}
-        />
-        <p className="rise cta-row">
-          <Link href="/customize" className="plane__cta">Answer the six questions</Link>
-          <Link href="/tours" className="plane__cta">See all 23 trips</Link>
-        </p>
-      </Plane>
-    </main>
+      </section>
+    </>
   );
 }

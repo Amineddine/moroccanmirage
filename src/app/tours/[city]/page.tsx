@@ -1,32 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Plane, Eyebrow, PlaneTitle, Blurb, Ledger } from "@/components/plane/Plane";
-import RouteMap, { smoothPath } from "@/components/route/RouteMap";
-import TourIndex, { type TourRow } from "@/components/tours/TourIndex";
-import { CITY_META, CITY_IDS, TOURS_BY_CITY, type CityId } from "@/data/tours";
-import { REGIONS } from "@/data/places";
-import { MAP_H, MAP_W } from "@/data/geo";
-import { dims } from "@/data/image-sizes";
-import { allRoutes, routeSummary } from "@/lib/routes";
-import { SITE_URL } from "@/data/site";
+import PageHead from "@/components/fs/PageHead";
+import Sign from "@/components/fs/Sign";
+import { PhotoBox } from "@/components/fs/Media";
+import { Board, JsonLd, TripList } from "@/components/fs/Blocks";
+import { Btn, WhatsApp } from "@/components/fs/Btn";
+import { CITY_IDS, CITY_META, TOURS_BY_CITY, type CityId } from "@/data/tours";
 import { AIRPORTS } from "@/data/plain";
+import { SITE_URL } from "@/data/site";
+import { allRoutes } from "@/lib/routes";
+import { tripRows } from "@/lib/rows";
+import { placePhoto } from "@/lib/photos";
 
 export function generateStaticParams() {
   return CITY_IDS.map((city) => ({ city }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ city: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ city: string }> }): Promise<Metadata> {
   const { city } = await params;
   const meta = CITY_META[city as CityId];
   if (!meta) return {};
+  const n = TOURS_BY_CITY(city as CityId).length;
   return {
-    title: `Morocco tours starting in ${meta.name}`,
-    description: `Private, chauffeured tours that begin where your flight lands, at ${meta.name} (${AIRPORTS[city as CityId].code}). ${meta.intro}`,
+    title: `Private Morocco tours from ${meta.name}`,
+    description: `${n} private, chauffeured tours that start where your flight lands, at ${meta.name} (${AIRPORTS[city].code}). Your driver meets you inside arrivals.`,
     alternates: { canonical: `/tours/${city}` },
   };
 }
@@ -35,97 +33,75 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
   const { city } = await params;
   const meta = CITY_META[city as CityId];
   if (!meta) notFound();
-
-  const tours = TOURS_BY_CITY(city as CityId);
   const routes = allRoutes().filter((r) => r.city === city);
-
-  const rows: TourRow[] = routes.map((r) => ({
-    id: r.id,
-    href: r.href,
-    title: r.title,
-    days: r.days,
-    nights: r.nights,
-    from: r.cityName,
-    route: routeSummary(r.stops),
-    crosses: r.regions.map((x) => REGIONS[x].replace(/^The /, "")).join(" · "),
-    price: "Priced for your group",
-    d: smoothPath(r.stops),
-    image: { src: r.image, alt: "", ...dims(r.image) },
-  }));
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: `Tours from ${meta.name}`,
-    numberOfItems: tours.length,
-    itemListElement: tours.map((t, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: t.title,
-      url: `${SITE_URL}/tours/${t.city}/${t.id}`,
-    })),
-  };
+  const days = routes.map((r) => r.days);
+  const pic = placePhoto(city);
 
   return (
-    <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
-      <Plane className="tidx-head">
-        <Eyebrow>
-          <Link href="/tours" className="plane__link">
-            All tours
-          </Link>
-          <span className="eyebrow__sep">/ {meta.epithet}</span>
-        </Eyebrow>
-        <PlaneTitle as="h1">Tours from {meta.name}</PlaneTitle>
-        <p className="place-head__plain rise">
-          Land at {AIRPORTS[city as CityId].name} ({AIRPORTS[city as CityId].code}) and we meet you
-          inside the terminal.
-        </p>
-        <Blurb>{meta.intro}</Blurb>
-        <Ledger
-          entries={[
-            { label: "Trips from here", value: `${tours.length}` },
-            {
-              label: "Lengths",
-              value: `${Math.min(...tours.map((t) => t.days))}–${Math.max(...tours.map((t) => t.days))} days`,
-            },
-            { label: "Price", value: "Priced for your group" },
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: `Tours from ${meta.name}`,
+          numberOfItems: routes.length,
+          itemListElement: routes.map((r, i) => ({ "@type": "ListItem", position: i + 1, name: r.title, url: `${SITE_URL}${r.href}` })),
+        }}
+      />
+      <PageHead
+        crumbs={[{ name: "Tours", href: "/tours" }, { name: meta.name, href: `/tours/${city}` }]}
+        label={`Private tours from ${meta.name}`}
+        title={`Land in ${meta.name}.`}
+        lead={`Land at ${AIRPORTS[city].name} (${AIRPORTS[city].code}) and your driver is waiting inside arrivals. ${meta.intro}`}
+        media={pic && <PhotoBox p={pic} priority sizes="(min-width: 960px) 56vw, 92vw" />}
+      >
+        <Board
+          items={[
+            { k: "Airport", v: `${AIRPORTS[city].name} · ${AIRPORTS[city].code}` },
+            { k: "Trips from here", v: `${routes.length}, from ${Math.min(...days)} to ${Math.max(...days)} days` },
+            { k: "Price", v: "Priced for your group, in writing within 24 hours" },
           ]}
         />
-      </Plane>
+        <div className="row">
+          <Btn href={`/customize?from=${city}`} kind="cobalt">
+            Plan my own from {meta.name}
+          </Btn>
+          <WhatsApp text={`Hello, I'm flying into ${meta.name} and looking at a private tour.`} />
+        </div>
+      </PageHead>
 
-      <TourIndex
-        rows={rows}
-        count={`${rows.length} trips starting in ${meta.name}`}
-        mapW={MAP_W}
-        mapH={MAP_H}
-        map={
-          <RouteMap
-            lines={routes.map((r) => ({ id: r.id, stops: r.stops, tone: "ghost", weight: 2.2 }))}
-            draw="static"
-            focus={city}
-            label={`Map of the routes that start in ${meta.name}`}
-            className="tidx__map"
-          />
-        }
-      />
+      <section className="field field--tight" aria-labelledby="list-h" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <h2 id="list-h" className="count">
+            {routes.length} trips starting in {meta.name}
+          </h2>
+          <TripList rows={tripRows(routes)} />
+        </div>
+      </section>
 
-      <Plane alt>
-        <Eyebrow>Flying into somewhere else?</Eyebrow>
-        <PlaneTitle as="h2">The other three airports</PlaneTitle>
-        <ul className="listing rows">
-          {CITY_IDS.filter((c) => c !== city).map((c) => (
-            <li key={c}>
-              <Link href={`/tours/${c}`} className="trip-row rise">
-                <span className="trip-row__d">{TOURS_BY_CITY(c).length} trips</span>
-                <span className="trip-row__t">Land in {CITY_META[c].name}</span>
-                <span className="trip-row__m">{CITY_META[c].epithet}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Plane>
-    </main>
+      <section className="field field--saffron" aria-labelledby="other-h">
+        <div className="wrap">
+          <div className="shead">
+            <Sign id="other-h" size="l" text="Flying in somewhere else?" />
+          </div>
+          <ul className="trips">
+            {CITY_IDS.filter((c) => c !== city).map((c) => (
+              <li key={c}>
+                <Link href={`/tours/${c}`} className="trip">
+                  <span className="trip__d num" aria-hidden="true">
+                    {TOURS_BY_CITY(c).length}
+                    <small>trips</small>
+                  </span>
+                  <span className="trip__t">Land in {CITY_META[c].name}</span>
+                  <span className="trip__r">
+                    {AIRPORTS[c].name} · {AIRPORTS[c].code}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
   );
 }

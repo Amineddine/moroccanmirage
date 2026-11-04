@@ -1,72 +1,57 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Plane, Eyebrow, PlaneTitle, Blurb } from "@/components/plane/Plane";
-import Card from "@/components/plane/Card";
+import PageHead from "@/components/fs/PageHead";
+import { PhotoBox } from "@/components/fs/Media";
+import { Card, JsonLd } from "@/components/fs/Blocks";
+import { Btn, WhatsApp } from "@/components/fs/Btn";
 import { EXCURSIONS } from "@/data/excursions";
 import { SITE_URL } from "@/data/site";
+import { photo } from "@/lib/photos";
 
 export const metadata: Metadata = {
-  title: "Morocco day trips",
+  title: "Private day trips in Morocco",
   description:
-    "Seven private day trips from Marrakech and the other cities — the High Atlas mountains, the stony desert, the waterfalls and the blue town, each one back by evening.",
+    "Seven private day trips: the High Atlas, the stony desert, the waterfalls, the blue town and more, each one chauffeured and back by evening.",
   alternates: { canonical: "/excursions" },
 };
 
 export default function ExcursionsPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Day trips",
-    numberOfItems: EXCURSIONS.length,
-    itemListElement: EXCURSIONS.map((e, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: e.title,
-      url: `${SITE_URL}/excursions/${e.id}`,
-    })),
-  };
-
+  const hero = photo("/IMLIL.jpg")!;
   return (
-    <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
-      <Plane>
-        <Eyebrow>Out and back the same day</Eyebrow>
-        <PlaneTitle as="h1">Day trips</PlaneTitle>
-        <Blurb>
-          {EXCURSIONS.length} single days out, private and chauffeured, each one back the same
-          evening. Good on their own, and good for the day either side of a longer trip.
-        </Blurb>
-      </Plane>
-
-      <ul className="card-grid card-grid--3 listing">
-        {EXCURSIONS.map((e, i) => (
-          <li key={e.id}>
-            <Card
-              href={`/excursions/${e.id}`}
-              image={{ src: e.image, alt: e.title }}
-              eyebrow={`${e.location} · ${e.duration}`}
-              title={e.title}
-              note={e.blurb}
-              meta="Priced for your group"
-              priority={i < 3}
-            />
-          </li>
-        ))}
-      </ul>
-
-      <Plane alt>
-        <Eyebrow>Prefer several days?</Eyebrow>
-        <PlaneTitle as="h2">The full itineraries</PlaneTitle>
-        <Blurb>
-          Twenty-three multi-day routes run the length of the country, from three days to fifteen.
-        </Blurb>
-        <p className="rise cta-row">
-          <Link href="/tours" className="plane__cta">
-            Every itinerary
-          </Link>
-        </p>
-      </Plane>
-    </main>
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Day trips",
+          numberOfItems: EXCURSIONS.length,
+          itemListElement: EXCURSIONS.map((e, i) => ({ "@type": "ListItem", position: i + 1, name: e.title, url: `${SITE_URL}/excursions/${e.id}` })),
+        }}
+      />
+      <PageHead
+        crumbs={[{ name: "Day trips", href: "/excursions" }]}
+        label="Private day trips"
+        title="Out and back in a day."
+        lead={`${EXCURSIONS.length} single days out, private and chauffeured, each one back by evening. Good on their own, and good for the days either side of a longer trip.`}
+        media={<PhotoBox p={hero} priority sizes="(min-width: 960px) 56vw, 92vw" />}
+      >
+        <div className="row">
+          <Btn href="/contact" arrow>
+            Get my price
+          </Btn>
+          <WhatsApp text="Hello, I'd like to book a private day trip." />
+        </div>
+      </PageHead>
+      <section className="field field--tight" aria-label="Day trips" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <ul className="cards">
+            {EXCURSIONS.map((e) => (
+              <li key={e.id}>
+                <Card href={`/excursions/${e.id}`} photo={photo(e.image)} kicker={e.duration} title={e.title} note={e.blurb} meta="Priced for your group" as="h2" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
   );
 }

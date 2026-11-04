@@ -12,17 +12,12 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <main className="legal"><div className="plane">
-      <p className="plane__eyebrow">
-        <i aria-hidden />
-        Legal
-      </p>
-      <h1 className="plane__title mirage">
-        Booking terms
-      </h1>
-      <p className="mono-note">Last updated 6 August 2026</p>
+    <section className="field field--tight"><div className="wrap stack">
+      <p className="label">Legal</p>
+      <h1 className="sign sign--xl snap" data-shade="Booking terms">Booking terms</h1>
+      <p className="label muted">Last updated 6 August 2026</p>
 
-      <div className="prose-mm">
+      <div className="prose">
         <h2>Quotes</h2>
         <p>
           Every itinerary except the Grand Traverse is private and quoted to your group, so the
@@ -85,6 +80,6 @@ export default function TermsPage() {
           </p>
         </div>
       </div>
-    </div></main>
+    </div></section>
   );
 }

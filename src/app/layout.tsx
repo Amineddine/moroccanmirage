@@ -1,24 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { SITE_URL } from "@/data/site";
-import Navbar from "@/components/nav/Navbar";
-import Footer from "@/components/nav/Footer";
-import RevealScript from "@/components/plane/Reveal";
-import Horizon from "@/components/motion/Horizon";
-import AskBar from "@/components/plain/AskBar";
-
-/*
- * Type is one variable family — Archivo — worked across its width axis, and
- * the @font-face pair lives in globals.css rather than here.
- *
- * next/font is not used for it on purpose: that API generates its own
- * @font-face and gives no way to declare `font-stretch: 62% 125%`, without
- * which the browser will not let the width axis be driven at all. The width
- * axis is the entire type system, so it wins over the convenience.
- */
+import { display, text } from "./fonts";
+import { SITE_URL, BRAND } from "@/data/site";
+import Nav from "@/components/site/Nav";
+import Footer from "@/components/site/Footer";
+import Book from "@/components/site/Book";
+import SunScript from "@/components/site/SunScript";
+import RouteEffects from "@/components/site/RouteEffects";
+import { JsonLd } from "@/components/fs/Blocks";
 
 const DESCRIPTION =
-  "Private, chauffeured tours of Morocco for travelers from the US, UK and Australia — the Sahara, the Atlas mountains and the old imperial cities, with one driver from start to finish. A written plan and a price within 24 hours.";
+  "Private, chauffeured tours of Morocco for travelers from the US, UK and Australia, with one driver from start to finish. A written plan and a price within 24 hours.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -36,30 +28,20 @@ export const metadata: Metadata = {
     "sahara desert tour",
     "marrakech tours",
     "morocco travel agency",
-    "morocco vacation packages",
     "morocco itinerary",
   ],
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "Moroccan Mirage",
+    siteName: BRAND.name,
     url: SITE_URL,
     title: "Moroccan Mirage — Private Morocco Tours with Your Own Driver",
     description: DESCRIPTION,
-    images: [
-      {
-        url: "/generated/hero-tours-hub.jpg",
-        width: 1920,
-        height: 1080,
-        alt: "A desert caravan route at dusk in southern Morocco",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Moroccan Mirage — Private Morocco Tours with Your Own Driver",
     description: DESCRIPTION,
-    images: ["/generated/hero-tours-hub.jpg"],
   },
   manifest: "/favicons/site.webmanifest",
   icons: {
@@ -73,78 +55,44 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F1ECE2",
+  themeColor: "#FFFFFF",
 };
 
-/**
- * Runs before first paint. Motion is opt-in at the root: only when the reader
- * has not asked for reduced motion does <html> get `mm-motion`, and only then
- * does any CSS hide an element in order to reveal it. Without JavaScript, or
- * under reduced motion, nothing is ever withheld — and if the reveal observer
- * has not started within four seconds (a slow hydrate), the flag is dropped so
- * the page simply shows.
- */
-const MOTION_FLAG = `try{var h=document.documentElement;if(!matchMedia("(prefers-reduced-motion: reduce)").matches){h.classList.add("mm-motion");setTimeout(function(){if(!h.classList.contains("mm-live"))h.classList.remove("mm-motion")},4000)}}catch(e){}`;
-
-const AGENCY_JSON_LD = {
+/** The one site-wide statement of who the business is. Pages add their own types. */
+const AGENCY = {
   "@context": "https://schema.org",
   "@type": "TravelAgency",
-  name: "Moroccan Mirage",
+  "@id": `${SITE_URL}/#agency`,
+  name: BRAND.name,
   url: SITE_URL,
-  logo: `${SITE_URL}/moroccan mirage new logoo.png`,
+  logo: `${SITE_URL}/favicons/android-chrome-512x512.png`,
   description: DESCRIPTION,
   foundingDate: "2018",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Marrakech",
-    addressCountry: "MA",
-  },
+  founder: { "@type": "Person", name: "Omar Elberkaoui" },
+  telephone: BRAND.phone,
+  email: BRAND.email,
+  address: { "@type": "PostalAddress", addressLocality: "Marrakech", addressCountry: "MA" },
   areaServed: { "@type": "Country", name: "Morocco" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className="h-full antialiased"
-      // The motion flag is added to this element before hydration, on purpose.
-      suppressHydrationWarning
-    >
+    <html lang="en" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: MOTION_FLAG }} />
-        <link
-          rel="preload"
-          href="/fonts/archivo-latin.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
+        <SunScript />
       </head>
-      <body className="min-h-full bg-night text-bone">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(AGENCY_JSON_LD) }}
-        />
-        <RevealScript />
-        <Navbar />
-        <div className="site">{children}</div>
+      <body>
+        <JsonLd data={AGENCY} />
+        <Nav />
+        <main id="main">{children}</main>
         <Footer />
-        <AskBar />
-        <Horizon />
+        <Book />
+        <RouteEffects />
       </body>
     </html>
   );
