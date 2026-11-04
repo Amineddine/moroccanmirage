@@ -31,7 +31,6 @@ export type RouteLine = {
   /** For each day, the index into `stops` where that day ends. */
   dayEnds: number[];
   regions: RegionId[];
-  image: string;
   tagline: string;
 };
 
@@ -116,7 +115,6 @@ export function allRoutes(): RouteLine[] {
       stops,
       dayEnds,
       regions: [...(byTrip.get(t.id) ?? [])],
-      image: t.image,
       tagline: t.tagline,
     } satisfies RouteLine;
   });
@@ -132,7 +130,6 @@ export function allRoutes(): RouteLine[] {
     stops: g.stops,
     dayEnds: g.dayEnds,
     regions: [...(byTrip.get("grand-traverse") ?? [])],
-    image: GRAND_TRAVERSE.hero,
     tagline: GRAND_TRAVERSE.subtitle,
   };
   cache = [grand, ...tours];
@@ -140,27 +137,6 @@ export function allRoutes(): RouteLine[] {
 }
 
 export const routeById = (id: string) => allRoutes().find((r) => r.id === id);
-
-/**
- * How many itineraries drive each leg — the weight of the line on the hero map.
- * Keyed "a|b" with the pair sorted, so a leg is the same leg in both directions.
- */
-export function legWeights(): { a: string; b: string; n: number }[] {
-  const m = new Map<string, Set<string>>();
-  for (const r of allRoutes()) {
-    for (let i = 1; i < r.stops.length; i++) {
-      const [a, b] = [r.stops[i - 1], r.stops[i]].sort();
-      if (a === b) continue;
-      const k = `${a}|${b}`;
-      if (!m.has(k)) m.set(k, new Set());
-      m.get(k)!.add(r.id);
-    }
-  }
-  return [...m.entries()].map(([k, s]) => {
-    const [a, b] = k.split("|");
-    return { a, b, n: s.size };
-  });
-}
 
 export { REGIONS };
 
@@ -177,13 +153,4 @@ export function routeSummary(stops: string[], max = 4): string {
   const step = (uniq.length - 1) / (max - 1);
   for (let k = 1; k < max - 1; k++) keep.add(Math.round(k * step));
   return [...keep].sort((a, b) => a - b).map((i) => uniq[i]).join(" → ");
-}
-
-/**
- * Per day, how much of the line is inked by the end of it and where the day
- * ends — what a scroll-synced map needs. `frac` is measured along the drawn
- * curve (stopFractions), so the tip lands on the node.
- */
-export function dayMarks(r: Pick<RouteLine, "stops" | "dayEnds">, fractions: number[]) {
-  return r.dayEnds.map((end) => ({ frac: fractions[end] ?? 1, stop: r.stops[end] }));
 }

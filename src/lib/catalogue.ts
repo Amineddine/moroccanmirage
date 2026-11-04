@@ -1,10 +1,10 @@
 /**
- * Catalogue derivation — every number the walls display, computed from the
+ * Catalogue derivation — every count the pages display, computed from the
  * repository at build time. Nothing here is hand-maintained, so a data change
- * moves the walls and the coverage meter together.
+ * moves every page with it.
  */
 
-import { TOURS, CITY_META, type Tour } from "@/data/tours";
+import { TOURS, CITY_META } from "@/data/tours";
 import { enrichDay } from "@/data/itinerary-scenes";
 import { GRAND_DAYS, GRAND_TRAVERSE } from "@/data/grand-traverse";
 import { PLACES, REGIONS, placesInDay, type Place, type RegionId } from "@/data/places";
@@ -93,33 +93,6 @@ export function homepagePlaces(): PlaceWithReach[] {
     }
   }
   return pick.sort((a, b) => b.trips - a.trips);
-}
-
-/**
- * Coverage — the truth about how documented the catalogue is.
- * Stays after launch; it is the only thing on the site that reports this honestly.
- */
-export type CoverageMetric = { label: string; have: number; total: number };
-
-export function coverage(): CoverageMetric[] {
-  const days = allDays().length;
-  const hotels = GRAND_DAYS.filter((d) => d.overnight).length;
-  const realPhotos = PLACES.filter((p) => !p.placeholder).length;
-  return [
-    { label: "Hotels named", have: hotels, total: days },
-    { label: "Real photographs", have: realPhotos, total: PLACES.length },
-    { label: "Inclusions per tour", have: 1, total: TOURS.length + 1 },
-  ];
-}
-
-/** Trips that include a given place — the place → itineraries inversion. */
-export function tripsForPlace(placeId: string): Tour[] {
-  const ids = new Set<string>();
-  for (const d of allDays()) {
-    if (d.trip === "grand-traverse") continue;
-    if (placesInDay(d.title, d.route, d.highlights).some((p) => p.id === placeId)) ids.add(d.trip);
-  }
-  return TOURS.filter((t) => ids.has(t.id));
 }
 
 export function grandTraverseIncludes(placeId: string): boolean {

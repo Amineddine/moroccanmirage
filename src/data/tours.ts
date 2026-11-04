@@ -6,7 +6,6 @@ export type ItineraryDay = {
   description: string;
   /** optional per-day enrichment — usually supplied by itinerary-scenes.ts */
   drive?: string;
-  image?: { src: string; alt: string };
   highlights?: string[];
 };
 
@@ -18,9 +17,7 @@ export type Tour = {
   nights: number;
   start: string;
   end: string;
-  reviews: number;
   image: string;
-  hero: string;
   tagline: string;
   summary: string;
   itinerary: ItineraryDay[];
@@ -40,14 +37,13 @@ export const EXCLUDED = ["Lunch", "Drinks", "Tickets"] as const;
 
 export const CITY_META: Record<
   CityId,
-  { name: string; epithet: string; coordinates: string; image: string; hero: string; intro: string }
+  { name: string; epithet: string; coordinates: string; image: string; intro: string }
 > = {
   marrakech: {
     name: "Marrakech",
     epithet: "The Red City",
     coordinates: "31.6295° N — 7.9811° W",
     image: "/TOURS FROM MARRAKECH.jpg",
-    hero: "/generated/hero-city-marrakech.jpg",
     intro:
       "All roads in the south begin beneath the Koutoubia. From the red city, the High Atlas opens onto kasbah valleys, rose gardens, and the great dunes of Erg Chebbi.",
   },
@@ -56,7 +52,6 @@ export const CITY_META: Record<
     epithet: "The White City",
     coordinates: "33.5731° N — 7.5898° W",
     image: "/TOURS FROM CASABLANCA.avif",
-    hero: "/generated/hero-city-casablanca.jpg",
     intro:
       "Morocco's Atlantic gateway. Begin where the ocean meets Art Deco boulevards, then trace the full arc of the kingdom — imperial cities, blue mountains, golden desert.",
   },
@@ -65,7 +60,6 @@ export const CITY_META: Record<
     epithet: "The Gateway",
     coordinates: "35.7595° N — 5.8340° W",
     image: "/TOURS FROM TANGIER.jpg",
-    hero: "/generated/hero-city-tangier.jpg",
     intro:
       "Where two seas and two continents meet. From the straits of Gibraltar, descend through the Rif, the imperial heartland, and onward to the Sahara's edge.",
   },
@@ -74,7 +68,6 @@ export const CITY_META: Record<
     epithet: "The Ancient Capital",
     coordinates: "34.0181° N — 5.0078° W",
     image: "/TOURS FROM FES.avif",
-    hero: "/generated/hero-city-fes.jpg",
     intro:
       "The world's oldest living medina. From Fes, cedar forests and the Ziz Valley's million palms lead straight to the highest dunes in Morocco.",
   },
@@ -90,9 +83,7 @@ export const TOURS: Tour[] = [
     nights: 2,
     start: "MRK",
     end: "MRK",
-    reviews: 295,
     image: "/marrakech tour 1.jpg",
-    hero: "/generated/hero-marrakech-3-days-desert.jpg",
     tagline: "The essential Sahara — kasbahs, gorges, and a night beneath the dunes.",
     summary:
       "The classic southern circuit, distilled. Cross the High Atlas at Tizi n'Tichka, sleep in the Dades Valley, walk the Todra canyon, and ride camels into Erg Chebbi for a night of firelight and stars before returning through Ouarzazate.",
@@ -125,9 +116,7 @@ export const TOURS: Tour[] = [
     nights: 2,
     start: "MRK",
     end: "FES",
-    reviews: 212,
     image: "/marrakech tour 2.jpg",
-    hero: "/generated/hero-marrakech-3-days-fes.jpg",
     tagline: "Cross the kingdom — Atlas passes, Sahara dunes, and the ancient capital.",
     summary:
       "The great traverse. Three days connecting Morocco's two most storied cities by the most beautiful road possible: over the High Atlas, through the kasbah valleys, across the dunes of Erg Chebbi, and up the Ziz Valley to Fes.",
@@ -160,9 +149,7 @@ export const TOURS: Tour[] = [
     nights: 3,
     start: "MRK",
     end: "MRK",
-    reviews: 185,
     image: "/marrakech tour 3.jpg",
-    hero: "/generated/hero-marrakech-4-days.jpg",
     tagline: "The southern oases at an unhurried pace — with a full night in the dunes.",
     summary:
       "One extra day transforms the desert circuit. Linger in the Skoura oasis and the Valley of Roses, take the gorges slowly, and still have time for a long, golden evening in the Sahara before the Draa Valley road home.",
@@ -201,9 +188,7 @@ export const TOURS: Tour[] = [
     nights: 4,
     start: "MRK",
     end: "MRK",
-    reviews: 188,
     image: "/marrakech tour 4.jpg",
-    hero: "/generated/hero-marrakech-5-days.jpg",
     tagline: "Two nights in the deep Sahara — nomad camps, Gnawa music, hidden oases.",
     summary:
       "The connoisseur's desert tour. A full day around Merzouga by 4x4 — nomad families, the Gnawa village of Khamlia, fossil beds and seasonal lakes — bracketed by the great kasbah route and two unforgettable desert nights.",
@@ -248,9 +233,7 @@ export const TOURS: Tour[] = [
     nights: 5,
     start: "MRK",
     end: "MRK",
-    reviews: 252,
     image: "/marrakech tour 5.jpg",
-    hero: "/generated/hero-marrakech-6-days.jpg",
     tagline: "Desert and Fes in one grand loop — the south road out, the cedar road home.",
     summary:
       "A complete southern circle: kasbahs and gorges on the way out, a Sahara night at Erg Chebbi, then north through the Ziz Valley to a full day in Fes before returning across the Middle Atlas and the plains of Beni Mellal.",
@@ -301,9 +284,7 @@ export const TOURS: Tour[] = [
     nights: 7,
     start: "MRK",
     end: "CMN",
-    reviews: 185,
     image: "/marrakech tour 6.jpeg",
-    hero: "/generated/hero-marrakech-8-days.jpg",
     tagline: "Red city to white city — desert, Fes, and the blue pearl in between.",
     summary:
       "A one-way grand arc through Morocco's greatest hits: two days in Marrakech, the kasbah route and a Sahara night, the medieval depths of Fes, the blue lanes of Chefchaouen, and a coastal finale through Rabat to Casablanca.",
@@ -366,9 +347,7 @@ export const TOURS: Tour[] = [
     nights: 9,
     start: "MRK",
     end: "MRK",
-    reviews: 130,
     image: "/marrakech tour 7.jpg",
-    hero: "/generated/hero-marrakech-10-days.jpg",
     tagline: "The full circle of the kingdom — every landscape, one seamless journey.",
     summary:
       "Morocco in its entirety: the red city, the kasbah valleys, a night in the Sahara, imperial Fes, blue Chefchaouen, and the Atlantic capital — closing the loop back to Marrakech with a farewell dinner.",
@@ -445,9 +424,7 @@ export const TOURS: Tour[] = [
     nights: 14,
     start: "CMN",
     end: "CMN",
-    reviews: 301,
     image: "/casablanca tour 1.avif",
-    hero: "/generated/hero-casablanca-15-days.jpg",
     tagline: "The definitive Morocco — every city, every landscape, nothing left unseen.",
     summary:
       "Our most complete journey. Two weeks tracing the entire kingdom: the imperial cities, the blue pearl of the Rif, two nights in the deep Sahara, the great gorges, Marrakech, and the windswept Atlantic at Essaouira — returning along the coast to Casablanca.",
@@ -552,9 +529,7 @@ export const TOURS: Tour[] = [
     nights: 5,
     start: "CMN",
     end: "MRK",
-    reviews: 232,
     image: "/casablanca tour 2.jpg",
-    hero: "/generated/hero-casablanca-6-days.jpg",
     tagline: "Coast to dunes to red city — the kingdom's essence in six days.",
     summary:
       "An efficient, beautiful line across Morocco: Casablanca and the capital, medieval Fes, a night in the Sahara at Erg Chebbi, and the kasbah route west to finish beneath the minarets of Marrakech.",
@@ -605,9 +580,7 @@ export const TOURS: Tour[] = [
     nights: 7,
     start: "CMN",
     end: "MRK",
-    reviews: 218,
     image: "/casablanca tour 3.jpg",
-    hero: "/generated/hero-casablanca-8-days.jpg",
     tagline: "The northern arc and the southern sands, ending in Marrakech.",
     summary:
       "Eight days that braid the blue north into the golden south: Rabat, Chefchaouen, and Fes, then the Sahara at Merzouga and the gorge country, closing with a full day in Marrakech.",
@@ -670,9 +643,7 @@ export const TOURS: Tour[] = [
     nights: 9,
     start: "CMN",
     end: "MRK",
-    reviews: 211,
     image: "/casablanca tour 4.jpg",
-    hero: "/generated/hero-casablanca-10-days.jpg",
     tagline: "Imperial cities, two desert nights, and the long road to Marrakech.",
     summary:
       "The classic grand route with room to breathe: the Atlantic capitals, a full day in blue Chefchaouen, medieval Fes, two nights in the Sahara, and the gorges and kasbahs of the south before two final days in Marrakech.",
@@ -747,9 +718,7 @@ export const TOURS: Tour[] = [
     nights: 11,
     start: "CMN",
     end: "MRK",
-    reviews: 216,
     image: "/casablanca tour 5.jpg",
-    hero: "/generated/hero-casablanca-12-days.jpg",
     tagline: "The grand route, extended to the Atlantic — Essaouira included.",
     summary:
       "Everything the ten-day journey offers, deepened with the ocean: after the imperial cities, the Sahara, and the gorges, the road bends west to windswept Essaouira before the finale in Marrakech.",
@@ -838,9 +807,7 @@ export const TOURS: Tour[] = [
     nights: 7,
     start: "TNG",
     end: "MRK",
-    reviews: 132,
     image: "/tangier tour 1.jpg",
-    hero: "/generated/hero-tangier-8-days.jpg",
     tagline: "From the straits to the sands — the great north-south traverse.",
     summary:
       "Begin where Africa faces Europe and descend the whole kingdom: Chefchaouen's blue, Fes's medieval depths, the Sahara at Erg Chebbi, and the gorge-and-kasbah road into Marrakech.",
@@ -903,9 +870,7 @@ export const TOURS: Tour[] = [
     nights: 9,
     start: "TNG",
     end: "MRK",
-    reviews: 251,
     image: "/tangier tour 2.jpg",
-    hero: "/generated/hero-tangier-10-days.jpg",
     tagline: "The full descent — two desert nights and two days in Marrakech.",
     summary:
       "The north-to-south epic, given room to breathe: a full day in Chefchaouen, the depths of Fes, two nights in the Sahara with a 4x4 desert day, and the kasbah route to a two-day Marrakech finale.",
@@ -980,9 +945,7 @@ export const TOURS: Tour[] = [
     nights: 13,
     start: "TNG",
     end: "CMN",
-    reviews: 182,
     image: "/tangier tour 3.jpg",
-    hero: "/generated/hero-tangier-14-days.jpg",
     tagline: "Two weeks, two seas — the whole kingdom from strait to ocean.",
     summary:
       "Our longest northern departure: the Rif and the imperial cities, two Sahara nights, the great gorges, Marrakech, and the Atlantic at Essaouira — concluding along the coast at Casablanca.",
@@ -1081,9 +1044,7 @@ export const TOURS: Tour[] = [
     nights: 11,
     start: "TNG",
     end: "TNG",
-    reviews: 189,
     image: "/tangier tour 4.jpg",
-    hero: "/generated/hero-tangier-12-days.jpg",
     tagline: "The complete loop — leave from the strait, return to the strait.",
     summary:
       "A full circle of Morocco beginning and ending at the gateway of Africa: Chefchaouen, Fes, the Sahara, the gorges, Marrakech, and the Atlantic capitals on the road home north.",
@@ -1172,9 +1133,7 @@ export const TOURS: Tour[] = [
     nights: 3,
     start: "FES",
     end: "FES",
-    reviews: 54,
     image: "/fes tour 1.jpg",
-    hero: "/generated/hero-fes-4-days-desert.jpg",
     tagline: "Deep into Erg Chebbi and back — with a full desert day.",
     summary:
       "The Fes desert loop at its best: the cedar road south, a full 4x4 day among the dunes and nomad country of Merzouga, a night under canvas, and a scenic return through Midelt's high plains.",
@@ -1213,9 +1172,7 @@ export const TOURS: Tour[] = [
     nights: 9,
     start: "FES",
     end: "FES",
-    reviews: 210,
     image: "/fes tour 2.jpg",
-    hero: "/generated/hero-fes-10-days.jpg",
     tagline: "The grand circle from the ancient capital — north, west, and deep south.",
     summary:
       "A complete loop of the kingdom beginning in Fes: the blue Rif, the Atlantic capitals, Marrakech, the kasbah route, and the Sahara — returning over the Middle Atlas with every landscape of Morocco behind you.",
@@ -1290,9 +1247,7 @@ export const TOURS: Tour[] = [
     nights: 5,
     start: "FES",
     end: "MRK",
-    reviews: 232,
     image: "/fes tour 3.jpg",
-    hero: "/generated/hero-fes-6-days.jpg",
     tagline: "Fes to Marrakech the long, beautiful way — desert and gorges between.",
     summary:
       "Two days in the medieval capital, then the great southern road: the Ziz Valley to a Sahara night at Erg Chebbi, the Todra and Dades canyons, the Valley of Roses, and the Atlas crossing into Marrakech.",
@@ -1343,9 +1298,7 @@ export const TOURS: Tour[] = [
     nights: 2,
     start: "FES",
     end: "FES",
-    reviews: 179,
     image: "/fes tour 4.jpg",
-    hero: "/generated/hero-fes-3-days-merzouga.jpg",
     tagline: "The quickest road to the great dunes — and back through the cedars.",
     summary:
       "A perfectly weighted desert escape: the Ziz Valley south, a sunset camel trek and a night at a luxury camp in Erg Chebbi, and the cedar-forest road home — three days, one unforgettable night.",
@@ -1378,9 +1331,7 @@ export const TOURS: Tour[] = [
     nights: 2,
     start: "FES",
     end: "MRK",
-    reviews: 169,
     image: "/fes tour 5.avif",
-    hero: "/generated/hero-fes-3-days-desert.jpg",
     tagline: "Fes to Marrakech across the Sahara — the classic desert traverse.",
     summary:
       "The most scenic possible transfer between the two capitals of Moroccan culture: down the Ziz Valley to a night in the Erg Chebbi dunes, then west through the Todra and Dades canyons and over the Atlas to Marrakech.",
@@ -1413,9 +1364,7 @@ export const TOURS: Tour[] = [
     nights: 3,
     start: "FES",
     end: "MRK",
-    reviews: 203,
     image: "/fes tour 6.jpg",
-    hero: "/generated/hero-fes-4-days-marrakech.jpg",
     tagline: "The desert traverse, deepened — a full day among the dunes.",
     summary:
       "Four days from the ancient capital to the red city with the Sahara at its heart: a full 4x4 day around Erg Chebbi, a night under canvas, then the great gorge-and-kasbah road west over the Atlas.",

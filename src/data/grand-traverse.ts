@@ -26,7 +26,6 @@ export type GrandDay = {
   highlights: string[];
   meals: string;
   overnight?: { property: string; city: string };
-  image?: { src: string; alt: string };
   note?: string;
 };
 
@@ -61,7 +60,6 @@ export const GRAND_TRAVERSE = {
   start: "CMN",
   end: "CMN",
   distanceMi: 1490, // ~2,400 km — ⚠︎ VERIFY exact figure for the final routing
-  hero: "/generated/gt-hero.jpg",
   stays: 9,
   regions: [
     "Atlantic Coast",
@@ -132,10 +130,6 @@ export const GRAND_DAYS: GrandDay[] = [
     ],
     meals: "— (dinner at leisure)",
     overnight: { property: "Riad Kalaa", city: "Rabat" },
-    image: {
-      src: "/generated/gt-rabat.jpg",
-      alt: "Blue-and-white lane of the Kasbah of the Udayas descending toward the Bou Regreg river in Rabat",
-    },
   },
   {
     day: 2,
@@ -153,10 +147,6 @@ export const GRAND_DAYS: GrandDay[] = [
     ],
     meals: "Breakfast",
     overnight: { property: "Hotel Cherifa", city: "Chefchaouen" },
-    image: {
-      src: "/generated/gt-chefchaouen.jpg",
-      alt: "Carved blue doorway with potted flowers on an indigo stairway in Chefchaouen",
-    },
   },
   {
     day: 3,
@@ -174,10 +164,6 @@ export const GRAND_DAYS: GrandDay[] = [
     ],
     meals: "Breakfast",
     overnight: { property: "Riad Ahlam", city: "Fez" },
-    image: {
-      src: "/generated/gt-volubilis.jpg",
-      alt: "Roman floor mosaic among the ruins of Volubilis in raking evening light",
-    },
   },
   {
     day: 4,
@@ -195,10 +181,6 @@ export const GRAND_DAYS: GrandDay[] = [
     ],
     meals: "Breakfast",
     overnight: { property: "Riad Ahlam", city: "Fez" },
-    image: {
-      src: "/generated/gt-fes.jpg",
-      alt: "Carved cedar and zellige courtyard of the Bou Inania Madrasa in Fez",
-    },
     note: "Interiors of active religious sites (e.g. Al-Qarawiyyin mosque) are generally viewable from the threshold only for non-Muslims.",
   },
   {
@@ -217,10 +199,6 @@ export const GRAND_DAYS: GrandDay[] = [
     ],
     meals: "Breakfast",
     overnight: { property: "Xaluca Erfoud", city: "Erfoud" }, // ⚠︎ VERIFY property name/spelling
-    image: {
-      src: "/generated/gt-ziz.jpg",
-      alt: "Date palms of the Ziz Valley oasis beneath glowing red canyon walls",
-    },
   },
   {
     day: 6,
@@ -238,10 +216,6 @@ export const GRAND_DAYS: GrandDay[] = [
     ],
     meals: "Breakfast · Dinner (at the camp)",
     overnight: { property: "Dihya Desert Camp", city: "Merzouga / Erg Chebbi" },
-    image: {
-      src: "/generated/gt-erg-chebbi.jpg",
-      alt: "Luxury tented camp among the dunes of Erg Chebbi at last light",
-    },
   },
   {
     day: 7,
@@ -259,10 +233,6 @@ export const GRAND_DAYS: GrandDay[] = [
     ],
     meals: "Breakfast",
     overnight: { property: "Sawadi", city: "Skoura" }, // ⚠︎ VERIFY property name & that Skoura is the intended overnight vs. Ouarzazate
-    image: {
-      src: "/generated/gt-todgha.jpg",
-      alt: "Sheer limestone walls of the Todgha Gorge above its shallow clear river",
-    },
   },
   {
     day: 8,
@@ -280,10 +250,6 @@ export const GRAND_DAYS: GrandDay[] = [
     ],
     meals: "Breakfast",
     overnight: { property: "Palais Andara Riad & Spa", city: "Marrakech" },
-    image: {
-      src: "/generated/gt-ait-benhaddou.jpg",
-      alt: "Aït Benhaddou reflected in the Ounila river at blue hour",
-    },
   },
   {
     day: 9,
@@ -302,10 +268,6 @@ export const GRAND_DAYS: GrandDay[] = [
     ],
     meals: "Breakfast",
     overnight: { property: "Palais Andara Riad & Spa", city: "Marrakech" },
-    image: {
-      src: "/generated/gt-marrakech.jpg",
-      alt: "Arcaded courtyard of the Bahia Palace in Marrakech in warm evening light",
-    },
   },
   {
     day: 10,
@@ -323,10 +285,6 @@ export const GRAND_DAYS: GrandDay[] = [
     ],
     meals: "Breakfast",
     overnight: { property: "Villa Quieta", city: "Essaouira" },
-    image: {
-      src: "/generated/gt-essaouira.jpg",
-      alt: "Goats perched in the branches of an argan tree on the road to Essaouira",
-    },
   },
   {
     day: 11,
@@ -343,10 +301,6 @@ export const GRAND_DAYS: GrandDay[] = [
     ],
     meals: "Breakfast · Farewell dinner",
     overnight: { property: "Melliber Apart-Hotel", city: "Casablanca" },
-    image: {
-      src: "/generated/gt-casablanca.jpg",
-      alt: "The minaret of the Hassan II Mosque towering over its ocean esplanade at dusk",
-    },
   },
   {
     day: 12,

@@ -4,7 +4,6 @@ export type Excursion = {
   location: string;
   duration: string;
   image: string;
-  hero: string;
   coordinates: string;
   blurb: string;
   program: string;
@@ -18,7 +17,6 @@ export const EXCURSIONS: Excursion[] = [
     location: "Imlil, High Atlas",
     duration: "Full Day (8 Hours)",
     image: "/IMLIL.jpg",
-    hero: "/generated/hero-imlil.jpg",
     coordinates: "31.1370° N — 7.9200° W",
     blurb: "Discover the breathtaking High Atlas mountains and authentic Berber hospitality.",
     program:
@@ -36,7 +34,6 @@ export const EXCURSIONS: Excursion[] = [
     location: "Ourika Valley",
     duration: "Full Day (7 Hours)",
     image: "/OURIKA.avif",
-    hero: "/generated/hero-ourika.jpg",
     coordinates: "31.3260° N — 7.7900° W",
     blurb: "Escape to lush riverside landscapes and famous cascading waterfalls.",
     program:
@@ -54,7 +51,6 @@ export const EXCURSIONS: Excursion[] = [
     location: "Agafay Desert",
     duration: "Half / Full Day",
     image: "/AGAFAY.jpeg",
-    hero: "/generated/hero-agafay.jpg",
     coordinates: "31.4660° N — 8.2110° W",
     blurb: "Experience the ultimate desert twilight just a short drive from Marrakech.",
     program:
@@ -72,7 +68,6 @@ export const EXCURSIONS: Excursion[] = [
     location: "Chefchaouen",
     duration: "Full Day (12+ Hours)",
     image: "/CHEFCHAOUEN.avif",
-    hero: "/generated/hero-chefchaouen.jpg",
     coordinates: "35.1688° N — 5.2636° W",
     blurb: "Wander the mesmerizing, photography-perfect blue streets of the Rif mountains.",
     program:
@@ -90,7 +85,6 @@ export const EXCURSIONS: Excursion[] = [
     location: "Essaouira Coast",
     duration: "Full Day (9 Hours)",
     image: "/ESSAOUIRA.jpg",
-    hero: "/generated/hero-essaouira.jpg",
     coordinates: "31.5085° N — 9.7595° W",
     blurb: "A serene coastal escape blending Portuguese fortresses and Moroccan medinas.",
     program:
@@ -108,7 +102,6 @@ export const EXCURSIONS: Excursion[] = [
     location: "Ait Ben Haddou",
     duration: "Full Day (11 Hours)",
     image: "/AIT BEN HADDOU.jpg",
-    hero: "/generated/hero-ait-ben-haddou.jpg",
     coordinates: "31.0470° N — 7.1318° W",
     blurb: "Step into cinematic history at Morocco's most magnificent ancient Kasbah.",
     program:
@@ -126,7 +119,6 @@ export const EXCURSIONS: Excursion[] = [
     location: "Ouzoud Falls",
     duration: "Full Day (9 Hours)",
     image: "/OUZOUD.jpg",
-    hero: "/generated/hero-ouzoud.jpg",
     coordinates: "32.0153° N — 6.7195° W",
     blurb: "Witness the sheer power of North Africa's highest cascading waterfalls.",
     program:

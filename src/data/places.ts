@@ -11,10 +11,9 @@
  * stay as highlight chips. Without that rule a 460 km day belongs to four tiles
  * and therefore to none.
  *
- * `placeholder: true` means the image is AI-generated and awaiting real photography.
- * The tile renders the flag and the coverage meter counts it as unreal. Swapping in
- * a real photograph is a one-line change here — never a rebuild.
- * See ASSETS.md (generation brief) and PHOTOGRAPHY-GAP.md (what is still missing).
+ * Pictures do not live here. lib/photos.ts is the only list of photographs the
+ * site may show (real ones only); a place with none gets a painted plate.
+ * See PHOTOGRAPHY-GAP.md for what is still missing.
  *
  * ⚠︎ VERIFY: blurbs are drafts written from the existing itinerary copy. Client to
  * approve wording before publishing.
@@ -36,9 +35,6 @@ export type Place = {
   region: RegionId;
   /** Canonical copy for the catalogue tile — written once, not borrowed from a tour. */
   blurb: string;
-  image: { src: string; alt: string };
-  /** true = AI-generated, awaiting a real photograph. */
-  placeholder: boolean;
   /** Single-day product rather than a stop on a multi-day route. */
   dayTrip?: boolean;
 };
@@ -51,11 +47,6 @@ export const PLACES: Place[] = [
     region: "sahara",
     blurb:
       "The dunes rise 150 metres out of flat hammada and run to the Algerian border. You leave the road at Merzouga, cross the last stretch by camel, and sleep under canvas with nothing between you and the sky.",
-    image: {
-      src: "/erg-chebbi.png",
-      alt: "Lantern-lit tents of a desert camp among the dunes of Erg Chebbi beneath the Milky Way",
-    },
-    placeholder: true,
   },
   {
     id: "todra",
@@ -63,11 +54,6 @@ export const PLACES: Place[] = [
     region: "sahara",
     blurb:
       "Limestone walls three hundred metres high close to within ten paces of each other. A shallow river runs the canyon floor, and the light only reaches the bottom for an hour either side of noon.",
-    image: {
-      src: "/todra.png",
-      alt: "The narrow floor of the Todra Gorge between sheer limestone walls, a lone walker for scale",
-    },
-    placeholder: true,
   },
   {
     id: "dades",
@@ -75,11 +61,6 @@ export const PLACES: Place[] = [
     region: "sahara",
     blurb:
       "Wind has eroded the rock above the valley into the fluted columns everyone calls the monkey fingers. Below them the floor is green with poplars and small irrigated plots, and red-earth kasbahs are built straight into the slope.",
-    image: {
-      src: "/dades.png",
-      alt: "Eroded rock formations above the green floor of the Dades Valley with earthen kasbahs on the slope",
-    },
-    placeholder: true,
   },
   {
     id: "ziz",
@@ -87,11 +68,6 @@ export const PLACES: Place[] = [
     region: "sahara",
     blurb:
       "An unbroken corridor of date palms follows the river between sheer red canyon walls — the old caravan road south, and still the only green thing for an hour in either direction.",
-    image: {
-      src: "/ziz.png",
-      alt: "A dense corridor of date palms following the Ziz river between red canyon walls",
-    },
-    placeholder: true,
   },
 
   /* ── The Atlas ─────────────────────────────────────────────────── */
@@ -101,11 +77,6 @@ export const PLACES: Place[] = [
     region: "atlas",
     blurb:
       "The pass over the High Atlas at 2,260 metres, and the reason the south feels like another country. The road switchbacks for two hours through bare red ridgelines, and the weather changes at the top.",
-    image: {
-      src: "/tichka.png",
-      alt: "The Tizi n'Tichka road switchbacking down a bare red mountainside in the High Atlas",
-    },
-    placeholder: true,
   },
   {
     id: "ait-ben-haddou",
@@ -113,11 +84,6 @@ export const PLACES: Place[] = [
     region: "atlas",
     blurb:
       "A fortified earthen village stacked against its hillside above the Ounila, continuously built and rebuilt in mud brick since the eleventh century. UNESCO-listed, and the backdrop to more films than anyone can list.",
-    image: {
-      src: "/AIT BEN HADDOU.jpg",
-      alt: "The fortified ksar of Aït Ben Haddou stacked against its hillside above green fields",
-    },
-    placeholder: false,
   },
   {
     id: "ouarzazate",
@@ -125,11 +91,6 @@ export const PLACES: Place[] = [
     region: "atlas",
     blurb:
       "The door of the desert, and the point where the mountain road gives way to the kasbah country. The Taourirt Kasbah still holds the centre of town in rammed earth and geometric relief.",
-    image: {
-      src: "/ouarzazate.png",
-      alt: "The crenellated rammed-earth towers of the Taourirt Kasbah at Ouarzazate in late light",
-    },
-    placeholder: true,
   },
   {
     id: "skoura",
@@ -137,11 +98,6 @@ export const PLACES: Place[] = [
     region: "atlas",
     blurb:
       "A palm oasis full of half-ruined kasbahs, the finest of them Amridil. North of it the valley floor is planted with damask roses, harvested by hand over three weeks in April and May.",
-    image: {
-      src: "/skoura.png",
-      alt: "Kasbah Amridil rising from the Skoura palm oasis with damask roses along an irrigation channel",
-    },
-    placeholder: true,
   },
   {
     id: "azrou-cedars",
@@ -149,11 +105,6 @@ export const PLACES: Place[] = [
     region: "atlas",
     blurb:
       "The Middle Atlas is nothing like the south — cool, green, and forested with cedars that have stood for centuries. Barbary macaques live in them, and the road to the desert runs straight through.",
-    image: {
-      src: "/azrou-cedars.png",
-      alt: "Ancient Atlas cedars near Azrou with dappled light through the canopy",
-    },
-    placeholder: true,
   },
   {
     id: "imlil",
@@ -161,11 +112,6 @@ export const PLACES: Place[] = [
     region: "atlas",
     blurb:
       "A Berber village at 1,740 metres and the walking base for Toubkal, North Africa's highest peak. Walnut groves, terraced fields, and mule tracks that were the only road until recently.",
-    image: {
-      src: "/IMLIL.jpg",
-      alt: "The village of Imlil built into a High Atlas hillside above walnut groves",
-    },
-    placeholder: false,
     dayTrip: true,
   },
 
@@ -176,11 +122,6 @@ export const PLACES: Place[] = [
     region: "imperial",
     blurb:
       "The red city, and the start of every southern road. The Koutoubia sets the skyline, the souks run for miles behind Jemaa el-Fnaa, and the High Atlas sits on the horizon with snow on it half the year.",
-    image: {
-      src: "/marrakech tour 2.jpg",
-      alt: "The rooftops of Marrakech with the snow-capped High Atlas behind",
-    },
-    placeholder: false,
   },
   {
     id: "fes",
@@ -188,11 +129,6 @@ export const PLACES: Place[] = [
     region: "imperial",
     blurb:
       "The oldest living medina in the world, and still a working one — nine thousand lanes, no cars, and the Chouara tanneries dyeing hides in stone vats exactly as they have since the eleventh century.",
-    image: {
-      src: "/fes tour 2.jpg",
-      alt: "The stone dye vats of the Chouara tanneries in Fes seen from a terrace above",
-    },
-    placeholder: false,
   },
   {
     id: "rabat",
@@ -200,11 +136,6 @@ export const PLACES: Place[] = [
     region: "imperial",
     blurb:
       "The capital, and the quietest of the imperial cities. The Kasbah of the Udayas looks out over the river mouth in blue and white, and the Hassan Tower has stood unfinished since 1199.",
-    image: {
-      src: "/rabat.png",
-      alt: "A blue-and-white lane in the Kasbah of the Udayas in Rabat",
-    },
-    placeholder: true,
   },
   {
     id: "volubilis",
@@ -212,11 +143,6 @@ export const PLACES: Place[] = [
     region: "imperial",
     blurb:
       "The best-preserved Roman city in Morocco, standing in an olive plain with its mosaics still in the floors. Imperial Meknes and the Bab Mansour gate are twenty minutes down the road.",
-    image: {
-      src: "/volubilis.png",
-      alt: "The standing columns and triumphal arch of Roman Volubilis on an open plain",
-    },
-    placeholder: true,
   },
 
   /* ── Atlantic coast ────────────────────────────────────────────── */
@@ -226,11 +152,6 @@ export const PLACES: Place[] = [
     region: "atlantic",
     blurb:
       "The commercial capital, and where most journeys land. The Hassan II Mosque stands out over the Atlantic on a platform above the water — one of the few in Morocco non-Muslims may enter.",
-    image: {
-      src: "/casablanca tour 2.jpg",
-      alt: "The Hassan II Mosque above the Atlantic on the Casablanca shoreline",
-    },
-    placeholder: false,
   },
   {
     id: "essaouira",
@@ -238,11 +159,6 @@ export const PLACES: Place[] = [
     region: "atlantic",
     blurb:
       "A walled fishing port with the trade winds blowing through it, blue boats in the harbour, and ramparts running straight out over the rocks. The pace drops the moment you arrive.",
-    image: {
-      src: "/ESSAOUIRA.jpg",
-      alt: "The sea ramparts of Essaouira above the Atlantic with the white medina behind",
-    },
-    placeholder: false,
   },
 
   /* ── The Rif & the north ───────────────────────────────────────── */
@@ -252,11 +168,6 @@ export const PLACES: Place[] = [
     region: "north",
     blurb:
       "The blue city, painted lane by lane up the side of the Rif. It photographs well at any hour, but the light an hour before sunset from the Spanish Mosque is what people remember.",
-    image: {
-      src: "/CHEFCHAOUEN.avif",
-      alt: "The blue-washed town of Chefchaouen climbing the Rif mountainside at dusk",
-    },
-    placeholder: false,
   },
   {
     id: "tangier",
@@ -264,11 +175,6 @@ export const PLACES: Place[] = [
     region: "north",
     blurb:
       "Where the Mediterranean meets the Atlantic and Europe is visible across the strait. The kasbah looks down on both, and the city has been a crossing point for everyone for three thousand years.",
-    image: {
-      src: "/tangier tour 2.jpg",
-      alt: "The kasbah of Tangier above the bay with the Strait of Gibraltar beyond",
-    },
-    placeholder: false,
   },
 
   /* ── Day trips ─────────────────────────────────────────────────── */
@@ -278,11 +184,6 @@ export const PLACES: Place[] = [
     region: "atlas",
     blurb:
       "An hour from Marrakech the air cools and the river appears. Cafés put their tables in the water, and the path climbs to the Setti Fatma falls above the village.",
-    image: {
-      src: "/OURIKA.avif",
-      alt: "Riverside cafés with cushions and carpets set beside the water in the Ourika Valley",
-    },
-    placeholder: false,
     dayTrip: true,
   },
   {
@@ -291,11 +192,6 @@ export const PLACES: Place[] = [
     region: "atlas",
     blurb:
       "A stone desert half an hour from Marrakech — no dunes, but the same emptiness, with the High Atlas laid out along the horizon. Best at the end of the day.",
-    image: {
-      src: "/AGAFAY.jpeg",
-      alt: "The rolling stone desert of Agafay with the High Atlas on the horizon at golden hour",
-    },
-    placeholder: false,
     dayTrip: true,
   },
   {
@@ -304,11 +200,6 @@ export const PLACES: Place[] = [
     region: "atlas",
     blurb:
       "The highest falls in North Africa, dropping 110 metres in three stages through a red gorge. Wild macaques in the olive trees on the walk down, and boats that take you under the spray.",
-    image: {
-      src: "/OUZOUD.jpg",
-      alt: "The Ouzoud waterfalls dropping through a red gorge into a green pool",
-    },
-    placeholder: false,
     dayTrip: true,
   },
 ];

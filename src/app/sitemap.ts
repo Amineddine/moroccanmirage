@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...JOURNAL.map((e) => ({
       url: `${SITE_URL}/journal/${e.slug}`,
-      lastModified: new Date(e.published),
+      lastModified: new Date(e.corrected?.date ?? e.published),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
