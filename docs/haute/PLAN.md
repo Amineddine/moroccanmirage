@@ -1,19 +1,114 @@
 # Haute gamme rebuild: Direction II "Lime" (chosen 2026-11-11)
 
-Checkpoint: https://claude.ai/artifact/EJSy8ujrt3PmsVoK7HkV7h · branch `redesign/haute` (never push/deploy without asking).
+Checkpoint page (directions, map prototype, audit tables): https://claude.ai/artifact/EJSy8ujrt3PmsVoK7HkV7h
+Branch `redesign/haute` (from `redesign/full-sun`). Never touch `main`, never push or deploy without asking.
 
-## Defaults for the open questions (user did not answer; report each in the final report)
-LUXSRAK shown as 7 days · English-speaking guides in copy · inclusions with no matching day removed ·
-meals as listed (arrival-day breakfast moved to day 2) · miles first + km switch (localStorage `mm.units`) ·
-TRNDESERT presented as private with driver/guide (flag) · QDRAK $277 · insurance "not included", not "mandatory".
+## State at the end of session 1 (2026-11-11)
 
-## Phases (commit after each; screenshots 375/768/1440/1920; recordings; 3-voice review)
-1. Foundations — fonts (Ysabeau/Ysabeau Office), globals.css Lime tokens + motion, chrome (lime/Nav, Chrome, Motion, Ui), layout.
-2. Templates — home, tours index (+filters ?len ?from ?region ?kind), city, tour detail (existing+journeys via one view model),
-   grand traverse, excursions (+detail), places (+detail), customize (Planner logic kept, arrival moment), contact, journal (+Odyssey), about, privacy, terms, 404, OG cards.
-3. Map system — scripts/map/* (from scratchpad geo/: build-base, gazetteer, OSRM cache, rail graph, DEM profiles) → public/maps/<id>.json + overview.json;
-   components JourneyMap (sticky, ink-draw, units, pins/panel, profile), OverviewMap (filter redraw).
-4. Content — content/journeys/*.json for 25 tours + QDRAK excursion (names/intros/days in English, legs with verified km), photos by context.
-5. Polish — Lighthouse (95/100/100/100), axe, reduced motion, final report.
+| Phase | State | Commit |
+|---|---|---|
+| 1. Foundations | Done | `5a81a5c` |
+| 2. Templates | Done (see notes) | `8c2a7b0` |
+| Map prep | Route export + tsx | `b6a8a6b` |
+| 3. Map system | Components written; **build script not written**; no map JSON exists yet | — |
+| 4. Content | **Not started**: `content/journeys/` does not exist | — |
+| 5. Polish | **Not started**: no Lighthouse, no axe, no 4-width screenshot set, no recordings, no 3-voice review | — |
 
-Scratchpad with geo pipeline + audit data: see session scratchpad `geo/` (road-check.json, osrm-cache.json, rail-legs.json, gazetteer.mjs, base.json).
+The whole project type-checks (`npx tsc --noEmit`). A production build has **not** been run on this branch yet.
+
+### What exists
+- **Type**: `src/fonts/ysabeau-var.woff2`, `ysabeau-office-var.woff2` (OFL, Latin, upright only) via `src/app/fonts.ts`; static TTFs in `src/og/` for share cards.
+- **System**: `src/app/globals.css` (tokens, layout, chrome, components, motion), `src/app/pages.css` (Lime styles for the older page markup: `.field`, `.shead`, `.split`, `.board`, `.cards`, `.trip`, `.plan*`, `.sent`, `.art*`, `.claim*`, `.lost*`). Form wrapper class is `.fld` (renamed so it no longer collides with the old `.field` section class).
+- **Motion**: `src/lib/motion-script.ts` (inline in `<head>`, before first paint: adds `html.js`, one IntersectionObserver sets `data-in` on `.rv`, `.rv-lines`, `.rv-ph`, `.rv-rule`, `.rv-fall`). `components/lime/Motion.tsx`: `Transitions` (View Transitions crossfade through lime on same-origin links) and `BookBar` (phone booking bar). Heroes use the CSS "noon" sequence. Reduced motion shows the still state.
+- **Chrome**: `components/lime/Nav.tsx` (split nav around the logo, sheet menu with focus trap), `Chrome.tsx` (footer), `Ui.tsx` (`JsonLd`, `Pic`, `Lines`, `Hero`, `Crumbs` with BreadcrumbList, `Facts`, `Faq` with FAQPage, `Head`).
+- **Catalogue**: `src/lib/catalog.ts` merges the 22 city tours, the Grand Traverse and `journeys()` from `src/lib/journeys.ts` (reads `content/journeys/*.json`; types `Journey`, `JourneyDay`, `Leg`, `Kind`). `src/lib/price.ts`: `fromPrice()` gives "From $X per person" (currency-aware). New departure cities in `src/data/tours.ts` + `AIRPORTS`: agadir (AGA), ouarzazate (OZZ), oujda (OUD); Agadir and Oujda have no photograph (pages open without a hero).
+- **Journey page**: `src/lib/trip.ts` (view model `TripView`; adapters `fromTour`, `fromJourney`, `fromGrand`; `tripFor`, `tripParams`), `components/lime/TripPage.tsx`, `/tours/[city]/[tourId]` and `/tours/the-grand-traverse` use it. Offer JSON-LD only where a price exists.
+- **Pages rebuilt in Lime**: home, `/tours` (`components/lime/TourFilter.tsx`: `?len ?from ?region` kept, `?kind` added, 16–20 day bucket), `/tours/[city]`, journey page, Grand Traverse, 404, share cards (`src/og/card.tsx`; tour card route covers journeys).
+- **Pages on the compatibility layer** (words unchanged, old `components/fs/*` re-implemented in Lime: `PageHead`, `Sign`, `Btn`, `Media`): about, contact, privacy, terms, places (index + detail), journal (index + Odyssey article), excursions (index + detail), customize. Each still deserves a bespoke Lime pass in polish. `fs/Blocks.tsx`, `fs/Airports.tsx`, `fs/ContactForm.tsx`, `fs/Planner.tsx` keep their markup and are styled by `pages.css`.
+- Removed: Full Sun fonts, `SunScript`, `RouteEffects`, `site/*`, `lib/sun.ts`, old `TourFilter`.
+
+### Known issues
+1. **Hydration warning (development only).** The head script sets `data-in` on reveal elements before React hydrates, and React's dev build reports the extra attribute ("A tree hydrated but some attributes … didn't match"). Production does not log or patch attribute differences, so users are unaffected. Options if it must go: activate the observer only after hydration for elements below the fold, or move reveal state to a wrapper React doesn't render.
+2. `src/app/sitemap.ts` lists `TOURS` only: add `journeys()` URLs (and Agadir/Ouarzazate/Oujda city pages are already in `CITY_IDS`).
+3. `Planner` matches against `TOURS` only: pass the unified catalogue so new journeys can match (and the new cities appear in "Where do you land?").
+4. `src/app/tours/page.tsx` uses `<a href="/customize">`: switch to `Link`.
+5. Old share-card routes still pass `ground`/`plate` props (ignored now; harmless).
+6. `docs/source/` (the supplier file) is untracked by design; decide whether it belongs in git.
+
+## Phase 3: the map system
+
+### Files
+- `scripts/map/` (ESM, own `package.json`; run `npm install` there for d3-geo, d3-contour, d3-array, simplify-js, pngjs): `gazetteer.mjs` (Nominatim-checked coordinates), `legs.mjs` (103 source road legs + 8 rail legs with via-points), `build-base.mjs`, `rail.mjs`, `route-legs.mjs`, `build-tdoujda.mjs`, `build-mapkit.mjs`, `fetch-tiles.mjs`. These were moved from scratch and **still read `raw/` and `tiles/`: change to `sources/` and `sources/tiles/`**.
+- `scripts/map/cache/` (committed): `osrm-cache.json` (routed geometry, polyline6, keyed by `lon,lat;lon,lat…`), `rail-legs.json`, `road-check.json` (audit results), `base.json` (projected base layers, Lambert conformal conic, parallels 29.5/35, rotate 6, 1000-wide frame; `proj.scale`/`translate` stored), `routes-export.json`.
+- `scripts/map/sources/` (gitignored, 39 MB; refetch if missing): Natural Earth `mar.geojson` (Morocco point of view), `rivers-osm.json`, `rail.json` (OSM `railway=rail`, no service tracks), terrarium tiles z8 in `tiles/8`. Profiles need z11 tiles, fetched on demand.
+- `scripts/export-routes.ts`: run `npx tsx scripts/export-routes.ts` (it must stay outside `scripts/map`, whose `"type": "module"` breaks the `@/` imports). It writes `routes-export.json` with `{ routes: [{id, days, stops, dayEnds, city}], coords, names, excursions: [{id, title}] }`. Day *n* runs from `stops[dayEnds[n-2]]` (or `stops[0]`) to `stops[dayEnds[n-1]]`. **Still needed**: excursion origin and destination (data has no `from`; Chefchaouen's origin is unconfirmed: Fes or Tangier) and the excursion place ids.
+
+### Still to write: `scripts/map/build-maps.mjs`
+For every city tour, the Grand Traverse, every journey and every day trip: route each leg (road → OSRM with the cache; rail → OSM graph shortest path, **first bridge gaps under ~200 m: the old Tangier–Sidi Kacem line is disconnected and gives 372 km instead of ~300**; foot/camel/track → via-points), project with the `base.json` projection, simplify, frame each journey (extent + padding), crop the base layers to the frame, sample elevation for pass days (Tizi n'Tichka 2,260 m, Tizi n'Test) and for treks (use the source altitudes as marks), then write the three outputs below.
+
+### Data formats the components expect
+`public/maps/<id>.json`, read by `components/lime/JourneyMap.tsx` (id = tour id, journey slug, `grand-traverse`, or excursion id):
+```ts
+{
+  viewBox: [x, y, w, h],
+  layers: { mar: string, others: string, border: string, rivers: string, relief: Record<"1000"|"1250"|…, string> }, // SVG path data, cropped
+  legs: { day: number, mode: "road"|"rail"|"foot"|"camel"|"track", d: string, len: number /* projected length */, km?: number, walk?: boolean }[],
+  stops: { id, name, x, y, kind: "overnight"|"via"|"pass"|"visit", days: number[], label: [dx, dy] /* -1|0|1 */, note?, nights?, meals?, lodging?, photo?: { src, alt, cap } }[],
+  stopOfDay: Record<string /* day */, string /* stop id */>,
+  profile?: { day: number, points: [km, metres][], marks: [name, km, metres?][] /* metres = a pass, drawn gold */ }
+}
+```
+`public/maps/overview.json`, read by `components/lime/OverviewMap.tsx` (home + `/tours`; filters pass visible ids):
+```ts
+{ viewBox, layers /* as above, country-wide */, lines: { id, name, href, d, len }[], labels: { name, x, y, a?: "start"|"end"|"middle" }[] }
+```
+`src/generated/route-stats.json` (currently `{}`), read by `src/lib/trip.ts` for the server-rendered day legs (so distances are in the HTML without JavaScript):
+```ts
+Record<id, { days: Record<string /* day */, { mode, km?, time?, hours?, estimate?, loop? }[]>, profileDay?: number }>
+```
+Units: `mapkit.useUnits()` (localStorage `mm.units`, miles default, `mm:units` event keeps every map and leg line in sync).
+
+## Phase 4: content, from the data audit
+
+Source: `docs/source/supratravel-tours.json`: **26 entries = 25 tours + 1 excursion (QDRAK)**. **Every `new_price_usd = source_price_usd + 200` (26/26)**; range $409–$4,360. Never show source prices (the `presentation` dumps of VIMPMATLS and GRTOURCAR contain them), `source_ref`, Supratravel/Suprateam, their terms or staff.
+
+One JSON per journey in `content/journeys/` (shape: `Journey` in `src/lib/journeys.ts`). Departure city sets the URL `/tours/<city>/<slug>`. Kinds: private, luxury, rail, foot, self-drive (QDRAK is a day trip: add it to excursions).
+
+### Working names (provisional; the voice of the first three was shown at the checkpoint)
+MERZOUGAEN04JOURS Two Nights in Erg Chebbi · TRNDESERT The Long Way East · RAKSKRZAT A Family Week in the Kasbah Valleys · MOROCO20JRS Twenty Days, the Whole of Morocco · LUXSRAK Marrakech and the Foothills · VIMPMATLS The Imperial Cities, Self-Drive · TATATLNTC The Anti-Atlas and the Saharan Coast, Self-Drive · TREKDRA Walking the Drâa Dunes · MERDSRT8J The Southern Pistes to Chegaga · SFNARGN Saffron, Argan and the Tizi n'Test · FNTSUDMRC The Southern Circle · GRTOURCAR The Grand Circuit, Self-Drive · VGTRNMRC By Rail to Tangier and Fes · LESPORTESDUDSERTTAZARINE The Tazzarine Walk · LXSATSKSBH Atlas to Atlantic · TRAVERSAGHRO The Saghro Traverse · RAK1001NIT Four Days in Marrakech · VIMP8JR The Imperial Cities and the Middle Atlas · VALLEROS The Valley of Roses on Foot · VALLBOUG The Happy Valley: Walks in Aït Bouguemez · RAKSUDMAROKKO3TAGEN Todra and the Dunes in Three Days · SUDMAROC07TAGEN A Week in the Deep South · VOYAGEAUTOURDEMARRAKESCH From the Medina to Mogador · QDRAK Half a Day by Quad in the Palmeraie · RANDOTHALA Coastal Walks and Thalasso, Essaouira · TDOUJDA Figuig and the Desert Line.
+Approved-for-voice samples (intro + day 1 are on the checkpoint page): TDOUJDA, TRAVERSAGHRO, LXSATSKSBH. Featured on the home page by slug: `figuig-and-the-desert-line`, `atlas-to-atlantic`.
+
+### Fixes to apply (all logged; report each)
+- **Scraped dumps**: ignore `presentation` for VIMPMATLS and GRTOURCAR; write intros.
+- **MERDSRT8J day 6** (German, copy of day 5): write M'Hamid → Zagora → Ouarzazate (Drâa palms, Agdz, Tinififft pass), 255 km.
+- **VIMPMATLS day 7** "330 h": 228 km routed, about 4 h 45.
+- **VOYAGEAUTOURDEMARRAKESCH** starts at day 2: add day 1 (arrival Marrakech, Les Jardins de la Médina or similar, no meals).
+- **LUXSRAK**: labelled 14 days, 7 in itinerary, $4,360: show 7 days, flag (likely a missing week).
+- **TDOUJDA**: departure Oujda (not Casablanca), ends Marrakech; its Fes guided visit matches no day.
+- **Treks** (TREKDRA, LESPORTESDUDSERTTAZARINE, TRAVERSAGHRO, VALLEROS, VALLBOUG, RANDOTHALA): `drive` holds walking hours → foot legs with `hours`, never road km; move altitude/gain/loss out of `lodging` into `altitude`. VALLBOUG is hub-and-spoke: overnight = the Aït Bouguemez guesthouse, day walks are loops; its day 2 overnight is not Marrakech. TREKDRA walks with a camel caravan → mode foot (camel style is for rides).
+- **Self-drive** (VIMPMATLS, TATATLNTC, GRTOURCAR): present honestly; remove "le bus nous emmène" / "accueil par notre guide" lines.
+- **Rail**: TRNDESERT (Rabat–Fes 231 km [was 260], Fes–Oujda 330 kept, Oujda–Bouarfa 305 km [was 270]), VGTRNMRC (Casablanca–Rabat, Rabat–Tangier by Al Boraq, Tangier–Fes 305 kept, Fes–Casablanca), TDOUJDA (Oujda–Bouarfa 305). **MOROCO20JRS has no rail leg**; remove its Rabat–Oujda train and German-speaking guide inclusions. Confirm the desert train runs (flag).
+- **Mixed languages**: ANREISE, MARRAKESCH ×5, TISCHKA PASSSTRASSE, "Paβ", "(Totenstadt)", "Vorsahara": all copy rewritten in English.
+- **Named hotels/camps** (25 across 12 tours) → "[name] or similar". **Private names removed**: Christine Ferrari (5 tours), "chez Benali" (VALLBOUG), "Chez Ichou" (SUDMAROC07TAGEN).
+- **Supplier terms**: remove "SUPRATEAM TRAVEL" assistance (TREKDRA, LESPORTES…), MOROCO20JRS T&C line; 23 entries list mandatory cancellation insurance → "Travel and cancellation insurance" under not included.
+- **Guides**: 23 entries promise French-speaking guides (VALLBOUG German, MOROCO20JRS both) → copy says English-speaking (flag for client).
+- **Inclusions with no matching day** (remove, flag): MOROCO20JRS cooking class, Anima garden, Essaouira wellness, Val d'Argan; TDOUJDA Fes visit; camel rides on VALLEROS, VALLBOUG, TRAVERSAGHRO; "luxury desert camp" on TREKDRA and LESPORTES…; VALLBOUG lists a mountain guide as *not* included (safety flag).
+- **Meals**: "Aucun repas" every day on VIMPMATLS, GRTOURCAR, TDOUJDA days 3–8, SFNARGN days 3–6 → show as listed, flag; arrival-day breakfasts (TRAVERSAGHRO, TREKDRA, TDOUJDA) move to day 2.
+- **Overnights**: MOROCO20JRS day 13 is M'Hamid (not Zagora); VALLEROS day 8 "MARRAKECH DEPART"; RAKSKRZAT day 6 and GRTOURCAR day 13 lodging blank (fill from the neighbouring night).
+- **Other**: VIMP8JR day 1 duplicated paragraph; exclusion lists contain titles/categories (SFNARGN, LXSATSKSBH, QDRAK) and "POURBOIRE" duplicates; khettaras "built by slaves", "Solidaire" tags and "Hollywood of Africa" are not used; TRNDESERT is a group product in the source (presented as private, flag); QDRAK $277 under the +$200 rule (source $73–$147, flag); Ouzoud/Ourika day-trip distances are one way ("each way").
+- **Desert pistes**: MERDSRT8J day 4 (≈230 km, source 397 fits no route) and day 5 (Chegaga → M'Hamid ≈55 km of piste, estimate), FNTSUDMRC day 3 piste: mode `track`, `estimate: true`.
+
+### Distances (routed with each day's own via-points; `scripts/map/cache/road-check.json`)
+103 road legs: 76 within 10% (source kept), 17 differ by more than 10%, 10 blanks filled. Corrected: TRNDESERT d6 391 (350) · RAKSKRZAT d4 44 (40) · MOROCO20JRS d8 204 (240) · LUXSRAK d4 41 (35), d5 169 (70) · GRTOURCAR d4 187 (150), d7 204 (240), d8 265 (365), d9 224 (200), d13 258 (300) · LXSATSKSBH d7 204 (240) · SUDMAROC07TAGEN d2 338 (300) · MERDSRT8J d4 ≈230 (397). Estimates to confirm (pick-up/camp points unnamed): TREKDRA d7 416 (351), LESPORTES… d2 360 (533), d7 359 (585). Source kept: LXSATSKSBH d14 48 km is to Agadir airport. Filled: MOROCO20JRS d7 191, MERDSRT8J d5 ≈55 piste, VALLEROS d2 314 / d7 311, VALLBOUG d2 251 / d7 251, SUDMAROC07TAGEN d4 397, VOYAGEAUTOUR… d4 41 / d5 187, TDOUJDA d3 218 return. Times: source time where its distance held; otherwise routed time rounded to 15 min, written "about".
+
+### Overlaps with the existing catalogue (differentiate in copy)
+RAKSUDMAROKKO3TAGEN ↔ 3 Days Desert Tour From Marrakech (sleeps in Tinghir, returns by Alnif) · MERZOUGAEN04JOURS ↔ 4 and 5 Days from Marrakech (two nights in the dunes) · SUDMAROC07TAGEN ↔ 5 and 6 Days from Marrakech (Telouet, Agdz return, Marrakech days) · MOROCO20JRS ↔ 15 Days Grand Tour and the Grand Traverse (adds Midelt, Zagora, M'Hamid, Safi, El Jadida) · GRTOURCAR ↔ 15 Days Grand Tour (self-drive) · RAK1001NIT ↔ Ourika day trip · LUXSRAK and VOYAGEAUTOURDEMARRAKESCH ↔ Agafay, Ouzoud, Ourika, Essaouira day trips · VIMP8JR ↔ VIMPMATLS (chauffeured vs self-drive). No overlap: rail journeys, TDOUJDA, the six walking tours, TATATLNTC, MERDSRT8J, SFNARGN, RANDOTHALA, QDRAK.
+
+### Photographs
+None of our own for Oujda, Bouarfa, Figuig, the desert train, the Anti-Atlas, Tata, Tafraoute, Sidi Ifni, Saghro, M'Goun, Aït Bouguemez, Agadir. Never borrow: show no photograph (the map panel and `Plate` already say so) and list what to shoot in the final report.
+
+## Defaults for the open questions (the user did not answer; report each)
+LUXSRAK shown as 7 days · English-speaking guides in copy · inclusions with no matching day removed · meals as listed (arrival-day breakfast moved to day 2) · miles first + km switch · TRNDESERT presented as private · QDRAK $277 · insurance "not included", never "mandatory".
+
+## Phase 5 checklist
+Lighthouse mobile 95/100/100/100 and LCP < 2 s (`scripts/audit/`); axe; reduced motion; 60 fps check; screenshots at 375/768/1440/1920 (`scripts/shots/lime.cjs`, run with `MSYS_NO_PATHCONV=1` in Git Bash, dev server on :3100); recordings of the key animations; review as the creative director, the skeptical traveller and the client; sitemap, JSON-LD, per-page OG; final report (before/after, scores, renamed tours with prices, every data fix and distance change, overlaps, improvisations, self-score).
