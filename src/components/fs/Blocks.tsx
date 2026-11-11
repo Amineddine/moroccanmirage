@@ -13,34 +13,8 @@ export function JsonLd({ data }: { data: unknown }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
 
-/* ── breadcrumbs, visible and in schema ───────────────────────────────── */
-export type Crumb = { name: string; href: string };
-
-export function Crumbs({ items, className = "" }: { items: Crumb[]; className?: string }) {
-  const all = [{ name: "Home", href: "/" }, ...items];
-  const ld = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: all.map((c, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: c.name,
-      item: `${SITE_URL}${c.href === "/" ? "" : c.href}`,
-    })),
-  };
-  return (
-    <nav aria-label="Breadcrumb" className={`crumbs ${className}`}>
-      <JsonLd data={ld} />
-      <ol>
-        {all.map((c, i) => (
-          <li key={c.href}>
-            {i === all.length - 1 ? <span aria-current="page">{c.name}</span> : <Link href={c.href}>{c.name}</Link>}
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
-}
+/* ── breadcrumbs, visible and in schema: the Lime ones (this file's own set its class on the nav, so the list showed numbers) ── */
+export { Crumbs, type Crumb } from "@/components/lime/Ui";
 
 /* ── facts on a board ─────────────────────────────────────────────────── */
 export type Fact = { k: string; v: ReactNode };

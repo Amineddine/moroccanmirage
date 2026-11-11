@@ -90,6 +90,7 @@ export function Hero({
   position = "50% 40%",
   below,
   overlay,
+  sky,
 }: {
   p: Photo;
   children: ReactNode;
@@ -101,11 +102,14 @@ export function Hero({
   below?: boolean;
   /** Drawn over the photograph, under the copy (the home page's map). */
   overlay?: ReactNode;
+  /** The photograph has a clear, light sky: the copy stays dark and needs no shade. */
+  sky?: boolean;
 }) {
   return (
-    <section className={`hero${short ? " hero--short" : ""}${quick ? " hero--quick" : ""}${below ? " hero--below" : ""}`}>
+    <section className={`hero${short ? " hero--short" : ""}${quick ? " hero--quick" : ""}${below ? " hero--below" : ""}${sky ? " hero--sky" : ""}`}>
       <div className="hero__ph">
         <Image src={p.src} alt={p.alt} fill priority sizes="100vw" style={{ objectPosition: position }} />
+        {!sky && !below && <div className="hero__scrim" aria-hidden="true" />}
         <div className="hero__shade" aria-hidden="true" />
         {overlay}
         {caption !== false && !below && <p className="hero__cap">{caption ?? p.caption}</p>}

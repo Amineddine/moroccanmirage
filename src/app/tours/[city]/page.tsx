@@ -9,6 +9,10 @@ import { AIRPORTS } from "@/data/plain";
 import { SITE_URL } from "@/data/site";
 import { catalog } from "@/lib/catalog";
 import { photo } from "@/lib/photos";
+import OverviewMap from "@/components/lime/OverviewMap";
+import outline from "@/generated/outline.json";
+
+const AIRPORT_XY = outline.airports as unknown as Record<string, [number, number]>;
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -89,6 +93,16 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           </ul>
         </div>
       </section>
+      {list.length > 0 && (
+        <section className="section section--light" aria-labelledby="citymap-h">
+          <div className="wrap">
+            <Head id="citymap-h" title={`Every journey from ${meta.name}, drawn`} lead={`The ${list.length} routes that start here, on one map; the others stay faint behind them.`} />
+            <div style={{ marginTop: "var(--s6)" }}>
+              <OverviewMap visible={list.map((e) => e.id)} pin={AIRPORT_XY[city]} />
+            </div>
+          </div>
+        </section>
+      )}
       <section className="section section--deep" aria-labelledby="other-h">
         <div className="wrap wrap--mid">
           <Head id="other-h" title="Starting somewhere else" />

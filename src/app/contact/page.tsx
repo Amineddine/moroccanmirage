@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import ContactForm from "@/components/fs/ContactForm";
+import { Hero } from "@/components/lime/Ui";
+import { photo } from "@/lib/photos";
 import Sign from "@/components/fs/Sign";
 import { Board, Crumbs, JsonLd } from "@/components/fs/Blocks";
 import { Btn, WhatsApp } from "@/components/fs/Btn";
@@ -32,9 +35,19 @@ export default function ContactPage() {
           mainEntity: { "@id": `${SITE_URL}/#agency` },
         }}
       />
-      <section className="field field--tight" aria-labelledby="c-h1" style={{ paddingTop: "clamp(20px, 3vw, 40px)" }}>
+      <Hero p={photo("/marrakech tour 2.jpg")!} short quick caption="Marrakech and the High Atlas, where we are based">
+        <p className="t-label" style={{ "--o": 0 } as CSSProperties}>
+          Get a price for your Morocco journey
+        </p>
+        <p className="t-hero" style={{ "--o": 1 } as CSSProperties}>
+          Written to you, from Marrakech
+        </p>
+      </Hero>
+      <section className="field field--tight" aria-labelledby="c-h1" style={{ paddingTop: "clamp(28px, 4vw, 56px)" }}>
         <div className="wrap">
-          <Crumbs items={[{ name: "Get my price", href: "/contact" }]} />
+          <div className="crumbs-left">
+            <Crumbs items={[{ name: "Get my price", href: "/contact" }]} />
+          </div>
           <div className="split" style={{ marginTop: "var(--sp-3)" }}>
             <div className="stack">
               <h1 id="c-h1">

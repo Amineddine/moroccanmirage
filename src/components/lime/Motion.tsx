@@ -1,51 +1,70 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { whatsapp } from "@/lib/contact";
 
 /**
- * Page changes cross through lime. Same-origin links are handed to the router
- * inside a View Transition; the transition finishes when the new path renders.
- * Without View Transitions (or with reduced motion) links behave as usual.
+ * Page changes cross through lime, without ever holding the navigation back.
+ * The link navigates at once (Next's own Link does the work); meanwhile a lime
+ * veil settles over the page and a gold hairline grows out from the centre,
+ * so a slow page shows that it is coming. When the new path renders, the veil
+ * lifts and the line completes.
+ *
+ * (An earlier version wrapped router.push in a View Transition. The browser
+ * pauses rendering while a transition captures, the navigation waited on it,
+ * and every click took the full 1.6 s timeout, so a first click looked dead.)
  */
 export function Transitions() {
-  const router = useRouter();
   const path = usePathname();
-  const pending = useRef<(() => void) | null>(null);
+  const first = useRef(true);
+  const [state, setState] = useState<"idle" | "leaving" | "arriving">("idle");
 
+  // The page has hydrated: the reveal script (lib/motion-script.ts) may start marking elements now.
   useEffect(() => {
-    pending.current?.();
-    pending.current = null;
+    (window as Window & { __mmHydrated?: () => void }).__mmHydrated?.();
+  }, []);
+
+  // A new path has rendered: lift the veil.
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    setState("arriving");
+    const t = window.setTimeout(() => setState("idle"), 900);
+    return () => window.clearTimeout(t);
   }, [path]);
 
+  // Any same-origin link to another page: start the veil (never preventing the click).
   useEffect(() => {
-    const doc = document as Document & { startViewTransition?: (cb: () => Promise<void>) => unknown };
-    if (!doc.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let safety = 0;
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.("a");
-      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+      if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
       const href = a.getAttribute("href");
       if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
       const url = new URL(a.href, location.href);
-      if (url.origin !== location.origin || url.pathname === location.pathname) return;
-      e.preventDefault();
-      doc.startViewTransition!(
-        () =>
-          new Promise<void>((resolve) => {
-            pending.current = resolve;
-            router.push(url.pathname + url.search + url.hash);
-            window.setTimeout(resolve, 1600);
-          })
-      );
+      if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search)) return;
+      setState("leaving");
+      window.clearTimeout(safety);
+      // If the page never changes (a failed fetch), the veil must not stay.
+      safety = window.setTimeout(() => setState((s) => (s === "leaving" ? "idle" : s)), 9000);
     };
-    document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
-  }, [router]);
+    document.addEventListener("click", onClick);
+    return () => {
+      document.removeEventListener("click", onClick);
+      window.clearTimeout(safety);
+    };
+  }, []);
 
-  return null;
+  return (
+    <div className={`pagex is-${state}`} aria-hidden="true">
+      <span className="pagex__line" />
+    </div>
+  );
 }
 
 /** On phones, the planner and WhatsApp stay one tap away once the opening view has passed. */

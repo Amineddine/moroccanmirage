@@ -12,7 +12,7 @@ type Data = { viewBox: [number, number, number, number]; layers: BaseLayers; lin
  * no longer match fade back and the ones that do are drawn again, together,
  * as one gesture.
  */
-export default function OverviewMap({ visible, height }: { visible?: string[]; height?: string }) {
+export default function OverviewMap({ visible, height, pin, label }: { visible?: string[]; height?: string; pin?: [number, number]; label?: string }) {
   const [data, setData] = useState<Data | null>(null);
   const [failed, setFailed] = useState(false);
   const [ref, near] = useInView<HTMLDivElement>("600px");
@@ -62,6 +62,18 @@ export default function OverviewMap({ visible, height }: { visible?: string[]; h
                 {t.name}
               </text>
             ))}
+            {pin && (
+              // Where the reader lands: a gold point with a slow ring, redrawn when it moves.
+              <g key={pin.join(",")} className="omap__pin" transform={`translate(${pin[0]} ${pin[1]})`}>
+                <circle className="omap__ring" r={40} />
+                <circle className="omap__dot" r={12} />
+                {label && (
+                  <text className="omap__pinlab" x={14} y={-12}>
+                    {label}
+                  </text>
+                )}
+              </g>
+            )}
           </svg>
         ) : (
           <p className="jmap__state">{failed ? "The map could not load. Every journey is listed below." : "Drawing the map"}</p>

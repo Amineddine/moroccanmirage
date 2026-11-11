@@ -72,15 +72,17 @@ export default function HeroMap() {
       <svg ref={svg} viewBox={data.viewBox.join(" ")} focusable="false">
         <path d={data.outline} className="hmap__land" />
         <path d={data.border} className="hmap__border" />
-        {data.lines.map((l, i) => (
-          <path
-            key={l.id}
-            d={l.d}
-            pathLength={1}
-            className={`hmap__line${hover?.id === l.id ? " is-on" : ""}`}
-            style={{ transitionDelay: drawn ? `${900 + Math.round((i / n) * 4200)}ms, 0ms` : "0ms" }}
-          />
-        ))}
+        {data.lines.map((l, i) => {
+          const delay = { transitionDelay: drawn ? `${900 + Math.round((i / n) * 4200)}ms, 0ms` : "0ms" };
+          const on = hover?.id === l.id ? " is-on" : "";
+          return (
+            <g key={l.id}>
+              {/* A faint dark halo keeps the light line visible on the pale sky as well as on the palms. */}
+              <path d={l.d} pathLength={1} className={`hmap__line hmap__halo${on}`} style={delay} />
+              <path d={l.d} pathLength={1} className={`hmap__line${on}`} style={delay} />
+            </g>
+          );
+        })}
         {data.labels.map((t) => (
           <g key={t.name} className="hmap__place">
             <circle cx={t.x} cy={t.y} r={2 * k} />

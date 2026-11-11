@@ -15,6 +15,10 @@ import { SITE_URL } from "@/data/site";
 import { plainName, imperial } from "@/data/plain";
 import { placePhoto, placePhotos } from "@/lib/photos";
 import { quoteHref } from "@/lib/contact";
+import OverviewMap from "@/components/lime/OverviewMap";
+import outline from "@/generated/outline.json";
+
+const PLACE_XY = outline.places as unknown as Record<string, [number, number]>;
 
 export function generateStaticParams() {
   return PLACES.map((p) => ({ id: p.id }));
@@ -118,6 +122,10 @@ export default async function PlacePage({ params }: { params: Promise<{ id: stri
           <div className="wrap">
             <div className="shead">
               <Sign id="trips-h" size="l" text={`${routes.length} of our trips go here.`} />
+            </div>
+            {/* Where it is, and every journey that passes through it, drawn on the engraved map. */}
+            <div style={{ margin: "0 0 var(--sp-5)" }}>
+              <OverviewMap visible={routes.map((r) => r.id)} pin={PLACE_XY[id]} />
             </div>
             <TripList rows={tripRows(routes)} />
           </div>

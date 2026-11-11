@@ -484,7 +484,7 @@ for (const t of trips) {
   const vb = [0, 0, base.frame.w, base.frame.h];
   const runsD = (runs, tol) => runs.map((xy) => simp(xy, tol)).filter((xy) => xy.length > 1);
   const lines = overviewLines.map((l) => { const rs = runsD(l.runs, 0.7); return { id: l.id, name: l.name, href: l.href, d: rs.map((xy) => dOf(xy)).join(''), len: r1(rs.reduce((a, xy) => a + lengthOf(xy), 0)) }; });
-  const LAB = [['tangier', 'end', -6, 2], ['rabat', 'end', -6, 4], ['casablanca', 'end', -6, 4], ['fes', 'start', 6, 4], ['oujda', 'end', -6, -4], ['marrakech', 'end', -6, 4], ['essaouira', 'end', -6, 4], ['agadir', 'end', -6, 4], ['ouarzazate', 'end', -6, 12], ['merzouga', 'start', 7, 4], ['figuig', 'end', -6, 12], ['zagora', 'start', 6, 10]];
+  const LAB = [['tangier', 'end', -6, 2], ['rabat', 'end', -6, 4], ['casablanca', 'end', -6, 4], ['fes', 'start', 6, 4], ['oujda', 'end', -6, -4], ['marrakech', 'end', -6, 4], ['essaouira', 'start', 7, 16], ['agadir', 'start', 7, 14], ['ouarzazate', 'end', -6, 12], ['merzouga', 'start', 7, 4], ['figuig', 'end', -6, 12], ['zagora', 'start', 6, 10]];
   const labels = LAB.map(([id, a, dx, dy]) => { const [x, y] = P(place(id).ll); return { name: place(id).name, x: r1(x + dx), y: r1(y + dy), a }; });
   const data = { viewBox: vb, layers: layersFor(vb, { reliefLevels: [1000, 1500, 2000, 2500, 3000, 3500] }), lines, labels };
   fs.writeFileSync(root('public', 'maps', 'overview.json'), JSON.stringify(data));
@@ -499,6 +499,20 @@ for (const t of trips) {
   const heroLines = overviewLines.map((l) => ({ id: l.id, name: l.name, href: l.href, days: l.days, d: runsD(l.runs, 1.1).map((xy) => dOf(xy)).join('') }));
   const heroLabels = ['tangier', 'fes', 'marrakech', 'merzouga', 'oujda'].map((id) => { const [x, y] = P(place(id).ll); return { name: place(id).name, x: r1(x), y: r1(y) }; });
   fs.writeFileSync(root('public', 'maps', 'hero.json'), JSON.stringify({ viewBox: hvb, outline, border, lines: heroLines, labels: heroLabels }));
+
+  // A small outline and the airports, bundled with the planner (its locators and the live map's pin).
+  const smallRuns = BASE.mar.flatMap((r) => clipLine([...r.pts, r.pts[0]], R)).filter((xy) => xy.length > 20).map((xy) => simp(xy, 2.6));
+  const small = smallRuns.map((xy) => dOf(xy)).join('');
+  const airports = Object.fromEntries(['marrakech', 'casablanca', 'tangier', 'fes', 'agadir', 'ouarzazate', 'oujda'].map((id) => { const [x, y] = P(place(id).ll); return [id, [r1(x), r1(y)]]; }));
+  let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+  for (const [x, y] of [...smallRuns.flat(), ...Object.values(airports)]) (a0 = Math.min(a0, x)), (a1 = Math.max(a1, x)), (b0 = Math.min(b0, y)), (b1 = Math.max(b1, y));
+  const ovb = [r1(a0 - 24), r1(b0 - 24), r1(a1 - a0 + 48), r1(b1 - b0 + 48)];
+  const places = Object.fromEntries(Object.keys(EX.coords).map((id) => { const [x, y] = P(place(id).ll); return [id, [r1(x), r1(y)]]; }));
+  fs.writeFileSync(root('src', 'generated', 'outline.json'), JSON.stringify({ viewBox: ovb, d: small, airports, places }) + '\n');
+
+  // Each journey's route, sketched small in the outline's frame, drawn over its card's photograph.
+  const sketches = Object.fromEntries(overviewLines.map((l) => [l.id, runsD(l.runs, 2.2).map((xy) => dOf(xy.map(([x, y]) => [Math.round(x), Math.round(y)]))).join('')]));
+  fs.writeFileSync(root('src', 'generated', 'sketches.json'), JSON.stringify(sketches) + '\n');
 }
 
 fs.writeFileSync(root('src', 'generated', 'route-stats.json'), JSON.stringify(stats, null, 1) + '\n');

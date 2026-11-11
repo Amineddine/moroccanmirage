@@ -6,6 +6,7 @@ import { leadPhoto, photo, type Photo } from "@/lib/photos";
 import { journeys, KIND_LABEL, type Kind } from "@/lib/journeys";
 import type { Price } from "@/lib/price";
 import type { RegionId } from "@/data/places";
+import sketches from "@/generated/sketches.json";
 
 /**
  * One list of everything bookable as a journey: the 22 city tours, the Grand
@@ -31,7 +32,11 @@ export type Entry = {
   tagline: string;
   /** Set departure dates (the Grand Traverse). */
   dated?: boolean;
+  /** The route, sketched in the outline's frame (src/generated/outline.json), drawn over the card. */
+  sketch?: string;
 };
+
+const SKETCH = sketches as Record<string, string>;
 
 let cache: Entry[] | null = null;
 
@@ -77,7 +82,7 @@ export function catalog(): Entry[] {
     photo: photo(j.photos.card ?? j.photos.hero) ?? null,
     tagline: j.tagline,
   }));
-  cache = [...tours, ...imported];
+  cache = [...tours, ...imported].map((e) => (SKETCH[e.id] ? { ...e, sketch: SKETCH[e.id] } : e));
   return cache;
 }
 
