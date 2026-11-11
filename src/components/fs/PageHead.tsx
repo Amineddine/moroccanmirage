@@ -1,19 +1,17 @@
-import type { ReactNode } from "react";
-import { Crumbs, type Crumb } from "./Blocks";
+import type { CSSProperties, ReactNode } from "react";
+import { Crumbs, type Crumb } from "@/components/lime/Ui";
 
 /**
- * Every inner page opens the same way: where you are, a sign for a title,
- * and the picture (or plate) straight after it — so on a phone there is
- * always a photograph or a painted sign above the fold, never only text.
+ * The opening of an inner page, in Lime: breadcrumbs, a quiet label, the
+ * title on the axis, then the photograph (or plate) and the page's own facts.
+ * Same props as before, so every page keeps its words.
  */
 export default function PageHead({
   crumbs,
   label,
   title,
-  size = "xl",
   lead,
   media,
-  wide,
   children,
 }: {
   crumbs: Crumb[];
@@ -26,25 +24,28 @@ export default function PageHead({
   children?: ReactNode;
 }) {
   return (
-    <header className={`phead${wide ? " phead--wide" : ""}`}>
-      <div className="wrap phead__in">
-        <Crumbs className="phead__crumbs" items={crumbs} />
-        <h1 className="phead__title">
-          {label && (
-            <span className="label" style={{ display: "block", marginBottom: 14 }}>
-              {label}
-            </span>
-          )}
-          <span className={`sign sign--${size} snap`} style={{ display: "block" }} data-shade={title}>
-            {title}
+    <header className="phead">
+      <div className="wrap axis phead__in">
+        <Crumbs items={crumbs} />
+        {label && (
+          <p className="t-label rv" style={{ "--d": "100ms" } as CSSProperties}>
+            {label}
+          </p>
+        )}
+        <h1 className="t-hero rv-lines" style={{ "--d": "200ms" } as CSSProperties}>
+          <span className="ln">
+            <span>{title}</span>
           </span>
         </h1>
-        {media && <div className="phead__media">{media}</div>}
-        <div className="phead__body">
-          {lead && <p className="lead">{lead}</p>}
-          {children}
-        </div>
+        <span className="rule rv-rule" aria-hidden="true" style={{ "--d": "700ms" } as CSSProperties} />
+        {lead && (
+          <div className="t-lead t-shade rv" style={{ "--d": "800ms", maxWidth: "36em" } as CSSProperties}>
+            {lead}
+          </div>
+        )}
       </div>
+      {media && <div className="wrap phead__media">{media}</div>}
+      {children && <div className="wrap wrap--mid axis phead__more">{children}</div>}
     </header>
   );
 }

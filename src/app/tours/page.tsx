@@ -1,61 +1,67 @@
 import type { Metadata } from "next";
-import PageHead from "@/components/fs/PageHead";
-import TourFilter, { type FilterRow } from "@/components/fs/TourFilter";
-import { PhotoBox } from "@/components/fs/Media";
-import { JsonLd } from "@/components/fs/Blocks";
-import { Btn, WhatsApp } from "@/components/fs/Btn";
-import { CITY_IDS, CITY_META, TOURS } from "@/data/tours";
+import TourFilter from "@/components/lime/TourFilter";
+import { Crumbs, Head, Hero, JsonLd } from "@/components/lime/Ui";
+import { CITY_IDS, CITY_META } from "@/data/tours";
 import { REGIONS, type RegionId } from "@/data/places";
 import { SITE_URL } from "@/data/site";
-import { allRoutes } from "@/lib/routes";
-import { tripRow } from "@/lib/rows";
+import { catalog, KINDS, LENGTHS } from "@/lib/catalog";
 import { photo } from "@/lib/photos";
+import type { CSSProperties } from "react";
 
-export const metadata: Metadata = {
-  title: "All 23 private Morocco tours",
-  description:
-    "Every private, chauffeured Morocco tour we run, from 3 to 15 days. Filter by trip length, the airport you fly into, or the part of the country you want to see.",
-  alternates: { canonical: "/tours" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const n = catalog().length;
+  return {
+    title: `All ${n} private journeys through Morocco`,
+    description: `Every private journey we run, from 3 to 20 days: with a driver-guide, by rail, on foot or self-drive. Filter by length, where you start, how you travel, or what you want to see.`,
+    alternates: { canonical: "/tours" },
+  };
+}
 
 export default function ToursPage() {
-  const routes = allRoutes();
-  const rows: FilterRow[] = routes.map((r) => ({ ...tripRow(r), city: r.city, regions: r.regions }));
-  const hero = photo("/AIT BEN HADDOU.jpg")!;
-  const abh = routes.filter((r) => r.stops.includes("ait-ben-haddou")).length;
-
+  const all = catalog();
+  const hero = photo("/photos/aitbenhaddou.jpg")!;
+  const used = new Set(all.map((e) => e.city));
   return (
     <>
       <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "ItemList",
-          name: "Moroccan Mirage private tours",
-          numberOfItems: routes.length,
-          itemListElement: routes.map((r, i) => ({ "@type": "ListItem", position: i + 1, name: r.title, url: `${SITE_URL}${r.href}` })),
+          name: "Moroccan Mirage private journeys",
+          numberOfItems: all.length,
+          itemListElement: all.map((e, i) => ({ "@type": "ListItem", position: i + 1, name: e.name, url: `${SITE_URL}${e.href}` })),
         }}
       />
-      <PageHead
-        crumbs={[{ name: "Tours", href: "/tours" }]}
-        label="All our private Morocco tours"
-        title={`${routes.length} ways across Morocco.`}
-        lead={`${TOURS.length + 1} private routes, 3 to 15 days, each driven start to finish by the same person. Filter by how long you have, where you fly in, or what you most want to see.`}
-        media={<PhotoBox p={hero} ratio="wide" priority sizes="(min-width: 960px) 56vw, 92vw" caption={`Aït Ben Haddou, on ${abh} of our routes`} />}
-      >
-        <div className="row">
-          <Btn href="/customize" kind="cobalt">
-            Draw my own route
-          </Btn>
-          <WhatsApp text="Hello, I'm comparing your Morocco tours and have a question." />
-        </div>
-      </PageHead>
-      <section className="field field--tight" aria-label="The trips" style={{ paddingTop: 0 }}>
+      <Hero p={hero} short quick>
+        <h1 className="t-hero" style={{ "--o": 0 } as CSSProperties}>
+          Journeys
+        </h1>
+        <p className="t-lead" style={{ "--o": 1 } as CSSProperties}>
+          {all.length} private journeys, from 3 days to 20, by road, by rail and on foot.
+        </p>
+      </Hero>
+      <section className="section section--tight" aria-label="All journeys">
         <div className="wrap">
+          <div className="axis" style={{ marginBottom: "var(--s5)" }}>
+            <Crumbs items={[{ name: "Journeys", href: "/tours" }]} />
+          </div>
           <TourFilter
-            rows={rows}
-            cities={CITY_IDS.map((c) => ({ id: c, label: CITY_META[c].name }))}
+            entries={all}
+            lengths={LENGTHS.map((l) => ({ ...l }))}
+            cities={CITY_IDS.filter((c) => used.has(c)).map((c) => ({ id: c, label: CITY_META[c].name }))}
             regions={(Object.keys(REGIONS) as RegionId[]).map((r) => ({ id: r, label: REGIONS[r].replace(/^The /, "") }))}
+            kinds={KINDS.filter((k) => all.some((e) => e.kind === k.id))}
           />
+        </div>
+      </section>
+      <section className="section section--deep" aria-labelledby="own-h">
+        <div className="wrap">
+          <Head id="own-h" title="Or draw your own" lead="Every journey is private, so any of them can change: more nights here, a day less there, a different airport." />
+          <p className="axis" style={{ marginTop: "var(--s5)" }}>
+            <a className="btn" href="/customize">
+              Plan a journey
+            </a>
+          </p>
         </div>
       </section>
     </>

@@ -414,16 +414,16 @@
   .form { display: flex; flex-direction: column; gap: 22px; text-align: left; }
   .form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 24px; }
   @media (max-width: 640px) { .form__grid { grid-template-columns: minmax(0, 1fr); } }
-  .field { display: flex; flex-direction: column; gap: 7px; font-size: var(--fs-small); letter-spacing: 0.02em; }
-  .field input, .field select, .field textarea {
+  .fld { display: flex; flex-direction: column; gap: 7px; font-size: var(--fs-small); letter-spacing: 0.02em; }
+  .fld input, .fld select, .fld textarea, .form label input, .form label textarea, .form label select {
     width: 100%; min-height: 50px; padding: 12px 14px; background: var(--lime-light);
     border: 1px solid var(--line-ui); border-radius: 0; font-size: 17px; letter-spacing: 0;
     transition: border-color var(--t-hover), background-color var(--t-hover);
   }
-  .field textarea { min-height: 128px; resize: vertical; line-height: 1.5; }
-  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--cedar); background: #fff; box-shadow: 0 0 0 1px var(--cedar); }
-  .field input:user-invalid, .field textarea:user-invalid { border-color: #8f3b2b; }
-  .field__hint { color: var(--shade); font-size: 13.5px; }
+  .fld textarea, .form label textarea { min-height: 128px; resize: vertical; line-height: 1.5; }
+  .fld input:focus, .fld select:focus, .fld textarea:focus, .form label input:focus, .form label textarea:focus { outline: none; border-color: var(--cedar); background: #fff; box-shadow: 0 0 0 1px var(--cedar); }
+  .fld input:user-invalid, .form label input:user-invalid { border-color: #8f3b2b; }
+  .fld__hint { color: var(--shade); font-size: 13.5px; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   .form__err { border-left: 2px solid #8f3b2b; padding: 10px 0 10px 16px; display: flex; flex-direction: column; gap: 6px; }
   .form__note { font-size: 13.5px; color: var(--shade); }
@@ -496,18 +496,18 @@
      hairlines draw outward from the axis. Only with JavaScript present (the
      class on <html> is set before first paint), so nothing waits on a script. */
   html.js .rv { opacity: 0; }
-  html.js .rv.is-in { animation: fadein var(--t-slow) var(--ease-light) both; animation-delay: var(--d, 0ms); }
+  html.js .rv[data-in] { animation: fadein var(--t-slow) var(--ease-light) both; animation-delay: var(--d, 0ms); }
   html.js .rv-lines .ln { display: block; overflow: hidden; padding-bottom: 0.08em; }
   html.js .rv-lines .ln > span { display: block; opacity: 0; transform: translateY(0.6em); }
-  html.js .rv-lines.is-in .ln > span { animation: rise 1500ms var(--ease-light) both; animation-delay: calc(var(--d, 0ms) + var(--l, 0) * 140ms); }
+  html.js .rv-lines[data-in] .ln > span { animation: rise 1500ms var(--ease-light) both; animation-delay: calc(var(--d, 0ms) + var(--l, 0) * 140ms); }
   html.js .rv-ph::after { content: ""; position: absolute; inset: 0; background: var(--cedar); opacity: 0.62; pointer-events: none; }
   html.js .rv-ph img { transform: scale(1.06); }
-  html.js .rv-ph.is-in::after { animation: unshade 2600ms var(--ease-expose) both; animation-delay: var(--d, 0ms); }
-  html.js .rv-ph.is-in img { animation: settle 3600ms var(--ease-light) both; animation-delay: var(--d, 0ms); }
+  html.js .rv-ph[data-in]::after { animation: unshade 2600ms var(--ease-expose) both; animation-delay: var(--d, 0ms); }
+  html.js .rv-ph[data-in] img { animation: settle 3600ms var(--ease-light) both; animation-delay: var(--d, 0ms); }
   html.js .rv-rule { transform: scaleX(0); }
-  html.js .rv-rule.is-in { animation: draw 1600ms var(--ease-nib) both; animation-delay: var(--d, 0ms); }
+  html.js .rv-rule[data-in] { animation: draw 1600ms var(--ease-nib) both; animation-delay: var(--d, 0ms); }
   html.js .rv-fall { transform: scaleY(0); }
-  html.js .rv-fall.is-in { animation: fall 1500ms var(--ease-nib) both; animation-delay: var(--d, 0ms); }
+  html.js .rv-fall[data-in] { animation: fall 1500ms var(--ease-nib) both; animation-delay: var(--d, 0ms); }
 
   /* Gentle depth: a very slow drift on large photographs as the page scrolls
      (a few percent, on the compositor; browsers without scroll timelines stay still). */

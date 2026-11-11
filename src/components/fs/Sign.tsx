@@ -1,20 +1,14 @@
 import type { ReactNode } from "react";
 
-type Size = "xl" | "l" | "m" | "s" | "long";
+type Size = "xl" | "l" | "m" | "s";
 
-/**
- * The sign: one giant word (or a few), Big Shoulders 900 in capitals, with a
- * hard drop shade that follows the sun. `text` must be the visible words — it
- * is copied into the shade layer, which is hidden from assistive tech.
- */
+/** A section title in Lime: Ysabeau set light, arriving through a fine mask. */
 export default function Sign({
   as: Tag = "h2",
   size = "l",
   text,
   className = "",
   id,
-  snap = true,
-  children,
 }: {
   as?: "h1" | "h2" | "h3" | "p" | "span";
   size?: Size;
@@ -24,9 +18,12 @@ export default function Sign({
   snap?: boolean;
   children?: ReactNode;
 }) {
+  const cls = size === "xl" || size === "l" ? "t-title" : "t-sub";
   return (
-    <Tag id={id} className={`sign sign--${size}${snap ? " snap" : ""}${className ? ` ${className}` : ""}`} data-shade={text}>
-      {children ?? text}
+    <Tag id={id} className={`${cls} rv-lines ${className}`}>
+      <span className="ln">
+        <span>{text}</span>
+      </span>
     </Tag>
   );
 }

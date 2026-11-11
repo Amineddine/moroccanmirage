@@ -10,7 +10,7 @@ if(!('IntersectionObserver' in window))return;
 d.classList.add('js');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var sel='.rv,.rv-lines,.rv-ph,.rv-rule,.rv-fall';
-var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){var e=es[i];if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}},{rootMargin:'0px 0px -6% 0px',threshold:0.08});
+var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){var e=es[i];if(e.isIntersecting){e.target.setAttribute('data-in','');io.unobserve(e.target)}}},{rootMargin:'0px 0px -6% 0px',threshold:0.08});
 var q=0;function scan(){q=0;var n=document.querySelectorAll(sel);for(var i=0;i<n.length;i++){var el=n[i];if(!el.__rv){el.__rv=1;io.observe(el)}}}
 function later(){if(!q){q=1;requestAnimationFrame(scan)}}
 if(document.readyState!=='loading')scan();else document.addEventListener('DOMContentLoaded',scan);

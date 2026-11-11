@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./pages.css";
 import { display, text } from "./fonts";
 import { SITE_URL, BRAND } from "@/data/site";
 import Nav from "@/components/lime/Nav";

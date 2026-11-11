@@ -1,23 +1,22 @@
 import { ogCard, OG_SIZE, OG_TYPE } from "@/og/card";
-import { leadPhoto } from "@/lib/photos";
-import { routeById, routeSummary } from "@/lib/routes";
-import { TOURS } from "@/data/tours";
-import { tripName } from "@/data/names";
+import { tripFor, tripParams } from "@/lib/trip";
+import { fromPrice } from "@/lib/price";
+
 export const size = OG_SIZE;
 export const contentType = OG_TYPE;
-export const alt = "A private Moroccan Mirage tour, day by day";
+export const alt = "A private Moroccan Mirage journey, day by day";
 
 export function generateStaticParams() {
-  return TOURS.map((t) => ({ city: t.city, tourId: t.id }));
+  return tripParams();
 }
 
 export default async function Image({ params }: { params: Promise<{ city: string; tourId: string }> | { city: string; tourId: string } }) {
-  const { tourId } = await params;
-  const r = routeById(tourId)!;
+  const { city, tourId } = await params;
+  const t = tripFor(city, tourId)!;
   return ogCard({
-    label: `${r.days}-day private tour from ${r.cityName}`,
-    title: tripName(r.id, r.title),
-    kicker: routeSummary(r.stops),
-    photo: leadPhoto(r.stops, r.id),
+    label: `${t.days} days, ${t.kindLabel.toLowerCase()}`,
+    title: t.name,
+    kicker: t.price ? fromPrice(t.price) : `${t.start === t.end ? `From ${t.start}` : `${t.start} to ${t.end}`}`,
+    photo: t.hero,
   });
 }
