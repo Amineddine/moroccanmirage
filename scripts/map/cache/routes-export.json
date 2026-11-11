@@ -1,0 +1,805 @@
+{
+ "routes": [
+  {
+   "id": "grand-traverse",
+   "days": 12,
+   "stops": [
+    "casablanca",
+    "rabat",
+    "chefchaouen",
+    "volubilis",
+    "fes",
+    "azrou-cedars",
+    "ziz",
+    "erg-chebbi",
+    "todra",
+    "dades",
+    "skoura",
+    "ouarzazate",
+    "ait-ben-haddou",
+    "tichka",
+    "marrakech",
+    "essaouira",
+    "casablanca"
+   ],
+   "dayEnds": [
+    1,
+    2,
+    4,
+    4,
+    6,
+    7,
+    10,
+    14,
+    14,
+    15,
+    16,
+    16
+   ],
+   "city": "grand"
+  },
+  {
+   "id": "marrakech-3-days-desert",
+   "days": 3,
+   "stops": [
+    "marrakech",
+    "tichka",
+    "ait-ben-haddou",
+    "skoura",
+    "dades",
+    "todra",
+    "erg-chebbi",
+    "ouarzazate",
+    "tichka",
+    "marrakech"
+   ],
+   "dayEnds": [
+    4,
+    6,
+    9
+   ],
+   "city": "marrakech"
+  },
+  {
+   "id": "marrakech-3-days-fes",
+   "days": 3,
+   "stops": [
+    "marrakech",
+    "tichka",
+    "ait-ben-haddou",
+    "skoura",
+    "dades",
+    "todra",
+    "erg-chebbi",
+    "ziz",
+    "azrou-cedars",
+    "fes"
+   ],
+   "dayEnds": [
+    4,
+    6,
+    9
+   ],
+   "city": "marrakech"
+  },
+  {
+   "id": "marrakech-4-days",
+   "days": 4,
+   "stops": [
+    "marrakech",
+    "tichka",
+    "ait-ben-haddou",
+    "ouarzazate",
+    "skoura",
+    "dades",
+    "todra",
+    "erg-chebbi",
+    "tichka",
+    "marrakech"
+   ],
+   "dayEnds": [
+    3,
+    5,
+    7,
+    9
+   ],
+   "city": "marrakech"
+  },
+  {
+   "id": "marrakech-5-days",
+   "days": 5,
+   "stops": [
+    "marrakech",
+    "tichka",
+    "ait-ben-haddou",
+    "ouarzazate",
+    "skoura",
+    "dades",
+    "todra",
+    "erg-chebbi",
+    "ouarzazate",
+    "marrakech"
+   ],
+   "dayEnds": [
+    3,
+    5,
+    7,
+    7,
+    9
+   ],
+   "city": "marrakech"
+  },
+  {
+   "id": "marrakech-6-days",
+   "days": 6,
+   "stops": [
+    "marrakech",
+    "tichka",
+    "ait-ben-haddou",
+    "ouarzazate",
+    "skoura",
+    "dades",
+    "todra",
+    "erg-chebbi",
+    "ziz",
+    "azrou-cedars",
+    "fes",
+    "azrou-cedars",
+    "marrakech"
+   ],
+   "dayEnds": [
+    3,
+    5,
+    7,
+    10,
+    10,
+    12
+   ],
+   "city": "marrakech"
+  },
+  {
+   "id": "marrakech-8-days",
+   "days": 8,
+   "stops": [
+    "marrakech",
+    "tichka",
+    "ait-ben-haddou",
+    "skoura",
+    "dades",
+    "todra",
+    "erg-chebbi",
+    "ziz",
+    "azrou-cedars",
+    "fes",
+    "chefchaouen",
+    "rabat",
+    "casablanca"
+   ],
+   "dayEnds": [
+    0,
+    0,
+    4,
+    6,
+    9,
+    9,
+    10,
+    12
+   ],
+   "city": "marrakech"
+  },
+  {
+   "id": "marrakech-10-days",
+   "days": 10,
+   "stops": [
+    "marrakech",
+    "tichka",
+    "ait-ben-haddou",
+    "ouarzazate",
+    "skoura",
+    "dades",
+    "todra",
+    "erg-chebbi",
+    "ziz",
+    "azrou-cedars",
+    "fes",
+    "chefchaouen",
+    "rabat",
+    "marrakech"
+   ],
+   "dayEnds": [
+    0,
+    0,
+    2,
+    5,
+    7,
+    10,
+    10,
+    11,
+    12,
+    13
+   ],
+   "city": "marrakech"
+  },
+  {
+   "id": "casablanca-15-days",
+   "days": 15,
+   "stops": [
+    "casablanca",
+    "rabat",
+    "chefchaouen",
+    "fes",
+    "azrou-cedars",
+    "ziz",
+    "erg-chebbi",
+    "todra",
+    "dades",
+    "skoura",
+    "ouarzazate",
+    "ait-ben-haddou",
+    "tichka",
+    "marrakech",
+    "essaouira",
+    "casablanca"
+   ],
+   "dayEnds": [
+    0,
+    1,
+    2,
+    2,
+    3,
+    3,
+    6,
+    6,
+    8,
+    10,
+    13,
+    13,
+    14,
+    14,
+    15
+   ],
+   "city": "casablanca"
+  },
+  {
+   "id": "casablanca-6-days",
+   "days": 6,
+   "stops": [
+    "casablanca",
+    "rabat",
+    "volubilis",
+    "fes",
+    "azrou-cedars",
+    "ziz",
+    "erg-chebbi",
+    "todra",
+    "dades",
+    "skoura",
+    "ait-ben-haddou",
+    "tichka",
+    "marrakech"
+   ],
+   "dayEnds": [
+    0,
+    3,
+    3,
+    6,
+    8,
+    12
+   ],
+   "city": "casablanca"
+  },
+  {
+   "id": "casablanca-8-days",
+   "days": 8,
+   "stops": [
+    "casablanca",
+    "rabat",
+    "chefchaouen",
+    "fes",
+    "azrou-cedars",
+    "ziz",
+    "erg-chebbi",
+    "todra",
+    "dades",
+    "skoura",
+    "ait-ben-haddou",
+    "tichka",
+    "marrakech"
+   ],
+   "dayEnds": [
+    0,
+    2,
+    3,
+    3,
+    6,
+    8,
+    12,
+    12
+   ],
+   "city": "casablanca"
+  },
+  {
+   "id": "casablanca-10-days",
+   "days": 10,
+   "stops": [
+    "casablanca",
+    "rabat",
+    "chefchaouen",
+    "fes",
+    "azrou-cedars",
+    "ziz",
+    "erg-chebbi",
+    "todra",
+    "dades",
+    "skoura",
+    "ait-ben-haddou",
+    "tichka",
+    "marrakech"
+   ],
+   "dayEnds": [
+    0,
+    1,
+    2,
+    3,
+    3,
+    6,
+    6,
+    8,
+    12,
+    12
+   ],
+   "city": "casablanca"
+  },
+  {
+   "id": "casablanca-12-days",
+   "days": 12,
+   "stops": [
+    "casablanca",
+    "rabat",
+    "chefchaouen",
+    "fes",
+    "azrou-cedars",
+    "ziz",
+    "erg-chebbi",
+    "todra",
+    "dades",
+    "skoura",
+    "ait-ben-haddou",
+    "tichka",
+    "marrakech",
+    "essaouira",
+    "marrakech"
+   ],
+   "dayEnds": [
+    0,
+    1,
+    2,
+    3,
+    3,
+    6,
+    6,
+    8,
+    12,
+    12,
+    13,
+    14
+   ],
+   "city": "casablanca"
+  },
+  {
+   "id": "tangier-8-days",
+   "days": 8,
+   "stops": [
+    "tangier",
+    "chefchaouen",
+    "fes",
+    "azrou-cedars",
+    "ziz",
+    "erg-chebbi",
+    "todra",
+    "dades",
+    "skoura",
+    "ait-ben-haddou",
+    "tichka",
+    "marrakech"
+   ],
+   "dayEnds": [
+    0,
+    1,
+    2,
+    2,
+    5,
+    7,
+    11,
+    11
+   ],
+   "city": "tangier"
+  },
+  {
+   "id": "tangier-10-days",
+   "days": 10,
+   "stops": [
+    "tangier",
+    "chefchaouen",
+    "fes",
+    "azrou-cedars",
+    "ziz",
+    "erg-chebbi",
+    "todra",
+    "dades",
+    "skoura",
+    "ait-ben-haddou",
+    "tichka",
+    "marrakech"
+   ],
+   "dayEnds": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    5,
+    5,
+    7,
+    11,
+    11
+   ],
+   "city": "tangier"
+  },
+  {
+   "id": "tangier-14-days",
+   "days": 14,
+   "stops": [
+    "tangier",
+    "chefchaouen",
+    "fes",
+    "azrou-cedars",
+    "ziz",
+    "erg-chebbi",
+    "todra",
+    "dades",
+    "skoura",
+    "ouarzazate",
+    "ait-ben-haddou",
+    "tichka",
+    "marrakech",
+    "essaouira",
+    "casablanca"
+   ],
+   "dayEnds": [
+    0,
+    0,
+    1,
+    2,
+    2,
+    5,
+    5,
+    7,
+    9,
+    12,
+    12,
+    13,
+    13,
+    14
+   ],
+   "city": "tangier"
+  },
+  {
+   "id": "tangier-12-days",
+   "days": 12,
+   "stops": [
+    "tangier",
+    "chefchaouen",
+    "fes",
+    "azrou-cedars",
+    "ziz",
+    "erg-chebbi",
+    "todra",
+    "dades",
+    "skoura",
+    "ait-ben-haddou",
+    "tichka",
+    "marrakech",
+    "casablanca",
+    "rabat",
+    "tangier"
+   ],
+   "dayEnds": [
+    0,
+    1,
+    2,
+    2,
+    5,
+    5,
+    7,
+    11,
+    11,
+    12,
+    13,
+    14
+   ],
+   "city": "tangier"
+  },
+  {
+   "id": "fes-4-days-desert",
+   "days": 4,
+   "stops": [
+    "fes",
+    "azrou-cedars",
+    "ziz",
+    "erg-chebbi",
+    "ziz",
+    "azrou-cedars",
+    "fes"
+   ],
+   "dayEnds": [
+    3,
+    3,
+    4,
+    6
+   ],
+   "city": "fes"
+  },
+  {
+   "id": "fes-10-days",
+   "days": 10,
+   "stops": [
+    "fes",
+    "chefchaouen",
+    "rabat",
+    "casablanca",
+    "marrakech",
+    "tichka",
+    "ait-ben-haddou",
+    "skoura",
+    "dades",
+    "todra",
+    "erg-chebbi",
+    "ziz",
+    "azrou-cedars",
+    "fes"
+   ],
+   "dayEnds": [
+    0,
+    1,
+    2,
+    4,
+    4,
+    8,
+    10,
+    10,
+    11,
+    13
+   ],
+   "city": "fes"
+  },
+  {
+   "id": "fes-6-days",
+   "days": 6,
+   "stops": [
+    "fes",
+    "azrou-cedars",
+    "ziz",
+    "erg-chebbi",
+    "todra",
+    "dades",
+    "skoura",
+    "ouarzazate",
+    "ait-ben-haddou",
+    "tichka",
+    "marrakech"
+   ],
+   "dayEnds": [
+    0,
+    0,
+    3,
+    5,
+    7,
+    10
+   ],
+   "city": "fes"
+  },
+  {
+   "id": "fes-3-days-merzouga",
+   "days": 3,
+   "stops": [
+    "fes",
+    "azrou-cedars",
+    "ziz",
+    "erg-chebbi",
+    "ziz",
+    "fes"
+   ],
+   "dayEnds": [
+    3,
+    3,
+    5
+   ],
+   "city": "fes"
+  },
+  {
+   "id": "fes-3-days-desert",
+   "days": 3,
+   "stops": [
+    "fes",
+    "azrou-cedars",
+    "ziz",
+    "erg-chebbi",
+    "todra",
+    "dades",
+    "skoura",
+    "ait-ben-haddou",
+    "tichka",
+    "marrakech"
+   ],
+   "dayEnds": [
+    3,
+    5,
+    9
+   ],
+   "city": "fes"
+  },
+  {
+   "id": "fes-4-days-marrakech",
+   "days": 4,
+   "stops": [
+    "fes",
+    "azrou-cedars",
+    "ziz",
+    "erg-chebbi",
+    "todra",
+    "dades",
+    "skoura",
+    "ait-ben-haddou",
+    "tichka",
+    "marrakech"
+   ],
+   "dayEnds": [
+    3,
+    3,
+    5,
+    9
+   ],
+   "city": "fes"
+  }
+ ],
+ "coords": {
+  "erg-chebbi": [
+   31.1,
+   -4.01
+  ],
+  "todra": [
+   31.59,
+   -5.59
+  ],
+  "dades": [
+   31.45,
+   -5.95
+  ],
+  "ziz": [
+   32.05,
+   -4.4
+  ],
+  "tichka": [
+   31.28,
+   -7.38
+  ],
+  "ait-ben-haddou": [
+   31.05,
+   -7.13
+  ],
+  "ouarzazate": [
+   30.92,
+   -6.89
+  ],
+  "skoura": [
+   31.13,
+   -6.35
+  ],
+  "azrou-cedars": [
+   33.43,
+   -5.22
+  ],
+  "imlil": [
+   31.14,
+   -7.92
+  ],
+  "marrakech": [
+   31.63,
+   -7.99
+  ],
+  "fes": [
+   34.03,
+   -5
+  ],
+  "rabat": [
+   34.02,
+   -6.84
+  ],
+  "volubilis": [
+   34.07,
+   -5.55
+  ],
+  "casablanca": [
+   33.57,
+   -7.59
+  ],
+  "essaouira": [
+   31.51,
+   -9.77
+  ],
+  "chefchaouen": [
+   35.17,
+   -5.27
+  ],
+  "tangier": [
+   35.76,
+   -5.83
+  ],
+  "ourika": [
+   31.3,
+   -7.75
+  ],
+  "agafay": [
+   31.43,
+   -8.2
+  ],
+  "ouzoud": [
+   32.02,
+   -6.72
+  ]
+ },
+ "names": {
+  "erg-chebbi": "Erg Chebbi",
+  "todra": "Todra Gorge",
+  "dades": "Dades Valley",
+  "ziz": "Ziz Valley",
+  "tichka": "Tizi n'Tichka",
+  "ait-ben-haddou": "Aït Ben Haddou",
+  "ouarzazate": "Ouarzazate",
+  "skoura": "Skoura & the Valley of Roses",
+  "azrou-cedars": "Azrou Cedar Forest",
+  "imlil": "Imlil",
+  "marrakech": "Marrakech",
+  "fes": "Fes",
+  "rabat": "Rabat",
+  "volubilis": "Volubilis & Meknes",
+  "casablanca": "Casablanca",
+  "essaouira": "Essaouira",
+  "chefchaouen": "Chefchaouen",
+  "tangier": "Tangier",
+  "ourika": "Ourika Valley",
+  "agafay": "Agafay",
+  "ouzoud": "Ouzoud Falls"
+ },
+ "excursions": [
+  {
+   "id": "imlil",
+   "title": "1 Day Trip from Marrakech to Imlil"
+  },
+  {
+   "id": "ourika",
+   "title": "1 Day trip to Ourika"
+  },
+  {
+   "id": "agafay",
+   "title": "1 Day trip from Marrakech to Agafay desert"
+  },
+  {
+   "id": "chefchaouen",
+   "title": "1 Day Trip To Chefchaouen"
+  },
+  {
+   "id": "essaouira",
+   "title": "1 Day Trip To Essaouira"
+  },
+  {
+   "id": "ait-ben-haddou",
+   "title": "1 Day Trip To Ait Ben Haddou"
+  },
+  {
+   "id": "ouzoud",
+   "title": "1 Day trip Marrakech to Ouzoud Waterfalls"
+  }
+ ]
+}

@@ -92,7 +92,7 @@ export function fromTour(t: Tour): TripView {
     cityName: city.name,
     days: t.days,
     nights: t.nights,
-    start: `${AIRPORTS[t.city].name} airport`,
+    start: city.name,
     end: routeSummary(r.stops).split(" → ").pop() ?? city.name,
     tagline: t.tagline,
     intro: [imperial(t.summary)],
