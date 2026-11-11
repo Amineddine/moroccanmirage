@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { BaseMap, fmtAlt, fmtDist, KM_TO_MI, M_TO_FT, useInView, useStrokeScale, useUnits, type BaseLayers } from "@/components/lime/mapkit";
@@ -9,7 +10,7 @@ type MLeg = { day: number; mode: string; d: string; len: number; km?: number; wa
 type MStop = {
   id: string; name: string; x: number; y: number; kind: "overnight" | "via" | "pass" | "visit";
   days: number[]; label: [number, number]; note?: string; nights?: number; meals?: string; lodging?: string;
-  photo?: { src: string; alt: string; cap: string };
+  photo?: { src: string; alt: string; cap: string; w: number; h: number };
 };
 type MData = {
   viewBox: [number, number, number, number]; layers: BaseLayers; legs: MLeg[]; stops: MStop[];
@@ -68,6 +69,13 @@ export default function JourneyMap({ id, chapter }: { id: string; chapter: strin
     const root = document.getElementById(chapter);
     root?.querySelectorAll<HTMLElement>("[data-day]").forEach((el) => el.classList.toggle("is-here", +el.dataset.day! === day));
   }, [day, chapter]);
+
+  // A single day (a day trip) has nothing to follow: it draws as soon as the map arrives.
+  useEffect(() => {
+    if (!data) return;
+    const items = document.getElementById(chapter)?.querySelectorAll<HTMLElement>("[data-day]") ?? [];
+    if (items.length === 1) setDay(+items[0].dataset.day!);
+  }, [data, chapter]);
 
   // Distance so far: road and rail only. Walking is counted in hours, never added to road distance.
   const sofar = (d: number) => (data ? data.legs.filter((l) => l.day <= d && !l.walk).reduce((a, l) => a + (l.km ?? 0), 0) : 0);
@@ -192,7 +200,7 @@ export default function JourneyMap({ id, chapter }: { id: string; chapter: strin
                       type="button"
                       className={`pin${kind ? ` pin--${kind}` : ""}${here === s.id ? " is-here" : ""}`}
                       style={{ left: `${x}%`, top: `${y}%` }}
-                      aria-label={`${s.name}${s.note ? `, ${s.note}` : ""}, day${s.days.length > 1 ? "s" : ""} ${s.days.join(" and ")}`}
+                      aria-label={`${s.name}${s.note ? `, ${s.note}` : ""}, ${dayWords(s.days)}`}
                       onClick={(e) => ((lastBtn.current = e.currentTarget), setOpen(s))}
                     />
                     <span
@@ -225,7 +233,7 @@ export default function JourneyMap({ id, chapter }: { id: string; chapter: strin
             .filter((s) => s.kind !== "via")
             .map((s) => (
               <li key={s.id}>
-                {s.name}, day {s.days.join(" and ")}
+                {s.name}, {dayWords(s.days)}
                 {s.note ? `, ${s.note}` : ""}
               </li>
             ))}
@@ -235,6 +243,9 @@ export default function JourneyMap({ id, chapter }: { id: string; chapter: strin
     </div>
   );
 }
+
+/** "day 3", "days 6 and 7", "days 6, 7 and 8" */
+const dayWords = (d: number[]) => (d.length === 1 ? `day ${d[0]}` : `days ${d.slice(0, -1).join(", ")} and ${d[d.length - 1]}`);
 
 function Panel({ s, onClose }: { s: MStop | null; onClose: () => void }) {
   const close = useRef<HTMLButtonElement>(null);
@@ -254,7 +265,7 @@ function Panel({ s, onClose }: { s: MStop | null; onClose: () => void }) {
           </button>
           <h3>{s.name}</h3>
           <p className="mpanel__sub">
-            {s.note ?? (s.nights ? `${s.nights} night${s.nights > 1 ? "s" : ""}` : "Departure")}, day{s.days.length > 1 ? "s" : ""} {s.days.join(" and ")}
+            {s.note ?? (s.nights ? `${s.nights} night${s.nights > 1 ? "s" : ""}` : "Departure")}, {dayWords(s.days)}
           </p>
           {(s.meals || s.lodging) && (
             <dl className="day__facts" style={{ marginTop: 0 }}>
@@ -275,8 +286,7 @@ function Panel({ s, onClose }: { s: MStop | null; onClose: () => void }) {
           <div className="mpanel__media">
             {s.photo ? (
               <figure>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={s.photo.src} alt={s.photo.alt} loading="lazy" width={900} height={600} style={{ width: "100%", height: "auto" }} />
+                <Image src={s.photo.src} alt={s.photo.alt} width={s.photo.w} height={s.photo.h} sizes="320px" />
                 <figcaption>{s.photo.cap}</figcaption>
               </figure>
             ) : (
@@ -296,17 +306,22 @@ function Profile({ p, units }: { p: NonNullable<MData["profile"]>; units: "mi" |
   const top = Math.max(2500, Math.ceil(Math.max(...p.points.map((x) => x[1])) / 500) * 500);
   const X = (k: number) => l + (k / maxKm) * (W - l - r), Y = (m: number) => t + (1 - m / top) * (H - t - b);
   const line = p.points.map((x) => `${X(x[0]).toFixed(1)} ${Y(x[1]).toFixed(1)}`).join("L");
-  const step = maxKm > 250 ? 100 : 50;
-  const ticks = Array.from({ length: Math.floor(maxKm / step) + 1 }, (_, i) => i * step);
+  // Round figures in the reader's own units: 50 mi or 100 km steps; 2,000 ft or 1,000 m.
+  const mi = units === "mi";
+  const span = mi ? maxKm * KM_TO_MI : maxKm;
+  const step = span > 160 ? (mi ? 50 : 100) : span > 60 ? (mi ? 25 : 50) : mi ? 5 : 10;
+  const ticks = Array.from({ length: Math.floor(span / step) + 1 }, (_, i) => i * step);
+  const alts = (mi ? [0, 2000, 4000, 6000, 8000, 10000, 12000].map((ft) => [ft / M_TO_FT, ft]) : [0, 1000, 2000, 3000, 4000].map((m) => [m, m])).filter(([m]) => m <= top);
   const peak = p.points.reduce((a, x) => (x[1] > a[1] ? x : a));
+  const last = p.marks.length - 1;
   return (
     <figure aria-label={`Elevation along the road: highest point about ${fmtAlt(peak[1], units)}`}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-hidden="true">
-        {[0, 1000, 2000, 3000].filter((m) => m <= top).map((m) => (
-          <g key={m}>
+        {alts.map(([m, v]) => (
+          <g key={v}>
             <line x1={l} x2={W - r} y1={Y(m)} y2={Y(m)} stroke="var(--hair)" />
             <text x={l - 6} y={Y(m) + 4} textAnchor="end">
-              {units === "mi" ? `${(Math.round((m * M_TO_FT) / 100) * 100).toLocaleString("en-US")} ft` : `${m.toLocaleString("en-US")} m`}
+              {`${v.toLocaleString("en-US")} ${mi ? "ft" : "m"}`}
             </text>
           </g>
         ))}
@@ -314,19 +329,24 @@ function Profile({ p, units }: { p: NonNullable<MData["profile"]>; units: "mi" |
         <path d={`M${line}`} fill="none" stroke="var(--cedar)" strokeWidth={1.3} />
         {p.marks.map(([name, km, alt], i) => {
           const x = X(km), pass = alt !== undefined;
+          // The first and last names sit inside the chart, so they never meet the axis labels.
+          const anchor = pass ? "end" : i === 0 ? "start" : i === last ? "end" : i % 2 ? "start" : "end";
+          const dx = pass ? -5 : i === 0 ? 4 : i === last ? -4 : i % 2 ? 4 : -4;
           return (
             <g key={name}>
-              <line x1={x} x2={x} y1={Y(pass ? alt! : 0)} y2={Y(0)} stroke={pass ? "var(--gold)" : "var(--shade)"} strokeWidth={pass ? 1.2 : 0.6} strokeDasharray={pass ? undefined : "2 2"} />
-              <text x={x + (pass ? -5 : i % 2 ? 4 : -4)} y={pass ? Y(alt!) - 6 : Y(0) - 6} textAnchor={pass || i % 2 === 0 ? "end" : "start"}>
+              {i > 0 && i < last && (
+                <line x1={x} x2={x} y1={Y(pass ? alt! : 0)} y2={Y(0)} stroke={pass ? "var(--gold)" : "var(--shade)"} strokeWidth={pass ? 1.2 : 0.6} strokeDasharray={pass ? undefined : "2 2"} />
+              )}
+              <text x={x + dx} y={pass ? Y(alt!) - 6 : Y(0) - 6} textAnchor={anchor}>
                 {name}
                 {pass ? `, ${fmtAlt(alt!, units)}` : ""}
               </text>
             </g>
           );
         })}
-        {ticks.map((k) => (
-          <text key={k} x={X(k)} y={H - 6} textAnchor={k ? "middle" : "start"}>
-            {units === "mi" ? `${Math.round(k * KM_TO_MI)} mi` : `${k} km`}
+        {ticks.map((v, i) => (
+          <text key={v} x={X(mi ? v / KM_TO_MI : v)} y={H - 6} textAnchor={i ? "middle" : "start"}>
+            {`${v} ${mi ? "mi" : "km"}`}
           </text>
         ))}
       </svg>

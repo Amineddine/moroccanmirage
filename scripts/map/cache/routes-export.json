@@ -2,7 +2,10 @@
  "routes": [
   {
    "id": "grand-traverse",
+   "name": "The Grand Traverse",
+   "href": "/tours/the-grand-traverse",
    "days": 12,
+   "nights": 11,
    "stops": [
     "casablanca",
     "rabat",
@@ -36,11 +39,28 @@
     16,
     16
    ],
-   "city": "grand"
+   "city": "grand",
+   "drives": [
+    "approx. 55 mi / ~1h",
+    "approx. 125 mi / ~4h",
+    "approx. 125 mi / ~4h plus sightseeing",
+    "minimal (on foot within the medina)",
+    "approx. 230 mi / ~6.5–7h incl. breaks (a long, spectacular day)",
+    "approx. 35 mi / ~1h, then camel trek",
+    "approx. 225 mi / ~6.5h with stops",
+    "approx. 125 mi / ~4.5–5h with stops",
+    "minimal (city touring)",
+    "approx. 120 mi / ~3h",
+    "approx. 215 mi / ~5h",
+    "to airport per flight time"
+   ]
   },
   {
    "id": "marrakech-3-days-desert",
+   "name": "To the dunes and back",
+   "href": "/tours/marrakech/marrakech-3-days-desert",
    "days": 3,
+   "nights": 2,
    "stops": [
     "marrakech",
     "tichka",
@@ -58,11 +78,19 @@
     6,
     9
    ],
-   "city": "marrakech"
+   "city": "marrakech",
+   "drives": [
+    "approx. 320 km / ~6.5h with stops",
+    "approx. 260 km / ~4.5h with stops",
+    "approx. 560 km / ~9h with stops"
+   ]
   },
   {
    "id": "marrakech-3-days-fes",
+   "name": "Across the desert to Fes",
+   "href": "/tours/marrakech/marrakech-3-days-fes",
    "days": 3,
+   "nights": 2,
    "stops": [
     "marrakech",
     "tichka",
@@ -80,11 +108,19 @@
     6,
     9
    ],
-   "city": "marrakech"
+   "city": "marrakech",
+   "drives": [
+    "approx. 320 km / ~6.5h with stops",
+    "approx. 260 km / ~4.5h with stops",
+    "approx. 460 km / ~7.5h with stops"
+   ]
   },
   {
    "id": "marrakech-4-days",
+   "name": "The dunes and the Draa",
+   "href": "/tours/marrakech/marrakech-4-days",
    "days": 4,
+   "nights": 3,
    "stops": [
     "marrakech",
     "tichka",
@@ -103,11 +139,20 @@
     7,
     9
    ],
-   "city": "marrakech"
+   "city": "marrakech",
+   "drives": [
+    "approx. 200 km / ~4.5h with stops",
+    "approx. 130 km / ~2.5h with stops",
+    "approx. 260 km / ~4.5h with stops",
+    "approx. 560 km / ~9h with stops"
+   ]
   },
   {
    "id": "marrakech-5-days",
+   "name": "Into the deep desert",
+   "href": "/tours/marrakech/marrakech-5-days",
    "days": 5,
+   "nights": 4,
    "stops": [
     "marrakech",
     "tichka",
@@ -127,11 +172,21 @@
     7,
     9
    ],
-   "city": "marrakech"
+   "city": "marrakech",
+   "drives": [
+    "approx. 200 km / ~4.5h with stops",
+    "approx. 130 km / ~2.5h with stops",
+    "approx. 260 km / ~4.5h with stops",
+    "4×4 circuit around the erg",
+    "approx. 560 km / ~9h with stops"
+   ]
   },
   {
    "id": "marrakech-6-days",
+   "name": "The Sahara and Fes",
+   "href": "/tours/marrakech/marrakech-6-days",
    "days": 6,
+   "nights": 5,
    "stops": [
     "marrakech",
     "tichka",
@@ -155,11 +210,22 @@
     10,
     12
    ],
-   "city": "marrakech"
+   "city": "marrakech",
+   "drives": [
+    "approx. 200 km / ~4.5h with stops",
+    "approx. 130 km / ~2.5h with stops",
+    "approx. 260 km / ~4.5h with stops",
+    "approx. 460 km / ~7.5h with stops",
+    "on foot within the medina",
+    "approx. 480 km / ~7h"
+   ]
   },
   {
    "id": "marrakech-8-days",
+   "name": "By the dunes to Casablanca",
+   "href": "/tours/marrakech/marrakech-8-days",
    "days": 8,
+   "nights": 7,
    "stops": [
     "marrakech",
     "tichka",
@@ -185,11 +251,24 @@
     10,
     12
    ],
-   "city": "marrakech"
+   "city": "marrakech",
+   "drives": [
+    "airport welcome & transfer",
+    "on foot — city touring",
+    "approx. 320 km / ~6.5h with stops",
+    "approx. 260 km / ~4.5h with stops",
+    "approx. 460 km / ~7.5h with stops",
+    "on foot within the medina",
+    "approx. 200 km / ~4h",
+    "approx. 330 km / ~5h with stops"
+   ]
   },
   {
    "id": "marrakech-10-days",
+   "name": "The great loop",
+   "href": "/tours/marrakech/marrakech-10-days",
    "days": 10,
+   "nights": 9,
    "stops": [
     "marrakech",
     "tichka",
@@ -218,11 +297,26 @@
     12,
     13
    ],
-   "city": "marrakech"
+   "city": "marrakech",
+   "drives": [
+    "airport welcome & transfer",
+    "on foot — city touring",
+    "approx. 200 km / ~4.5h with stops",
+    "approx. 130 km / ~2.5h with stops",
+    "approx. 260 km / ~4.5h with stops",
+    "approx. 460 km / ~7.5h with stops",
+    "on foot within the medina",
+    "approx. 200 km / ~4h",
+    "approx. 250 km / ~4.5h",
+    "approx. 330 km / ~4.5h"
+   ]
   },
   {
    "id": "casablanca-15-days",
+   "name": "The whole country",
+   "href": "/tours/casablanca/casablanca-15-days",
    "days": 15,
+   "nights": 14,
    "stops": [
     "casablanca",
     "rabat",
@@ -258,11 +352,31 @@
     14,
     15
    ],
-   "city": "casablanca"
+   "city": "casablanca",
+   "drives": [
+    "airport welcome & transfer",
+    "approx. 90 km / ~1.5h",
+    "approx. 250 km / ~4.5h",
+    "on foot — a full day in the blue medina",
+    "approx. 250 km / ~4.5h with stops",
+    "on foot within the medina",
+    "approx. 460 km / ~7.5h with stops",
+    "4×4 circuit around the erg",
+    "approx. 260 km / ~4.5h with stops",
+    "approx. 130 km / ~2.5h with stops",
+    "approx. 200 km / ~4.5h with stops",
+    "on foot — city touring",
+    "approx. 190 km / ~3h",
+    "on foot within the medina",
+    "approx. 350 km / ~5h with stops"
+   ]
   },
   {
    "id": "casablanca-6-days",
+   "name": "Fes, the Sahara, Marrakech",
+   "href": "/tours/casablanca/casablanca-6-days",
    "days": 6,
+   "nights": 5,
    "stops": [
     "casablanca",
     "rabat",
@@ -286,11 +400,22 @@
     8,
     12
    ],
-   "city": "casablanca"
+   "city": "casablanca",
+   "drives": [
+    "airport welcome & transfer",
+    "approx. 250 km / ~4.5h with stops",
+    "on foot within the medina",
+    "approx. 460 km / ~7.5h with stops",
+    "approx. 260 km / ~4.5h with stops",
+    "approx. 330 km / ~6.5h with stops"
+   ]
   },
   {
    "id": "casablanca-8-days",
+   "name": "The blue town and the dunes",
+   "href": "/tours/casablanca/casablanca-8-days",
    "days": 8,
+   "nights": 7,
    "stops": [
     "casablanca",
     "rabat",
@@ -316,11 +441,24 @@
     12,
     12
    ],
-   "city": "casablanca"
+   "city": "casablanca",
+   "drives": [
+    "airport welcome & transfer",
+    "approx. 330 km / ~5.5h with stops",
+    "approx. 200 km / ~4h",
+    "on foot within the medina",
+    "approx. 460 km / ~7.5h with stops",
+    "approx. 260 km / ~4.5h with stops",
+    "approx. 330 km / ~6.5h with stops",
+    "morning touring, then departure transfer"
+   ]
   },
   {
    "id": "casablanca-10-days",
+   "name": "Two nights in the Sahara",
+   "href": "/tours/casablanca/casablanca-10-days",
    "days": 10,
+   "nights": 9,
    "stops": [
     "casablanca",
     "rabat",
@@ -348,11 +486,26 @@
     12,
     12
    ],
-   "city": "casablanca"
+   "city": "casablanca",
+   "drives": [
+    "airport welcome & transfer",
+    "approx. 90 km / ~1.5h",
+    "approx. 250 km / ~4.5h",
+    "approx. 200 km / ~4h",
+    "on foot within the medina",
+    "approx. 460 km / ~7.5h with stops",
+    "4×4 circuit around the erg",
+    "approx. 260 km / ~4.5h with stops",
+    "approx. 330 km / ~6.5h with stops",
+    "morning touring, then departure transfer"
+   ]
   },
   {
    "id": "casablanca-12-days",
+   "name": "The Sahara and the Atlantic",
+   "href": "/tours/casablanca/casablanca-12-days",
    "days": 12,
+   "nights": 11,
    "stops": [
     "casablanca",
     "rabat",
@@ -384,11 +537,28 @@
     13,
     14
    ],
-   "city": "casablanca"
+   "city": "casablanca",
+   "drives": [
+    "airport welcome & transfer",
+    "approx. 90 km / ~1.5h",
+    "approx. 250 km / ~4.5h",
+    "approx. 200 km / ~4h with stops",
+    "on foot within the medina",
+    "approx. 460 km / ~7.5h with stops",
+    "4×4 circuit around the erg",
+    "approx. 260 km / ~4.5h with stops",
+    "approx. 330 km / ~6.5h with stops",
+    "on foot — city touring",
+    "approx. 190 km / ~3h",
+    "approx. 190 km / ~3h"
+   ]
   },
   {
    "id": "tangier-8-days",
+   "name": "Down the country to Marrakech",
+   "href": "/tours/tangier/tangier-8-days",
    "days": 8,
+   "nights": 7,
    "stops": [
     "tangier",
     "chefchaouen",
@@ -413,11 +583,24 @@
     11,
     11
    ],
-   "city": "tangier"
+   "city": "tangier",
+   "drives": [
+    "port / airport welcome & transfer",
+    "approx. 115 km / ~2.5h",
+    "approx. 200 km / ~4h with stops",
+    "on foot within the medina",
+    "approx. 460 km / ~7.5h with stops",
+    "approx. 260 km / ~4.5h with stops",
+    "approx. 330 km / ~6.5h with stops",
+    "morning touring, then departure transfer"
+   ]
   },
   {
    "id": "tangier-10-days",
+   "name": "A day in blue, a day in the dunes",
+   "href": "/tours/tangier/tangier-10-days",
    "days": 10,
+   "nights": 9,
    "stops": [
     "tangier",
     "chefchaouen",
@@ -444,11 +627,26 @@
     11,
     11
    ],
-   "city": "tangier"
+   "city": "tangier",
+   "drives": [
+    "port / airport welcome & transfer",
+    "approx. 115 km / ~2.5h",
+    "on foot — a full day in the blue medina",
+    "approx. 250 km / ~4.5h with stops",
+    "on foot within the medina",
+    "approx. 460 km / ~7.5h with stops",
+    "4×4 circuit around the erg",
+    "approx. 260 km / ~4.5h with stops",
+    "approx. 330 km / ~6.5h with stops",
+    "morning touring, then departure transfer"
+   ]
   },
   {
    "id": "tangier-14-days",
+   "name": "End to end, by the sea",
+   "href": "/tours/tangier/tangier-14-days",
    "days": 14,
+   "nights": 13,
    "stops": [
     "tangier",
     "chefchaouen",
@@ -482,11 +680,30 @@
     13,
     14
    ],
-   "city": "tangier"
+   "city": "tangier",
+   "drives": [
+    "port / airport welcome & transfer",
+    "approx. 30 km coastal circuit",
+    "approx. 115 km / ~2.5h",
+    "approx. 200 km / ~4h with stops",
+    "on foot within the medina",
+    "approx. 460 km / ~7.5h with stops",
+    "4×4 circuit around the erg",
+    "approx. 260 km / ~4.5h with stops",
+    "approx. 130 km / ~2.5h with stops",
+    "approx. 200 km / ~4.5h with stops",
+    "on foot — city touring",
+    "approx. 190 km / ~3h",
+    "on foot within the medina",
+    "approx. 350 km / ~5h with stops"
+   ]
   },
   {
    "id": "tangier-12-days",
+   "name": "Round the country and home",
+   "href": "/tours/tangier/tangier-12-days",
    "days": 12,
+   "nights": 11,
    "stops": [
     "tangier",
     "chefchaouen",
@@ -518,11 +735,28 @@
     13,
     14
    ],
-   "city": "tangier"
+   "city": "tangier",
+   "drives": [
+    "port / airport welcome & transfer",
+    "approx. 115 km / ~2.5h",
+    "approx. 200 km / ~4h with stops",
+    "on foot within the medina",
+    "approx. 460 km / ~7.5h with stops",
+    "4×4 circuit around the erg",
+    "approx. 260 km / ~4.5h with stops",
+    "approx. 330 km / ~6.5h with stops",
+    "on foot — city touring",
+    "approx. 240 km / ~3h",
+    "approx. 300 km / ~4.5h with stops",
+    "approx. 45 km / ~1h"
+   ]
   },
   {
    "id": "fes-4-days-desert",
+   "name": "To the dunes and Midelt",
+   "href": "/tours/fes/fes-4-days-desert",
    "days": 4,
+   "nights": 3,
    "stops": [
     "fes",
     "azrou-cedars",
@@ -538,11 +772,20 @@
     4,
     6
    ],
-   "city": "fes"
+   "city": "fes",
+   "drives": [
+    "approx. 460 km / ~7.5h with stops",
+    "4×4 circuit around the erg",
+    "approx. 265 km / ~4h with stops",
+    "approx. 210 km / ~3.5h"
+   ]
   },
   {
    "id": "fes-10-days",
+   "name": "The great southern loop",
+   "href": "/tours/fes/fes-10-days",
    "days": 10,
+   "nights": 9,
    "stops": [
     "fes",
     "chefchaouen",
@@ -571,11 +814,26 @@
     11,
     13
    ],
-   "city": "fes"
+   "city": "fes",
+   "drives": [
+    "airport welcome & transfer",
+    "approx. 200 km / ~4h",
+    "approx. 250 km / ~4.5h",
+    "approx. 330 km / ~4.5h",
+    "on foot — city touring",
+    "approx. 320 km / ~6.5h with stops",
+    "approx. 260 km / ~4.5h with stops",
+    "4×4 circuit around the erg",
+    "approx. 265 km / ~4h with stops",
+    "approx. 210 km / ~3.5h"
+   ]
   },
   {
    "id": "fes-6-days",
+   "name": "The dunes and the kasbahs",
+   "href": "/tours/fes/fes-6-days",
    "days": 6,
+   "nights": 5,
    "stops": [
     "fes",
     "azrou-cedars",
@@ -597,11 +855,22 @@
     7,
     10
    ],
-   "city": "fes"
+   "city": "fes",
+   "drives": [
+    "airport welcome & transfer",
+    "on foot within the medina",
+    "approx. 460 km / ~7.5h with stops",
+    "approx. 260 km / ~4.5h with stops",
+    "approx. 130 km / ~2.5h with stops",
+    "approx. 200 km / ~4.5h with stops"
+   ]
   },
   {
    "id": "fes-3-days-merzouga",
+   "name": "Erg Chebbi and back",
+   "href": "/tours/fes/fes-3-days-merzouga",
    "days": 3,
+   "nights": 2,
    "stops": [
     "fes",
     "azrou-cedars",
@@ -615,11 +884,19 @@
     3,
     5
    ],
-   "city": "fes"
+   "city": "fes",
+   "drives": [
+    "approx. 460 km / ~7.5h with stops",
+    "4×4 circuit around the erg",
+    "approx. 460 km / ~7.5h with stops"
+   ]
   },
   {
    "id": "fes-3-days-desert",
+   "name": "Through the desert to Marrakech",
+   "href": "/tours/fes/fes-3-days-desert",
    "days": 3,
+   "nights": 2,
    "stops": [
     "fes",
     "azrou-cedars",
@@ -637,11 +914,19 @@
     5,
     9
    ],
-   "city": "fes"
+   "city": "fes",
+   "drives": [
+    "approx. 460 km / ~7.5h with stops",
+    "approx. 260 km / ~4.5h with stops",
+    "approx. 330 km / ~6.5h with stops"
+   ]
   },
   {
    "id": "fes-4-days-marrakech",
+   "name": "To Marrakech, with a desert day",
+   "href": "/tours/fes/fes-4-days-marrakech",
    "days": 4,
+   "nights": 3,
    "stops": [
     "fes",
     "azrou-cedars",
@@ -660,7 +945,13 @@
     5,
     9
    ],
-   "city": "fes"
+   "city": "fes",
+   "drives": [
+    "approx. 460 km / ~7.5h with stops",
+    "4×4 circuit around the erg",
+    "approx. 260 km / ~4.5h with stops",
+    "approx. 330 km / ~6.5h with stops"
+   ]
   }
  ],
  "coords": {
@@ -772,34 +1063,352 @@
   "agafay": "Agafay",
   "ouzoud": "Ouzoud Falls"
  },
+ "photos": {
+  "erg-chebbi": [
+   {
+    "src": "/photos/b-31.jpg",
+    "alt": "A camel caravan crossing orange dunes under a pale sky",
+    "cap": "Into the dunes by camel",
+    "w": 2400,
+    "h": 1489
+   },
+   {
+    "src": "/photos/dji-091.jpg",
+    "alt": "A long camel caravan crossing the dunes, seen from the air",
+    "cap": "A caravan from the air",
+    "w": 2400,
+    "h": 1348
+   },
+   {
+    "src": "/photos/desert-camp-from-above-beautiful.jpg",
+    "alt": "A desert camp lit up at night among the dunes, seen from above",
+    "cap": "The camp at night",
+    "w": 2400,
+    "h": 1312
+   }
+  ],
+  "todra": [
+   {
+    "src": "/photos/img-1888.jpg",
+    "alt": "The road running between the sheer red walls of the Todra Gorge",
+    "cap": "The Todra Gorge",
+    "w": 2400,
+    "h": 1601
+   }
+  ],
+  "dades": [
+   {
+    "src": "/photos/gargantas-del-todra-y-valle-dades.jpg",
+    "alt": "The road climbing the Dades Gorge in tight hairpin bends between red cliffs",
+    "cap": "The hairpins of the Dades Gorge",
+    "w": 1376,
+    "h": 600
+   }
+  ],
+  "ziz": [
+   {
+    "src": "/photos/rissani-3.jpg",
+    "alt": "Donkey carts and cyclists on a street in Rissani",
+    "cap": "Rissani",
+    "w": 2400,
+    "h": 1553
+   },
+   {
+    "src": "/photos/rissani-57.jpg",
+    "alt": "Goats and traders at the livestock market in Rissani",
+    "cap": "The livestock market, Rissani",
+    "w": 2400,
+    "h": 1364
+   },
+   {
+    "src": "/photos/rissani-41.jpg",
+    "alt": "A covered souk lane in Rissani",
+    "cap": "The souk, Rissani",
+    "w": 1655,
+    "h": 2400
+   }
+  ],
+  "tichka": [
+   {
+    "src": "/photos/img-2791.jpg",
+    "alt": "The road switching back and forth across bare High Atlas slopes",
+    "cap": "The road over the Tizi n'Tichka",
+    "w": 2400,
+    "h": 1336
+   },
+   {
+    "src": "/photos/img-2843.jpg",
+    "alt": "A roadside mineral shop, Kasbah Minéraux, on a rocky mountainside",
+    "cap": "A mineral shop on the mountain road",
+    "w": 2400,
+    "h": 1624
+   }
+  ],
+  "ait-ben-haddou": [
+   {
+    "src": "/AIT BEN HADDOU.jpg",
+    "alt": "The earthen ksar of Aït Ben Haddou climbing its hillside above green fields",
+    "cap": "Aït Ben Haddou",
+    "w": 1200,
+    "h": 800
+   },
+   {
+    "src": "/photos/aitbenhaddou.jpg",
+    "alt": "The rooftops and towers of Aït Ben Haddou above the riverbed",
+    "cap": "Aït Ben Haddou",
+    "w": 2400,
+    "h": 1601
+   },
+   {
+    "src": "/photos/aitbenahddou-kasbah.jpg",
+    "alt": "The ksar of Aït Ben Haddou on its hill, seen from the footbridge",
+    "cap": "Aït Ben Haddou from the bridge",
+    "w": 1931,
+    "h": 2400
+   }
+  ],
+  "skoura": [
+   {
+    "src": "/photos/skoura-and-valley-of-roses.jpg",
+    "alt": "A field of pink roses in bloom at sunset",
+    "cap": "Roses in bloom",
+    "w": 940,
+    "h": 788
+   }
+  ],
+  "imlil": [
+   {
+    "src": "/IMLIL.jpg",
+    "alt": "The village of Imlil on a green hillside in the High Atlas",
+    "cap": "Imlil, High Atlas",
+    "w": 1585,
+    "h": 792
+   }
+  ],
+  "marrakech": [
+   {
+    "src": "/TOURS FROM MARRAKECH.jpg",
+    "alt": "The Koutoubia minaret against a blue sky, Marrakech",
+    "cap": "The Koutoubia, Marrakech",
+    "w": 2304,
+    "h": 3072
+   },
+   {
+    "src": "/marrakech tour 2.jpg",
+    "alt": "The rooftops of Marrakech with the snow-capped High Atlas behind",
+    "cap": "Marrakech and the High Atlas",
+    "w": 1140,
+    "h": 740
+   },
+   {
+    "src": "/marrakech tour 3.jpg",
+    "alt": "Jemaa el-Fnaa square at sunset, with palms and the Koutoubia beyond",
+    "cap": "Jemaa el-Fnaa at sunset",
+    "w": 1200,
+    "h": 800
+   }
+  ],
+  "fes": [
+   {
+    "src": "/fes tour 6.jpg",
+    "alt": "The brass doors of the Royal Palace in Fes, a woman in a blue robe walking past",
+    "cap": "The Royal Palace doors, Fes",
+    "w": 2000,
+    "h": 1125
+   },
+   {
+    "src": "/fes tour 2.jpg",
+    "alt": "The Chouara tannery in Fes seen from above, its stone vats full of dye",
+    "cap": "The Chouara tannery, Fes",
+    "w": 1500,
+    "h": 1000
+   },
+   {
+    "src": "/fes tour 3.jpg",
+    "alt": "The old city of Fes spread across its valley, seen from the hills",
+    "cap": "Fes el-Bali from the hills",
+    "w": 1800,
+    "h": 1196
+   }
+  ],
+  "rabat": [
+   {
+    "src": "/photos/7r505509.jpg",
+    "alt": "The Mausoleum of Mohammed V beyond the columns of the Hassan Tower esplanade, Rabat",
+    "cap": "The Mausoleum of Mohammed V, Rabat",
+    "w": 2400,
+    "h": 1324
+   },
+   {
+    "src": "/photos/7r505712.jpg",
+    "alt": "The Mohammed VI Tower above the Bou Regreg river",
+    "cap": "The Bou Regreg, Rabat",
+    "w": 2400,
+    "h": 1529
+   },
+   {
+    "src": "/photos/royal-theatre-in-rabat.jpg",
+    "alt": "The curving white Grand Theatre of Rabat",
+    "cap": "The Grand Theatre, Rabat",
+    "w": 2400,
+    "h": 1472
+   }
+  ],
+  "casablanca": [
+   {
+    "src": "/TOURS FROM CASABLANCA.avif",
+    "alt": "The Hassan II Mosque on the Atlantic shore above Casablanca",
+    "cap": "The Hassan II Mosque, Casablanca",
+    "w": 1440,
+    "h": 1080
+   },
+   {
+    "src": "/casablanca tour 1.avif",
+    "alt": "Casablanca at dusk, the minaret of the Hassan II Mosque on the horizon",
+    "cap": "Casablanca at dusk",
+    "w": 3072,
+    "h": 2008
+   },
+   {
+    "src": "/casablanca tour 3.jpg",
+    "alt": "Casablanca's port and corniche lit at night",
+    "cap": "Casablanca at night",
+    "w": 1000,
+    "h": 533
+   }
+  ],
+  "essaouira": [
+   {
+    "src": "/ESSAOUIRA.jpg",
+    "alt": "The sea walls and white houses of Essaouira above the Atlantic",
+    "cap": "Essaouira",
+    "w": 1000,
+    "h": 600
+   },
+   {
+    "src": "/photos/essaouira-2.jpg",
+    "alt": "The stone sea fort of Essaouira above the harbour",
+    "cap": "Essaouira's sea fort",
+    "w": 2400,
+    "h": 1614
+   },
+   {
+    "src": "/photos/essaouira-1.jpg",
+    "alt": "A white and blue street in Essaouira",
+    "cap": "Essaouira",
+    "w": 2400,
+    "h": 1659
+   }
+  ],
+  "chefchaouen": [
+   {
+    "src": "/CHEFCHAOUEN.avif",
+    "alt": "The blue-painted town of Chefchaouen on its hillside at dusk",
+    "cap": "Chefchaouen",
+    "w": 1280,
+    "h": 853
+   },
+   {
+    "src": "/photos/chefchaouen-1.jpg",
+    "alt": "Chefchaouen's blue town spread below green mountains",
+    "cap": "Chefchaouen",
+    "w": 2400,
+    "h": 1350
+   },
+   {
+    "src": "/photos/chefchaouen-6.jpg",
+    "alt": "A blue-washed lane and doorways in Chefchaouen",
+    "cap": "A lane in Chefchaouen",
+    "w": 2400,
+    "h": 1601
+   }
+  ],
+  "tangier": [
+   {
+    "src": "/tangier tour 2.jpg",
+    "alt": "Tangier's old town and kasbah above the bay",
+    "cap": "Tangier over the bay",
+    "w": 2560,
+    "h": 1442
+   },
+   {
+    "src": "/tangier tour 4.jpg",
+    "alt": "Tangier seen from the sea at dusk",
+    "cap": "Tangier from the sea",
+    "w": 1200,
+    "h": 680
+   },
+   {
+    "src": "/tangier tour 3.jpg",
+    "alt": "Whitewashed houses along the old walls of Tangier",
+    "cap": "The old walls of Tangier",
+    "w": 1366,
+    "h": 768
+   }
+  ],
+  "ourika": [
+   {
+    "src": "/OURIKA.avif",
+    "alt": "Riverside café cushions and rugs along the Ourika river",
+    "cap": "The Ourika Valley",
+    "w": 1937,
+    "h": 1300
+   }
+  ],
+  "agafay": [
+   {
+    "src": "/AGAFAY.jpeg",
+    "alt": "The stony Agafay desert below the High Atlas",
+    "cap": "The Agafay desert",
+    "w": 1920,
+    "h": 952
+   }
+  ],
+  "ouzoud": [
+   {
+    "src": "/OUZOUD.jpg",
+    "alt": "The Ouzoud waterfalls dropping through a red gorge into a green pool",
+    "cap": "Ouzoud Falls",
+    "w": 1250,
+    "h": 740
+   }
+  ]
+ },
  "excursions": [
   {
    "id": "imlil",
-   "title": "1 Day Trip from Marrakech to Imlil"
+   "title": "1 Day Trip from Marrakech to Imlil",
+   "location": "Imlil, High Atlas"
   },
   {
    "id": "ourika",
-   "title": "1 Day trip to Ourika"
+   "title": "1 Day trip to Ourika",
+   "location": "Ourika Valley"
   },
   {
    "id": "agafay",
-   "title": "1 Day trip from Marrakech to Agafay desert"
+   "title": "1 Day trip from Marrakech to Agafay desert",
+   "location": "Agafay Desert"
   },
   {
    "id": "chefchaouen",
-   "title": "1 Day Trip To Chefchaouen"
+   "title": "1 Day Trip To Chefchaouen",
+   "location": "Chefchaouen"
   },
   {
    "id": "essaouira",
-   "title": "1 Day Trip To Essaouira"
+   "title": "1 Day Trip To Essaouira",
+   "location": "Essaouira Coast"
   },
   {
    "id": "ait-ben-haddou",
-   "title": "1 Day Trip To Ait Ben Haddou"
+   "title": "1 Day Trip To Ait Ben Haddou",
+   "location": "Ait Ben Haddou"
   },
   {
    "id": "ouzoud",
-   "title": "1 Day trip Marrakech to Ouzoud Waterfalls"
+   "title": "1 Day trip Marrakech to Ouzoud Waterfalls",
+   "location": "Ouzoud Falls"
   }
  ]
 }

@@ -11,6 +11,12 @@ import { SITE_URL } from "@/data/site";
 import { imperial } from "@/data/plain";
 import { photo, placePhotos } from "@/lib/photos";
 import { quoteHref } from "@/lib/contact";
+import JourneyMap from "@/components/lime/JourneyMap";
+import { LegLine } from "@/components/lime/Legs";
+import type { LegView } from "@/lib/trip";
+import stats from "@/generated/route-stats.json";
+
+const ROAD = stats as unknown as Record<string, { days: Record<string, LegView[]>; from?: string }>;
 
 export function generateStaticParams() {
   return EXCURSIONS.map((e) => ({ id: e.id }));
@@ -32,6 +38,7 @@ export default async function ExcursionPage({ params }: { params: Promise<{ id: 
   const hero = photo(ex.image) ?? placePhotos(ex.id)[0];
   const others = EXCURSIONS.filter((e) => e.id !== ex.id).slice(0, 3);
   const wa = `Hello, I'd like to book the day trip: ${ex.title}.`;
+  const road = ROAD[ex.id]?.days["1"]?.length ? ROAD[ex.id] : null;
 
   return (
     <>
@@ -84,6 +91,35 @@ export default async function ExcursionPage({ params }: { params: Promise<{ id: 
           </div>
         </div>
       </section>
+      {road && (
+        <section className="section section--tight" aria-labelledby="road-h">
+          <div className="wrap">
+            <div className="chapter" id={`ch-${ex.id}`}>
+              <div className="chapter__map">
+                <JourneyMap id={ex.id} chapter={`ch-${ex.id}`} />
+              </div>
+              <div className="days chapter__days">
+                <div className="day" data-day={1} tabIndex={-1}>
+                  <p className="day__n">The road</p>
+                  <h2 id="road-h" className="day__t">
+                    {road.from} to {ex.location}, and back
+                  </h2>
+                  <ul className="day__legs">
+                    {road.days["1"].map((l, i) => (
+                      <li key={i}>
+                        <LegLine l={l} />
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="day__text">
+                    Your driver collects you from your hotel or riad in {road.from} and brings you back the same way in the evening. Times are at the wheel, before stops.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
       <section className="field field--tight" aria-labelledby="more-h">
         <div className="wrap">
           <Words from={[ex.program, ex.blurb, ...ex.highlights]} />

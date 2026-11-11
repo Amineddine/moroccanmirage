@@ -35,6 +35,26 @@ The whole project type-checks (`npx tsc --noEmit`). A production build has **not
 5. Old share-card routes still pass `ground`/`plate` props (ignored now; harmless).
 6. `docs/source/` (the supplier file) is untracked by design; decide whether it belongs in git.
 
+## Session 2 (2026-11-11): decisions and the visual overhaul
+
+### The user's decisions this session
+- **Every tour gets the full detail** of the imported ones (day-by-day overnight, meals, lodging, distances, included / not included, practical facts, questions), written at length: "people like details".
+- **City tours (22, not the Grand Traverse): half board.** Breakfast and dinner daily, lunch not included (day 1 dinner only; last day breakfast only). The Grand Traverse keeps its own data.
+- **Not included on every tour**: international flights, travel insurance, tips (the Grand Traverse already lists them); city tours also lunch, drinks, monument tickets.
+- **Prices for the 22 city tours**: propose them from the new tours' per-day rates; the user will adjust. Keep them in one file (`src/data/prices.ts`).
+- **Home hero**: a transparent animated map over the photograph (done: `components/lime/HeroMap.tsx`, `public/maps/hero.json`).
+- **Above all, animation in context, and no bland sections.** The user found the site "not luxury at all": text-only sections, a planner without photographs, the home Odyssey teaser without a picture, text unreadable over photos, clipped animated letters, overlapping text. See the overhaul list.
+
+### Visual overhaul (audit at 1440 px, session 2)
+1. Hero legibility: dark text over busy photos on /tours, city pages, journey pages → scrim and light text by default; the home keeps dark text on its light sky.
+2. Reveal masks clip glyphs (`.rv-lines`): give the masked lines room for ascenders and descenders.
+3. Compat breadcrumbs render as numbered lists (/customize, /contact).
+4. Home: promises (text only) → photograph + a road drawn through four stations; camp caption collides with the sentence; "Ways to travel" rows draw their own line style (road, rail, foot) with a photograph; "Plan first, pay later" → stations on a drawn line; "Before you book flights" → a flight arc from the chosen country to Casablanca, drawn on a world map; journal teaser gets its photograph.
+5. /customize: photo-led choices, a live engraved map that redraws the journeys that still fit (OverviewMap `visible`), a progress line drawn as a route; fix the progress bar running into the WhatsApp button.
+6. Journey cards: the journey's own route sketched over its photograph on hover and on arrival.
+7. City pages and place pages: the overview map filtered to that city's or place's journeys.
+8. Contact: photograph, breadcrumb fix.
+
 ## Phase 3: the map system
 
 ### Files

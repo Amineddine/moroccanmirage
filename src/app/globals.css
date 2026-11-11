@@ -263,6 +263,26 @@
   .hero__cap { position: absolute; right: var(--gut-r); bottom: 18px; z-index: 2; font-size: var(--fs-cap); letter-spacing: 0.035em; color: var(--lime); text-shadow: 0 0 12px rgba(42, 37, 33, 0.45); }
   .hero__axis { position: absolute; left: 50%; bottom: 0; width: 1px; height: clamp(56px, 9vh, 96px); background: var(--lime); z-index: 2; transform-origin: top; }
   /* A hero whose sky is dark carries its copy below the photograph. */
+  /* The home page map, drawn in lime over the photograph (components/lime/HeroMap.tsx). */
+  .hmap { position: absolute; z-index: 1; right: max(var(--gut-r), 4vw); top: 50%; height: 76%; aspect-ratio: 1 / 1.02; transform: translateY(-46%); pointer-events: none; }
+  .hmap svg { width: 100%; height: 100%; overflow: visible; }
+  .hmap__land { fill: none; stroke: var(--lime); stroke-width: calc(0.9px * var(--k, 1)); stroke-linejoin: round; opacity: 0; transition: opacity 1800ms var(--ease-light); }
+  .hmap__border { fill: none; stroke: var(--lime); stroke-width: calc(0.8px * var(--k, 1)); stroke-dasharray: calc(0.1px * var(--k, 1)) calc(3px * var(--k, 1)); stroke-linecap: round; opacity: 0; transition: opacity 1800ms var(--ease-light); }
+  .hmap.is-drawn .hmap__land { opacity: 0.55; }
+  .hmap.is-drawn .hmap__border { opacity: 0.5; }
+  .hmap__line { fill: none; stroke: var(--lime-light); stroke-width: calc(1.3px * var(--k, 1)); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0.8; transition: stroke-dashoffset 2600ms var(--ease-nib), opacity 700ms var(--ease-light); }
+  .hmap.is-drawn .hmap__line { stroke-dashoffset: 0; }
+  .hmap.is-hover .hmap__line { opacity: 0.28; }
+  .hmap.is-hover .hmap__line.is-on { opacity: 1; stroke: var(--gold-light, #E4C9A1); stroke-width: calc(2.2px * var(--k, 1)); }
+  .hmap__place { opacity: 0; transition: opacity 1500ms var(--ease-light) 5200ms; }
+  .hmap.is-drawn .hmap__place { opacity: 0.9; }
+  .hmap__place circle { fill: var(--lime-light); }
+  .hmap__place text { fill: var(--lime-light); font-family: var(--text); letter-spacing: 0.04em; paint-order: stroke; stroke: rgba(42, 37, 33, 0.35); stroke-width: 3px; }
+  .hmap__hit { fill: none; stroke: transparent; stroke-width: calc(14px * var(--k, 1)); stroke-linecap: round; pointer-events: stroke; cursor: pointer; }
+  .hmap__name { position: absolute; left: 0; right: 0; bottom: -8px; text-align: center; font-size: var(--fs-small); letter-spacing: 0.03em; color: var(--lime-light); text-shadow: 0 0 14px rgba(42, 37, 33, 0.7); min-height: 1.4em; }
+  @media (hover: none) { .hmap__hit { pointer-events: none; } }
+  @media (max-width: 860px) { .hmap { left: 50%; right: auto; top: auto; bottom: 6%; height: 70%; transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .hmap__line, .hmap__land, .hmap__border, .hmap__place { transition: none; } }
   .hero--below .hero__copy { position: static; padding-block: clamp(40px, 6vw, 80px) 0; }
   .hero--short .hero__ph { height: min(68svh, 760px); min-height: 380px; }
   @media (max-width: 860px) {
@@ -370,7 +390,10 @@
   .mpanel.is-open { opacity: 1; transform: none; pointer-events: auto; }
   .mpanel h3 { font-family: var(--display); font-weight: 350; font-size: 23px; line-height: 1.2; }
   .mpanel__sub { color: var(--shade); margin: 2px 0 10px; }
+  .mpanel { max-height: calc(100% - 24px); overflow-y: auto; }
   .mpanel figure { margin-top: 12px; }
+  /* Photographs are never cropped: a tall one is shown smaller, whole. */
+  .mpanel img { display: block; width: auto; height: auto; max-width: 100%; max-height: 210px; }
   .mpanel figcaption { font-size: 12.5px; color: var(--shade); margin-top: 6px; }
   .mpanel__empty { margin-top: 12px; border: 1px solid var(--hair); padding: 12px; color: var(--shade); font-size: 13.5px; }
   .mpanel__close { position: absolute; right: 10px; top: 8px; background: none; border: 0; padding: 6px; cursor: pointer; font-size: 14px; color: var(--shade); letter-spacing: 0.03em; }
@@ -399,6 +422,8 @@
   .ticks { list-style: none; display: flex; flex-direction: column; }
   .ticks li { padding: 12px 0; border-top: 1px solid var(--hair); font-size: var(--fs-small); }
   .ticks li:last-child { border-bottom: 1px solid var(--hair); }
+  .brief { width: min(100%, 40rem); align-self: center; }
+  .brief h2 { text-align: center; margin-bottom: 12px; }
 
   /* ── Questions ─────────────────────────────────────────────────────── */
   .faq { border-top: 1px solid var(--hair); }

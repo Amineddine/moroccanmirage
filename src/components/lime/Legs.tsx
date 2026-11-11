@@ -32,8 +32,8 @@ export function LegLine({ l }: { l: LegView }) {
   const parts = [WORD[l.mode]];
   if (l.mode === "foot") parts.push(l.hours ?? l.time ?? "");
   else {
-    if (l.km) parts.push(`${l.estimate ? "about " : ""}${fmtDist(l.km, u)}${l.loop ? " there and back" : ""}`);
-    if (l.time) parts.push(l.time);
+    if (l.km) parts.push(`${l.estimate ? "about " : ""}${fmtDist(l.km, u)}${l.loop ? " there and back" : l.each ? " each way" : ""}`);
+    if (l.time) parts.push(l.each && !l.km ? `${l.time} each way` : l.time);
   }
   return (
     <>

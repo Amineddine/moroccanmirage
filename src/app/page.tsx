@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { Hero, Head, Lines, Pic, JsonLd } from "@/components/lime/Ui";
 import JourneyCard from "@/components/lime/JourneyCard";
 import OverviewMap from "@/components/lime/OverviewMap";
+import HeroMap from "@/components/lime/HeroMap";
 import MarketTabs from "@/components/lime/MarketTabs";
 import { catalog, KINDS } from "@/lib/catalog";
 import { photo, placePhoto } from "@/lib/photos";
@@ -51,7 +52,7 @@ export default function Home() {
           publisher: { "@id": `${SITE_URL}/#agency` },
         }}
       />
-      <Hero p={hero} caption="An oasis on the road of the kasbahs">
+      <Hero p={hero} caption="An oasis on the road of the kasbahs" overlay={<HeroMap />}>
         <h1 className="t-hero" style={{ "--o": 0 } as CSSProperties}>
           Private journeys through Morocco
         </h1>

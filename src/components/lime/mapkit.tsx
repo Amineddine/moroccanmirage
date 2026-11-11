@@ -5,6 +5,9 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 /** The engraved base, already projected at build time (scripts/map). */
 export type BaseLayers = { mar: string; others: string; border: string; rivers: string; relief: Record<string, string> };
 
+/** A width in screen pixels, whatever the map's scale (`--k` is map units per pixel, see useStrokeScale). */
+const px = (n: number) => ({ strokeWidth: `calc(${n}px * var(--k, 1))` });
+
 export function BaseMap({ layers: L, viewBox: [x, y, w, h], id }: { layers: BaseLayers; viewBox: [number, number, number, number]; id: string }) {
   const coast = `${id}-coast`;
   return (
@@ -14,17 +17,23 @@ export function BaseMap({ layers: L, viewBox: [x, y, w, h], id }: { layers: Base
       {/* Water-lining: concentric strokes of the coast, the old engraver's way of drawing the sea. */}
       {[15, 10, 6, 3].map((g, i) => (
         <g key={g}>
-          <use href={`#${coast}`} stroke="var(--shade)" strokeWidth={g * 2} opacity={0.05 + i * 0.03} />
-          <use href={`#${coast}`} stroke="var(--sea)" strokeWidth={g * 2 - 0.6} />
+          <use href={`#${coast}`} stroke="var(--shade)" style={px(g * 1.5)} opacity={0.05 + i * 0.03} />
+          <use href={`#${coast}`} stroke="var(--sea)" style={px(g * 1.5 - 0.45)} />
         </g>
       ))}
       <path d={L.others} fill="#e7e5df" />
-      <path d={L.mar} fill="var(--lime-light)" stroke="var(--cedar)" strokeWidth={0.5} />
+      <path d={L.mar} fill="var(--lime-light)" stroke="var(--cedar)" style={px(0.45)} />
       {Object.entries(L.relief).map(([lvl, d]) => (
-        <path key={lvl} d={d} fill="none" stroke="var(--shade)" strokeWidth={+lvl % 1000 === 0 ? 0.42 : 0.24} opacity={0.14 + +lvl / 11000} />
+        <path key={lvl} d={d} fill="none" stroke="var(--shade)" style={px(+lvl % 1000 === 0 ? 0.4 : 0.25)} opacity={0.14 + +lvl / 11000} />
       ))}
-      <path d={L.rivers} fill="none" stroke="var(--river)" strokeWidth={0.5} />
-      <path d={L.border} fill="none" stroke="var(--cedar)" strokeWidth={0.8} strokeDasharray=".1 2.6" strokeLinecap="round" />
+      <path d={L.rivers} fill="none" stroke="var(--river)" style={px(0.45)} />
+      <path
+        d={L.border}
+        fill="none"
+        stroke="var(--cedar)"
+        strokeLinecap="round"
+        style={{ ...px(0.7), strokeDasharray: "calc(.08px * var(--k, 1)) calc(2.2px * var(--k, 1))" }}
+      />
     </g>
   );
 }
@@ -91,4 +100,4 @@ export function useUnits(): [Units, (u: Units) => void] {
 export const fmtDist = (km: number, u: Units) =>
   u === "mi" ? `${Math.round(km * KM_TO_MI).toLocaleString("en-US")} mi` : `${Math.round(km).toLocaleString("en-US")} km`;
 export const fmtAlt = (m: number, u: Units) =>
-  u === "mi" ? `${(Math.round((m * M_TO_FT) / 10) * 10).toLocaleString("en-US")} ft` : `${m.toLocaleString("en-US")} m`;
+  u === "mi" ? `${(Math.round((m * M_TO_FT) / 5) * 5).toLocaleString("en-US")} ft` : `${m.toLocaleString("en-US")} m`;

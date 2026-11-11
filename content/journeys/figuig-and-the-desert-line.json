@@ -1,0 +1,160 @@
+{
+  "slug": "figuig-and-the-desert-line",
+  "sourceRef": "TDOUJDA",
+  "name": "Figuig and the Desert Line",
+  "kind": "rail",
+  "city": "oujda",
+  "start": "Oujda",
+  "end": "Marrakech",
+  "days": 8,
+  "nights": 7,
+  "price": { "amount": 1523, "currency": "USD", "basis": "per person" },
+  "tagline": "The slow train across the eastern steppe, the oasis at the end of the road, then the dunes, the Todra and the High Atlas.",
+  "intro": [
+    "Few travellers see the east of Morocco. This journey starts there, in Oujda near the Algerian border, and takes the desert railway south across the high steppe to Bouarfa: a slow train, ten to twelve hours of open country, with stops for photographs on the way.",
+    "From Bouarfa you go on to Figuig, an oasis of old fortified villages at the end of the road, then west to the dunes of Erg Chebbi, the Todra Gorge and, over the High Atlas, to Marrakech. Eight days, travelled by rail, by road and on foot, with a driver-guide of your own from the first evening to the last morning.",
+    "It is a journey for people who like the in-between as much as the arrival. The landscapes of the first three days are empty, wide and quiet; the towns are small and practical, and the hotel in Bouarfa is the only one there is. In exchange you see a part of the country that most visitors, and many Moroccans, never reach."
+  ],
+  "highlights": [
+    "A full day on the desert railway from Oujda to Bouarfa, 305 km (190 mi) across the high steppe, with lunch on board",
+    "Figuig, a palm oasis of seven old fortified villages on the Algerian border, and two hours on foot in its gardens",
+    "The dunes of Erg Chebbi at Merzouga, reached down the long palm valley of the Ziz",
+    "An afternoon in the Todra Gorge, where the walls rise about 300 m (980 ft) above the river",
+    "Over the High Atlas by the Tizi n'Tichka pass, 2,260 m (7,415 ft), with Aït Ben Haddou on the way",
+    "A morning in Marrakech with a local guide: the Bahia and El Badi palaces and the Ben Youssef madrasa"
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Oujda",
+      "route": "Arrival in Oujda",
+      "text": "Your driver-guide meets you at Oujda Angads airport and takes you to your hotel in the city, about twenty minutes away. Oujda is the largest city in Morocco's east, close to the Algerian border, and its walled old town, the medina, sees few visitors: about 25 hectares (60 acres) of lanes, markets and mosques inside gates of packed earth. If your flight arrives in daylight, walk its lanes before dinner; the Bab Sidi Abdelwahab gate and the covered markets around it are the heart of it. Dinner is at your hotel.",
+      "overnight": "Oujda",
+      "stop": "oujda",
+      "meals": ["Dinner"],
+      "lodging": "Hotel or riad",
+      "legs": []
+    },
+    {
+      "day": 2,
+      "title": "The desert line",
+      "route": "Oujda to Bouarfa, by rail",
+      "text": "A full day on the railway that runs south from Oujda across the high plateau of the Oriental, climbing out of the Oujda plain to an open steppe of alfa grass and stone that rises to about 1,400 m (4,600 ft). The train rarely passes 50 km/h (30 mph), and it stops for photographs: at the Tiouli tunnel, cut in 1930, and at the station of Aïn Beni Mathar, near a church left intact from the French protectorate, a reminder of how busy this line was in the years before the Second World War. Lunch is served on board. In the afternoon the train halts at Tendrara, where scenes of the James Bond film Spectre were filmed, and now and then it stops so that the crew can clear sand from the rails. Plan for ten to twelve hours. As the light goes the land turns lunar, and you reach the small town of Bouarfa in the evening, where a bus takes you from the station to the town's one hotel.",
+      "overnight": "Bouarfa",
+      "stop": "bouarfa",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "The town's one hotel, simple and clean",
+      "legs": [{ "mode": "rail", "via": ["oujda", "bouarfa"], "km": 305, "time": "10 to 12 h" }]
+    },
+    {
+      "day": 3,
+      "title": "Figuig",
+      "route": "Bouarfa to Figuig and back",
+      "text": "East across open desert to Figuig, the last town before the border, where a deep palm oasis fills a basin ringed by bare mountains. Figuig is not one village but seven old fortified ones, called ksour, each with its own walls, mosque and share of the springs, and the gardens between them are watered by underground channels that have run for centuries. You spend about two hours on foot with a local guide, through the palm groves and the shaded lanes from one ksar to the next. In the afternoon you drive back to Bouarfa for a second night.",
+      "overnight": "Bouarfa",
+      "stop": "bouarfa",
+      "meals": [],
+      "lodging": "The town's one hotel, simple and clean",
+      "legs": [
+        { "mode": "road", "via": ["bouarfa", "figuig"], "km": 109, "time": "about 1 h 45", "each": true },
+        { "mode": "foot", "via": ["figuig"], "hours": "about 2 h" }
+      ]
+    },
+    {
+      "day": 4,
+      "title": "To the dunes",
+      "route": "Bouarfa to Merzouga",
+      "text": "The longest drive of the journey, west across the plateau and down out of the eastern ranges to Errachidia, the market town of the Ziz valley. From there the road follows the Ziz south past long ribbons of date palms and the old earthen villages of the Tafilalet, through Erfoud, to Merzouga, the village at the foot of the Erg Chebbi dunes. The dunes rise to about 150 m (490 ft) and shift colour from yellow to deep orange as the sun drops; if you arrive in time, walk up the nearest one to watch it set.",
+      "overnight": "Merzouga",
+      "stop": "merzouga",
+      "meals": [],
+      "lodging": "Hotel or riad at the edge of the dunes",
+      "legs": [{ "mode": "road", "via": ["bouarfa", "errachidia", "erfoud", "merzouga"], "km": 360, "time": "4 h 30" }],
+      "photo": "/photos/sand-dunes.jpg"
+    },
+    {
+      "day": 5,
+      "title": "The Todra",
+      "route": "Merzouga to Tinghir",
+      "text": "Back up through Erfoud and west along the oasis road, through Tinejdad and its palm groves, to Tinghir, a long town above a green valley of palms and earthen villages. In the afternoon your driver takes you into the Todra Gorge, a few kilometres upstream, where the river runs between limestone walls up to about 300 m (980 ft) high and, at the narrowest point, about 10 m (33 ft) apart. Walk the gorge floor at your own pace, then return to Tinghir for the night.",
+      "overnight": "Tinghir",
+      "stop": "tinghir",
+      "meals": [],
+      "lodging": "Hotel or riad",
+      "legs": [{ "mode": "road", "via": ["merzouga", "erfoud", "tinejdad", "tinghir"], "km": 202, "time": "2 h 55" }],
+      "photo": "/photos/img-1888.jpg"
+    },
+    {
+      "day": 6,
+      "title": "Over the High Atlas",
+      "route": "Tinghir to Marrakech",
+      "text": "West through the Dadès valley and Boumalne to Ouarzazate, then a short detour to Aït Ben Haddou, a fortified village of packed earth climbing a hill above the Ounila river, listed by UNESCO and seen in films from Lawrence of Arabia to Gladiator. After lunch the road climbs into the High Atlas, through Berber villages and walnut terraces, and crosses the Tizi n'Tichka pass at 2,260 m (7,415 ft). From the top it is a long, winding descent to the plain and to Marrakech by evening.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": [],
+      "lodging": "Hotel or riad in or near the medina",
+      "legs": [{ "mode": "road", "via": ["tinghir", "boumalne-dades", "ouarzazate", "ait-ben-haddou", "tichka", "marrakech"], "km": 364, "time": "6 h" }],
+      "photo": "/photos/img-2791.jpg"
+    },
+    {
+      "day": 7,
+      "title": "Marrakech",
+      "route": "A morning in the old city",
+      "text": "A local guide collects you from your hotel at nine for a half-day walk through the medina: the Koutoubia mosque, whose 12th-century minaret you see from outside (only Muslims may enter), the Bahia palace with its painted cedar ceilings and courtyards, the ruined El Badi palace, and the Ben Youssef madrasa, a 16th-century Quranic school of carved plaster and zellige tilework. The afternoon is yours: a museum or a garden such as the Jardin Majorelle, the souks, or simply the square of Jemaa el-Fnaa as the evening food stalls are set up.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": [],
+      "lodging": "Hotel or riad in or near the medina",
+      "legs": [],
+      "photo": "/marrakech tour 3.jpg"
+    },
+    {
+      "day": 8,
+      "title": "Departure",
+      "route": "Marrakech airport",
+      "text": "Depending on your flight, the morning may be free. A transfer takes you from your hotel to Marrakech Menara airport, about twenty minutes away, in time for your flight home. Most hotels ask you to leave your room by noon; tell us your flight time and we will arrange somewhere to leave your bags.",
+      "stop": "marrakech",
+      "meals": [],
+      "legs": []
+    }
+  ],
+  "included": [
+    "A private driver-guide and air-conditioned vehicle from the evening of day 1 to the morning of day 8",
+    "Airport transfers on arrival in Oujda and on departure from Marrakech",
+    "Your seat on the desert train from Oujda to Bouarfa, with lunch on board, and the transfer from Bouarfa station to the hotel",
+    "Seven nights' accommodation, in hotels and riads, and the town's one hotel in Bouarfa",
+    "Meals as listed day by day: dinner on day 1; breakfast, lunch and dinner on day 2",
+    "A local guide for the walk in the Figuig oasis",
+    "A half-day guided visit of Marrakech with an English-speaking local guide",
+    "A 1.5-litre bottle of water per person for every day on the road"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "Meals not listed: from day 3, breakfast and dinner are paid locally",
+    "Drinks other than water",
+    "Entrance fees to monuments and museums",
+    "Tips for your driver-guide and local guides",
+    "Personal expenses"
+  ],
+  "notes": [
+    "The desert train runs to a set timetable, and sand on the line can lengthen the day. If it is not running on your dates, we drive the same route by road and tell you before you book.",
+    "From day 3 the price covers your room and not your meals, as the itinerary lists them. Hotels on the route serve breakfast and dinner, and your driver-guide knows where to stop for lunch."
+  ],
+  "practical": [
+    { "label": "Pace", "value": "Steady. Two long travel days (the train on day 2, the road on day 4); the others are half days on the road with time on foot." },
+    { "label": "Travel", "value": "By rail on day 2, then by road in a private air-conditioned vehicle: about 1,150 km (715 mi) by road from day 3 to day 6." },
+    { "label": "On foot", "value": "About two hours of easy walking in the Figuig oasis, a short walk in the Todra Gorge and a half day on foot in Marrakech." },
+    { "label": "Altitude", "value": "The railway climbs to about 1,400 m (4,600 ft) on the steppe; the Tizi n'Tichka pass is at 2,260 m (7,415 ft). Nights in the east are cold from November to March." },
+    { "label": "Accommodation", "value": "Comfortable hotels and riads, and one simple hotel in Bouarfa, the only one in town." },
+    { "label": "Guides", "value": "Your driver-guide speaks English; the local guides in Figuig and Marrakech are English-speaking." },
+    { "label": "Best months", "value": "March to May and late September to November. Summer in the east and the Sahara is very hot." }
+  ],
+  "faq": [
+    { "q": "How long is the train day, really?", "a": "The service is timed at ten to twelve hours from Oujda to Bouarfa, with stops for photographs and lunch on board. Sand on the rails can add time; your hotel in Bouarfa knows you are coming in the evening." },
+    { "q": "Is the east of Morocco safe to visit?", "a": "Figuig sits on the Algerian border, which is closed. The towns on this route are quiet and used to visitors, and your driver-guide is with you throughout. Check your own government's travel advice before you book; the links are on our page for your country." },
+    { "q": "Can we start in Casablanca instead?", "a": "Yes. Oujda has direct flights from Casablanca, and the train from Casablanca or Fes reaches Oujda in a day. Tell us where you are coming from and we will fit day 1 to it." }
+  ],
+  "regions": ["sahara", "atlas"],
+  "photos": { "hero": "/photos/w-fatima-ali-baba-143.jpg" }
+}

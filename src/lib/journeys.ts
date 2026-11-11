@@ -25,8 +25,10 @@ export type Leg = {
   time?: string;
   /** Hours on foot for walking legs. */
   hours?: string;
-  /** The day returns to where it began (a loop or a there-and-back). */
+  /** The day returns to where it began; `km` is the whole round. */
   loop?: boolean;
+  /** A there-and-back on the same road; `km` and `time` are one way. */
+  each?: boolean;
   estimate?: boolean;
 };
 
@@ -61,9 +63,17 @@ export type Journey = {
   tagline: string;
   intro: string[];
   itinerary: JourneyDay[];
+  /** The journey in a few lines, for readers who scan before they read. */
+  highlights?: string[];
   included: string[];
   excluded: string[];
   notes?: string[];
+  /** "Pace", "Walking", "Accommodation"…: shown under "Before you book". */
+  practical?: { label: string; value: string }[];
+  /** Questions this journey raises; the site's general questions follow. */
+  faq?: { q: string; a: string }[];
+  /** The elevation profile, when it is not the first road day over a high pass (walks name their own). */
+  profile?: { day: number; mode?: Mode; marks?: [string, number, number?][] };
   regions: RegionId[];
   photos: { hero: string; card?: string };
 };

@@ -12,7 +12,8 @@ import type { Price } from "@/lib/price";
 import stats from "@/generated/route-stats.json";
 
 /** What a journey page shows, whatever the journey's source. */
-export type LegView = { mode: Mode; km?: number; time?: string; hours?: string; estimate?: boolean; loop?: boolean };
+/** `loop`: km is the whole there-and-back; `each`: km is one way and the day returns the same way. */
+export type LegView = { mode: Mode; km?: number; time?: string; hours?: string; estimate?: boolean; loop?: boolean; each?: boolean };
 export type DayView = {
   day: number;
   title: string;
@@ -46,6 +47,7 @@ export type TripView = {
   included: string[];
   excluded: string[];
   notes: string[];
+  highlights?: string[];
   travel: string;
   related: Entry[];
   faq: { q: string; a: string }[];
@@ -110,7 +112,7 @@ export function fromTour(t: Tour): TripView {
 
 export function fromJourney(j: Journey): TripView {
   const st = S[j.slug];
-  const legsOf = (day: number, raw: Leg[]): LegView[] => st?.days[String(day)] ?? raw.map((l) => ({ mode: l.mode, km: l.km, time: l.time, hours: l.hours, estimate: l.estimate, loop: l.loop }));
+  const legsOf = (day: number, raw: Leg[]): LegView[] => st?.days[String(day)] ?? raw.map((l) => ({ mode: l.mode, km: l.km, time: l.time, hours: l.hours, estimate: l.estimate, loop: l.loop, each: l.each }));
   const days: DayView[] = j.itinerary.map((d) => ({
     day: d.day,
     title: d.title,
@@ -143,9 +145,11 @@ export function fromJourney(j: Journey): TripView {
     included: j.included,
     excluded: j.excluded,
     notes: j.notes ?? [],
+    highlights: j.highlights,
     travel: travelWords(days.flatMap((d) => d.legs)),
     related: catalog().filter((e) => e.id !== j.slug && (e.kind === j.kind || e.city === j.city)).slice(0, 3),
-    faq: SITE_FAQ.slice(0, 6),
+    faq: [...(j.faq ?? []), ...SITE_FAQ.slice(0, j.faq?.length ? 4 : 6)],
+    practical: j.practical,
   };
 }
 

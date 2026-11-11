@@ -1,1 +1,1151 @@
-{}
+{
+ "grand-traverse": {
+  "days": {
+   "1": [
+    {
+     "mode": "road",
+     "km": 89,
+     "time": "about 1 h"
+    }
+   ],
+   "2": [
+    {
+     "mode": "road",
+     "km": 245,
+     "time": "about 4 h 15"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 261,
+     "time": "about 4 h 45"
+    }
+   ],
+   "4": [],
+   "5": [
+    {
+     "mode": "road",
+     "km": 416,
+     "time": "about 7 h 30"
+    }
+   ],
+   "6": [
+    {
+     "mode": "road",
+     "km": 56,
+     "time": "about 1 h"
+    }
+   ],
+   "7": [
+    {
+     "mode": "road",
+     "km": 362,
+     "time": "about 6 h 30 with stops"
+    }
+   ],
+   "8": [
+    {
+     "mode": "road",
+     "km": 242,
+     "time": "about 5 h"
+    }
+   ],
+   "9": [],
+   "10": [
+    {
+     "mode": "road",
+     "km": 193,
+     "time": "about 3 h"
+    }
+   ],
+   "11": [
+    {
+     "mode": "road",
+     "km": 346,
+     "time": "about 5 h"
+    }
+   ],
+   "12": []
+  },
+  "profileDay": 8
+ },
+ "marrakech-3-days-desert": {
+  "days": {
+   "1": [
+    {
+     "mode": "road",
+     "km": 320,
+     "time": "about 6 h 30 with stops"
+    }
+   ],
+   "2": [
+    {
+     "mode": "road",
+     "km": 296,
+     "time": "about 5 h 30"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 560,
+     "time": "about 9 h with stops"
+    }
+   ]
+  },
+  "profileDay": 1
+ },
+ "marrakech-3-days-fes": {
+  "days": {
+   "1": [
+    {
+     "mode": "road",
+     "km": 320,
+     "time": "about 6 h 30 with stops"
+    }
+   ],
+   "2": [
+    {
+     "mode": "road",
+     "km": 296,
+     "time": "about 5 h 30"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 460,
+     "time": "about 7 h 30 with stops"
+    }
+   ]
+  },
+  "profileDay": 1
+ },
+ "marrakech-4-days": {
+  "days": {
+   "1": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "about 4 h 30 with stops"
+    }
+   ],
+   "2": [
+    {
+     "mode": "road",
+     "km": 130,
+     "time": "about 2 h 30 with stops"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 296,
+     "time": "about 5 h 30"
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 560,
+     "time": "about 9 h with stops"
+    }
+   ]
+  },
+  "profileDay": 1
+ },
+ "marrakech-5-days": {
+  "days": {
+   "1": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "about 4 h 30 with stops"
+    }
+   ],
+   "2": [
+    {
+     "mode": "road",
+     "km": 130,
+     "time": "about 2 h 30 with stops"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 296,
+     "time": "about 5 h 30"
+    }
+   ],
+   "4": [],
+   "5": [
+    {
+     "mode": "road",
+     "km": 560,
+     "time": "about 9 h with stops"
+    }
+   ]
+  },
+  "profileDay": 1
+ },
+ "marrakech-6-days": {
+  "days": {
+   "1": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "about 4 h 30 with stops"
+    }
+   ],
+   "2": [
+    {
+     "mode": "road",
+     "km": 130,
+     "time": "about 2 h 30 with stops"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 296,
+     "time": "about 5 h 30"
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 460,
+     "time": "about 7 h 30 with stops"
+    }
+   ],
+   "5": [],
+   "6": [
+    {
+     "mode": "road",
+     "km": 480,
+     "time": "about 7 h"
+    }
+   ]
+  },
+  "profileDay": 1
+ },
+ "marrakech-8-days": {
+  "days": {
+   "1": [],
+   "2": [],
+   "3": [
+    {
+     "mode": "road",
+     "km": 320,
+     "time": "about 6 h 30 with stops"
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 296,
+     "time": "about 5 h 30"
+    }
+   ],
+   "5": [
+    {
+     "mode": "road",
+     "km": 460,
+     "time": "about 7 h 30 with stops"
+    }
+   ],
+   "6": [],
+   "7": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "about 4 h"
+    }
+   ],
+   "8": [
+    {
+     "mode": "road",
+     "km": 330,
+     "time": "about 5 h with stops"
+    }
+   ]
+  },
+  "profileDay": 3
+ },
+ "marrakech-10-days": {
+  "days": {
+   "1": [],
+   "2": [],
+   "3": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "about 4 h 30 with stops"
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 130,
+     "time": "about 2 h 30 with stops"
+    }
+   ],
+   "5": [
+    {
+     "mode": "road",
+     "km": 296,
+     "time": "about 5 h 30"
+    }
+   ],
+   "6": [
+    {
+     "mode": "road",
+     "km": 460,
+     "time": "about 7 h 30 with stops"
+    }
+   ],
+   "7": [],
+   "8": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "about 4 h"
+    }
+   ],
+   "9": [
+    {
+     "mode": "road",
+     "km": 250,
+     "time": "about 4 h 30"
+    }
+   ],
+   "10": [
+    {
+     "mode": "road",
+     "km": 330,
+     "time": "about 4 h 30"
+    }
+   ]
+  },
+  "profileDay": 3
+ },
+ "casablanca-15-days": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 90,
+     "time": "about 1 h 30"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 250,
+     "time": "about 4 h 30"
+    }
+   ],
+   "4": [],
+   "5": [
+    {
+     "mode": "road",
+     "km": 250,
+     "time": "about 4 h 30 with stops"
+    }
+   ],
+   "6": [],
+   "7": [
+    {
+     "mode": "road",
+     "km": 460,
+     "time": "about 7 h 30 with stops"
+    }
+   ],
+   "8": [],
+   "9": [
+    {
+     "mode": "road",
+     "km": 296,
+     "time": "about 5 h 30"
+    }
+   ],
+   "10": [
+    {
+     "mode": "road",
+     "km": 130,
+     "time": "about 2 h 30 with stops"
+    }
+   ],
+   "11": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "about 4 h 30 with stops"
+    }
+   ],
+   "12": [],
+   "13": [
+    {
+     "mode": "road",
+     "km": 190,
+     "time": "about 3 h"
+    }
+   ],
+   "14": [],
+   "15": [
+    {
+     "mode": "road",
+     "km": 350,
+     "time": "about 5 h with stops"
+    }
+   ]
+  },
+  "profileDay": 11
+ },
+ "casablanca-6-days": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 302,
+     "time": "about 3 h 45"
+    }
+   ],
+   "3": [],
+   "4": [
+    {
+     "mode": "road",
+     "km": 460,
+     "time": "about 7 h 30 with stops"
+    }
+   ],
+   "5": [
+    {
+     "mode": "road",
+     "km": 296,
+     "time": "about 5 h 30"
+    }
+   ],
+   "6": [
+    {
+     "mode": "road",
+     "km": 330,
+     "time": "about 6 h 30 with stops"
+    }
+   ]
+  },
+  "profileDay": 6
+ },
+ "casablanca-8-days": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 330,
+     "time": "about 5 h 30 with stops"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "about 4 h"
+    }
+   ],
+   "4": [],
+   "5": [
+    {
+     "mode": "road",
+     "km": 460,
+     "time": "about 7 h 30 with stops"
+    }
+   ],
+   "6": [
+    {
+     "mode": "road",
+     "km": 296,
+     "time": "about 5 h 30"
+    }
+   ],
+   "7": [
+    {
+     "mode": "road",
+     "km": 330,
+     "time": "about 6 h 30 with stops"
+    }
+   ],
+   "8": []
+  },
+  "profileDay": 7
+ },
+ "casablanca-10-days": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 90,
+     "time": "about 1 h 30"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 250,
+     "time": "about 4 h 30"
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "about 4 h"
+    }
+   ],
+   "5": [],
+   "6": [
+    {
+     "mode": "road",
+     "km": 460,
+     "time": "about 7 h 30 with stops"
+    }
+   ],
+   "7": [],
+   "8": [
+    {
+     "mode": "road",
+     "km": 296,
+     "time": "about 5 h 30"
+    }
+   ],
+   "9": [
+    {
+     "mode": "road",
+     "km": 330,
+     "time": "about 6 h 30 with stops"
+    }
+   ],
+   "10": []
+  },
+  "profileDay": 9
+ },
+ "casablanca-12-days": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 90,
+     "time": "about 1 h 30"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 250,
+     "time": "about 4 h 30"
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "about 4 h with stops"
+    }
+   ],
+   "5": [],
+   "6": [
+    {
+     "mode": "road",
+     "km": 460,
+     "time": "about 7 h 30 with stops"
+    }
+   ],
+   "7": [],
+   "8": [
+    {
+     "mode": "road",
+     "km": 296,
+     "time": "about 5 h 30"
+    }
+   ],
+   "9": [
+    {
+     "mode": "road",
+     "km": 330,
+     "time": "about 6 h 30 with stops"
+    }
+   ],
+   "10": [],
+   "11": [
+    {
+     "mode": "road",
+     "km": 190,
+     "time": "about 3 h"
+    }
+   ],
+   "12": [
+    {
+     "mode": "road",
+     "km": 190,
+     "time": "about 3 h"
+    }
+   ]
+  },
+  "profileDay": 9
+ },
+ "tangier-8-days": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 115,
+     "time": "about 2 h 30"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "about 4 h with stops"
+    }
+   ],
+   "4": [],
+   "5": [
+    {
+     "mode": "road",
+     "km": 460,
+     "time": "about 7 h 30 with stops"
+    }
+   ],
+   "6": [
+    {
+     "mode": "road",
+     "km": 296,
+     "time": "about 5 h 30"
+    }
+   ],
+   "7": [
+    {
+     "mode": "road",
+     "km": 330,
+     "time": "about 6 h 30 with stops"
+    }
+   ],
+   "8": []
+  },
+  "profileDay": 7
+ },
+ "tangier-10-days": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 115,
+     "time": "about 2 h 30"
+    }
+   ],
+   "3": [],
+   "4": [
+    {
+     "mode": "road",
+     "km": 250,
+     "time": "about 4 h 30 with stops"
+    }
+   ],
+   "5": [],
+   "6": [
+    {
+     "mode": "road",
+     "km": 460,
+     "time": "about 7 h 30 with stops"
+    }
+   ],
+   "7": [],
+   "8": [
+    {
+     "mode": "road",
+     "km": 296,
+     "time": "about 5 h 30"
+    }
+   ],
+   "9": [
+    {
+     "mode": "road",
+     "km": 330,
+     "time": "about 6 h 30 with stops"
+    }
+   ],
+   "10": []
+  },
+  "profileDay": 9
+ },
+ "tangier-14-days": {
+  "days": {
+   "1": [],
+   "2": [],
+   "3": [
+    {
+     "mode": "road",
+     "km": 115,
+     "time": "about 2 h 30"
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "about 4 h with stops"
+    }
+   ],
+   "5": [],
+   "6": [
+    {
+     "mode": "road",
+     "km": 460,
+     "time": "about 7 h 30 with stops"
+    }
+   ],
+   "7": [],
+   "8": [
+    {
+     "mode": "road",
+     "km": 296,
+     "time": "about 5 h 30"
+    }
+   ],
+   "9": [
+    {
+     "mode": "road",
+     "km": 130,
+     "time": "about 2 h 30 with stops"
+    }
+   ],
+   "10": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "about 4 h 30 with stops"
+    }
+   ],
+   "11": [],
+   "12": [
+    {
+     "mode": "road",
+     "km": 190,
+     "time": "about 3 h"
+    }
+   ],
+   "13": [],
+   "14": [
+    {
+     "mode": "road",
+     "km": 350,
+     "time": "about 5 h with stops"
+    }
+   ]
+  },
+  "profileDay": 10
+ },
+ "tangier-12-days": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 115,
+     "time": "about 2 h 30"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "about 4 h with stops"
+    }
+   ],
+   "4": [],
+   "5": [
+    {
+     "mode": "road",
+     "km": 460,
+     "time": "about 7 h 30 with stops"
+    }
+   ],
+   "6": [],
+   "7": [
+    {
+     "mode": "road",
+     "km": 296,
+     "time": "about 5 h 30"
+    }
+   ],
+   "8": [
+    {
+     "mode": "road",
+     "km": 330,
+     "time": "about 6 h 30 with stops"
+    }
+   ],
+   "9": [],
+   "10": [
+    {
+     "mode": "road",
+     "km": 240,
+     "time": "about 3 h"
+    }
+   ],
+   "11": [
+    {
+     "mode": "road",
+     "km": 300,
+     "time": "about 4 h 30 with stops"
+    }
+   ],
+   "12": [
+    {
+     "mode": "road",
+     "km": 45,
+     "time": "about 1 h"
+    }
+   ]
+  },
+  "profileDay": 8
+ },
+ "fes-4-days-desert": {
+  "days": {
+   "1": [
+    {
+     "mode": "road",
+     "km": 460,
+     "time": "about 7 h 30 with stops"
+    }
+   ],
+   "2": [],
+   "3": [
+    {
+     "mode": "road",
+     "km": 265,
+     "time": "about 4 h with stops"
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 210,
+     "time": "about 3 h 30"
+    }
+   ]
+  }
+ },
+ "fes-10-days": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "about 4 h"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 250,
+     "time": "about 4 h 30"
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 330,
+     "time": "about 4 h 30"
+    }
+   ],
+   "5": [],
+   "6": [
+    {
+     "mode": "road",
+     "km": 320,
+     "time": "about 6 h 30 with stops"
+    }
+   ],
+   "7": [
+    {
+     "mode": "road",
+     "km": 296,
+     "time": "about 5 h 30"
+    }
+   ],
+   "8": [],
+   "9": [
+    {
+     "mode": "road",
+     "km": 265,
+     "time": "about 4 h with stops"
+    }
+   ],
+   "10": [
+    {
+     "mode": "road",
+     "km": 210,
+     "time": "about 3 h 30"
+    }
+   ]
+  },
+  "profileDay": 6
+ },
+ "fes-6-days": {
+  "days": {
+   "1": [],
+   "2": [],
+   "3": [
+    {
+     "mode": "road",
+     "km": 460,
+     "time": "about 7 h 30 with stops"
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 296,
+     "time": "about 5 h 30"
+    }
+   ],
+   "5": [
+    {
+     "mode": "road",
+     "km": 130,
+     "time": "about 2 h 30 with stops"
+    }
+   ],
+   "6": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "about 4 h 30 with stops"
+    }
+   ]
+  },
+  "profileDay": 6
+ },
+ "fes-3-days-merzouga": {
+  "days": {
+   "1": [
+    {
+     "mode": "road",
+     "km": 460,
+     "time": "about 7 h 30 with stops"
+    }
+   ],
+   "2": [],
+   "3": [
+    {
+     "mode": "road",
+     "km": 460,
+     "time": "about 7 h 30 with stops"
+    }
+   ]
+  }
+ },
+ "fes-3-days-desert": {
+  "days": {
+   "1": [
+    {
+     "mode": "road",
+     "km": 460,
+     "time": "about 7 h 30 with stops"
+    }
+   ],
+   "2": [
+    {
+     "mode": "road",
+     "km": 296,
+     "time": "about 5 h 30"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 330,
+     "time": "about 6 h 30 with stops"
+    }
+   ]
+  },
+  "profileDay": 3
+ },
+ "fes-4-days-marrakech": {
+  "days": {
+   "1": [
+    {
+     "mode": "road",
+     "km": 460,
+     "time": "about 7 h 30 with stops"
+    }
+   ],
+   "2": [],
+   "3": [
+    {
+     "mode": "road",
+     "km": 296,
+     "time": "about 5 h 30"
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 330,
+     "time": "about 6 h 30 with stops"
+    }
+   ]
+  },
+  "profileDay": 4
+ },
+ "figuig-and-the-desert-line": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "rail",
+     "km": 305,
+     "time": "10 to 12 h"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 109,
+     "time": "about 1 h 45",
+     "each": true
+    },
+    {
+     "mode": "foot",
+     "hours": "about 2 h"
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 360,
+     "time": "4 h 30"
+    }
+   ],
+   "5": [
+    {
+     "mode": "road",
+     "km": 202,
+     "time": "2 h 55"
+    }
+   ],
+   "6": [
+    {
+     "mode": "road",
+     "km": 364,
+     "time": "6 h"
+    }
+   ],
+   "7": [],
+   "8": []
+  },
+  "profileDay": 6
+ },
+ "imlil": {
+  "days": {
+   "1": [
+    {
+     "mode": "road",
+     "km": 68,
+     "time": "about 1 h 30",
+     "each": true
+    }
+   ]
+  },
+  "from": "Marrakech"
+ },
+ "ourika": {
+  "days": {
+   "1": [
+    {
+     "mode": "road",
+     "km": 65,
+     "time": "about 1 h 30",
+     "each": true
+    }
+   ]
+  },
+  "from": "Marrakech"
+ },
+ "agafay": {
+  "days": {
+   "1": [
+    {
+     "mode": "road",
+     "km": 41,
+     "time": "about 1 h",
+     "each": true
+    }
+   ]
+  },
+  "from": "Marrakech"
+ },
+ "chefchaouen": {
+  "days": {
+   "1": [
+    {
+     "mode": "road",
+     "km": 195,
+     "time": "about 4 h",
+     "each": true
+    }
+   ]
+  },
+  "from": "Fes"
+ },
+ "essaouira": {
+  "days": {
+   "1": [
+    {
+     "mode": "road",
+     "km": 185,
+     "time": "about 2 h 45",
+     "each": true
+    }
+   ]
+  },
+  "from": "Marrakech"
+ },
+ "ait-ben-haddou": {
+  "days": {
+   "1": [
+    {
+     "mode": "road",
+     "km": 170,
+     "time": "about 3 h 15",
+     "each": true
+    }
+   ]
+  },
+  "profileDay": 1,
+  "from": "Marrakech"
+ },
+ "ouzoud": {
+  "days": {
+   "1": [
+    {
+     "mode": "road",
+     "km": 158,
+     "time": "about 3 h",
+     "each": true
+    }
+   ]
+  },
+  "from": "Marrakech"
+ }
+}

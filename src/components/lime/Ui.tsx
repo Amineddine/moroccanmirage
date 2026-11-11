@@ -89,6 +89,7 @@ export function Hero({
   quick,
   position = "50% 40%",
   below,
+  overlay,
 }: {
   p: Photo;
   children: ReactNode;
@@ -98,12 +99,15 @@ export function Hero({
   position?: string;
   /** Copy sits below the photograph rather than on its sky. */
   below?: boolean;
+  /** Drawn over the photograph, under the copy (the home page's map). */
+  overlay?: ReactNode;
 }) {
   return (
     <section className={`hero${short ? " hero--short" : ""}${quick ? " hero--quick" : ""}${below ? " hero--below" : ""}`}>
       <div className="hero__ph">
         <Image src={p.src} alt={p.alt} fill priority sizes="100vw" style={{ objectPosition: position }} />
         <div className="hero__shade" aria-hidden="true" />
+        {overlay}
         {caption !== false && !below && <p className="hero__cap">{caption ?? p.caption}</p>}
         {!below && <span className="hero__axis" aria-hidden="true" />}
       </div>

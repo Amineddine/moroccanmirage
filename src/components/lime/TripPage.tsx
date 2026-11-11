@@ -82,6 +82,18 @@ export default function TripPage({ t }: { t: TripView }) {
               </p>
             ))}
           </div>
+          {t.highlights && t.highlights.length > 0 && (
+            <div className="brief">
+              <h2 className="t-label">The journey in brief</h2>
+              <ul className="ticks">
+                {t.highlights.map((h, i) => (
+                  <li key={h} className="rv" style={d(i * 90)}>
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 

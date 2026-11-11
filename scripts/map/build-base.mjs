@@ -6,6 +6,11 @@ import { geoConicConformal, geoPath } from 'd3-geo';
 import { contours } from 'd3-contour';
 import { PNG } from 'pngjs';
 import simplify from 'simplify-js';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// Run from anywhere: sources/ (fetched, not committed) in, cache/base.json out.
+const here = (...p) => path.join(path.dirname(fileURLToPath(import.meta.url)), ...p);
 
 // Frame of the whole route set: Tangier to Tata, the Atlantic to Figuig.
 const BOX = { west: -11.2, east: -0.85, south: 28.45, north: 35.95 };
@@ -36,7 +41,7 @@ const pathFromRings = (rings, closed, tol) => {
 const polysOf = g => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates);
 
 // 1. Land.
-const countries = JSON.parse(fs.readFileSync('raw/mar.geojson'));
+const countries = JSON.parse(fs.readFileSync(here('sources', 'mar.geojson')));
 const land = {};
 for (const f of countries.features) {
   const a3 = f.properties.ADM0_A3;
@@ -68,7 +73,7 @@ const Z = 8, T = 256, x0 = 119, x1 = 127, y0 = 100, y1 = 107;
 const GW = (x1 - x0 + 1) * T, GH = (y1 - y0 + 1) * T;
 const grid = new Float32Array(GW * GH);
 for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
-  const png = PNG.sync.read(fs.readFileSync(`tiles/8/${x}_${y}.png`));
+  const png = PNG.sync.read(fs.readFileSync(here('sources', 'tiles', '8', `${x}_${y}.png`)));
   for (let j = 0; j < T; j++) for (let i = 0; i < T; i++) {
     const q = (j * T + i) * 4;
     grid[((y - y0) * T + j) * GW + (x - x0) * T + i] = png.data[q] * 256 + png.data[q + 1] + png.data[q + 2] / 256 - 32768;
@@ -95,12 +100,12 @@ for (const cc of contours().size([GW, GH]).thresholds(LEVELS)(sm)) {
 }
 
 // 4. Rivers (OSM relations, selected by name).
-const rv = JSON.parse(fs.readFileSync('raw/rivers-osm.json'));
+const rv = JSON.parse(fs.readFileSync(here('sources', 'rivers-osm.json')));
 const riverLines = rv.elements.filter(e => e.type === 'way' && e.geometry).map(e => e.geometry.map(g => [g.lon, g.lat])).filter(l => l.some(p => inBox(p, 0)));
 const rivers = pathFromRings(riverLines, false, 0.6);
 
 // 5. Railways (OSM main and branch lines), very fine context.
-const rl = JSON.parse(fs.readFileSync('raw/rail.json'));
+const rl = JSON.parse(fs.readFileSync(here('sources', 'rail.json')));
 const rail = pathFromRings(rl.elements.filter(e => e.geometry).map(e => e.geometry.map(g => [g.lon, g.lat])), false, 0.5);
 
 const base = {
@@ -108,8 +113,6 @@ const base = {
   proj: { parallels: [29.5, 35], rotate: [6, 0], scale: proj.scale(), translate: proj.translate() },
   land, border, relief, rivers, rail,
 };
-fs.writeFileSync('base.json', JSON.stringify(base));
-fs.writeFileSync('dem8.json', JSON.stringify({ x0, y0, GW, GH, Z, T }));
-fs.writeFileSync('dem8.bin', Buffer.from(grid.buffer));
+fs.writeFileSync(here('cache', 'base.json'), JSON.stringify(base));
 const kb = o => (JSON.stringify(o).length / 1024).toFixed(0) + 'KB';
 console.log('frame', FRAME, 'land', kb(land), 'relief', kb(relief), 'rivers', kb(rivers), 'rail', kb(rail));

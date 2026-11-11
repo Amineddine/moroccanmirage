@@ -100,4 +100,9 @@ export const GAZ = {
   igarnane: { name: 'Igarnane', ll: [31.06, -6.94], q: 'Igarnane, Ouarzazate, Morocco' },
   'akka-nait-sidi': { name: 'Akka Nait Sidi (Tissint)', ll: [29.911, -7.334], q: 'Akka Nait Sidi, Morocco' },
   fint: { name: 'Fint oasis', ll: [30.88, -6.99], q: 'Fint, Ouarzazate, Morocco' },
+  // Added for the day trips and the site's own place ids (src/data/geo.ts).
+  'ziz-gorges': { name: 'Ziz gorges', ll: [32.05, -4.4], q: 'Gorges du Ziz, Morocco' },
+  imlil: { name: 'Imlil', ll: [31.137, -7.92], q: 'Imlil, Al Haouz, Morocco' },
+  'setti-fatma': { name: 'Setti Fatma', ll: [31.225, -7.677], q: 'Setti Fatma, Morocco' },
+  palmeraie: { name: 'The Palmeraie', ll: [31.672, -7.958], q: 'Palmeraie, Marrakech, Morocco' },
 };
