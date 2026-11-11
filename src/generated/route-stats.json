@@ -68,7 +68,20 @@
    ],
    "12": []
   },
-  "profileDay": 8
+  "profileDay": 8,
+  "overnight": {
+   "1": "Rabat",
+   "2": "Chefchaouen",
+   "3": "Fes",
+   "4": "Fes",
+   "5": "Erfoud",
+   "6": "Erg Chebbi",
+   "7": "Skoura",
+   "8": "Marrakech",
+   "9": "Marrakech",
+   "10": "Essaouira",
+   "11": "Casablanca"
+  }
  },
  "marrakech-3-days-desert": {
   "days": {
@@ -94,7 +107,11 @@
     }
    ]
   },
-  "profileDay": 1
+  "profileDay": 1,
+  "overnight": {
+   "1": "Dades Valley",
+   "2": "Erg Chebbi"
+  }
  },
  "marrakech-3-days-fes": {
   "days": {
@@ -120,7 +137,11 @@
     }
    ]
   },
-  "profileDay": 1
+  "profileDay": 1,
+  "overnight": {
+   "1": "Dades Valley",
+   "2": "Erg Chebbi"
+  }
  },
  "marrakech-4-days": {
   "days": {
@@ -153,7 +174,12 @@
     }
    ]
   },
-  "profileDay": 1
+  "profileDay": 1,
+  "overnight": {
+   "1": "Ouarzazate",
+   "2": "Dades Valley",
+   "3": "Erg Chebbi"
+  }
  },
  "marrakech-5-days": {
   "days": {
@@ -187,7 +213,13 @@
     }
    ]
   },
-  "profileDay": 1
+  "profileDay": 1,
+  "overnight": {
+   "1": "Ouarzazate",
+   "2": "Dades Valley",
+   "3": "Erg Chebbi",
+   "4": "Erg Chebbi"
+  }
  },
  "marrakech-6-days": {
   "days": {
@@ -228,7 +260,14 @@
     }
    ]
   },
-  "profileDay": 1
+  "profileDay": 1,
+  "overnight": {
+   "1": "Ouarzazate",
+   "2": "Dades Valley",
+   "3": "Erg Chebbi",
+   "4": "Fes",
+   "5": "Fes"
+  }
  },
  "marrakech-8-days": {
   "days": {
@@ -271,7 +310,16 @@
     }
    ]
   },
-  "profileDay": 3
+  "profileDay": 3,
+  "overnight": {
+   "1": "Marrakech",
+   "2": "Marrakech",
+   "3": "Dades Valley",
+   "4": "Erg Chebbi",
+   "5": "Fes",
+   "6": "Fes",
+   "7": "Chefchaouen"
+  }
  },
  "marrakech-10-days": {
   "days": {
@@ -328,7 +376,18 @@
     }
    ]
   },
-  "profileDay": 3
+  "profileDay": 3,
+  "overnight": {
+   "1": "Marrakech",
+   "2": "Marrakech",
+   "3": "Ouarzazate",
+   "4": "Dades Valley",
+   "5": "Erg Chebbi",
+   "6": "Fes",
+   "7": "Fes",
+   "8": "Chefchaouen",
+   "9": "Rabat"
+  }
  },
  "casablanca-15-days": {
   "days": {
@@ -402,7 +461,23 @@
     }
    ]
   },
-  "profileDay": 11
+  "profileDay": 11,
+  "overnight": {
+   "1": "Casablanca",
+   "2": "Rabat",
+   "3": "Chefchaouen",
+   "4": "Chefchaouen",
+   "5": "Fes",
+   "6": "Fes",
+   "7": "Erg Chebbi",
+   "8": "Erg Chebbi",
+   "9": "Dades Valley",
+   "10": "Ouarzazate",
+   "11": "Marrakech",
+   "12": "Marrakech",
+   "13": "Essaouira",
+   "14": "Essaouira"
+  }
  },
  "casablanca-6-days": {
   "days": {
@@ -437,7 +512,14 @@
     }
    ]
   },
-  "profileDay": 6
+  "profileDay": 6,
+  "overnight": {
+   "1": "Casablanca",
+   "2": "Fes",
+   "3": "Fes",
+   "4": "Erg Chebbi",
+   "5": "Dades Valley"
+  }
  },
  "casablanca-8-days": {
   "days": {
@@ -480,7 +562,16 @@
    ],
    "8": []
   },
-  "profileDay": 7
+  "profileDay": 7,
+  "overnight": {
+   "1": "Casablanca",
+   "2": "Chefchaouen",
+   "3": "Fes",
+   "4": "Fes",
+   "5": "Erg Chebbi",
+   "6": "Dades Valley",
+   "7": "Marrakech"
+  }
  },
  "casablanca-10-days": {
   "days": {
@@ -531,7 +622,18 @@
    ],
    "10": []
   },
-  "profileDay": 9
+  "profileDay": 9,
+  "overnight": {
+   "1": "Casablanca",
+   "2": "Rabat",
+   "3": "Chefchaouen",
+   "4": "Fes",
+   "5": "Fes",
+   "6": "Erg Chebbi",
+   "7": "Erg Chebbi",
+   "8": "Dades Valley",
+   "9": "Marrakech"
+  }
  },
  "casablanca-12-days": {
   "days": {
@@ -596,7 +698,20 @@
     }
    ]
   },
-  "profileDay": 9
+  "profileDay": 9,
+  "overnight": {
+   "1": "Casablanca",
+   "2": "Rabat",
+   "3": "Chefchaouen",
+   "4": "Fes",
+   "5": "Fes",
+   "6": "Erg Chebbi",
+   "7": "Erg Chebbi",
+   "8": "Dades Valley",
+   "9": "Marrakech",
+   "10": "Marrakech",
+   "11": "Essaouira"
+  }
  },
  "tangier-8-days": {
   "days": {
@@ -639,7 +754,16 @@
    ],
    "8": []
   },
-  "profileDay": 7
+  "profileDay": 7,
+  "overnight": {
+   "1": "Tangier",
+   "2": "Chefchaouen",
+   "3": "Fes",
+   "4": "Fes",
+   "5": "Erg Chebbi",
+   "6": "Dades Valley",
+   "7": "Marrakech"
+  }
  },
  "tangier-10-days": {
   "days": {
@@ -684,7 +808,18 @@
    ],
    "10": []
   },
-  "profileDay": 9
+  "profileDay": 9,
+  "overnight": {
+   "1": "Tangier",
+   "2": "Chefchaouen",
+   "3": "Chefchaouen",
+   "4": "Fes",
+   "5": "Fes",
+   "6": "Erg Chebbi",
+   "7": "Erg Chebbi",
+   "8": "Dades Valley",
+   "9": "Marrakech"
+  }
  },
  "tangier-14-days": {
   "days": {
@@ -751,7 +886,22 @@
     }
    ]
   },
-  "profileDay": 10
+  "profileDay": 10,
+  "overnight": {
+   "1": "Tangier",
+   "2": "Tangier",
+   "3": "Chefchaouen",
+   "4": "Fes",
+   "5": "Fes",
+   "6": "Erg Chebbi",
+   "7": "Erg Chebbi",
+   "8": "Dades Valley",
+   "9": "Ouarzazate",
+   "10": "Marrakech",
+   "11": "Marrakech",
+   "12": "Essaouira",
+   "13": "Essaouira"
+  }
  },
  "tangier-12-days": {
   "days": {
@@ -816,7 +966,20 @@
     }
    ]
   },
-  "profileDay": 8
+  "profileDay": 8,
+  "overnight": {
+   "1": "Tangier",
+   "2": "Chefchaouen",
+   "3": "Fes",
+   "4": "Fes",
+   "5": "Erg Chebbi",
+   "6": "Erg Chebbi",
+   "7": "Dades Valley",
+   "8": "Marrakech",
+   "9": "Marrakech",
+   "10": "Casablanca",
+   "11": "Asilah"
+  }
  },
  "fes-4-days-desert": {
   "days": {
@@ -842,6 +1005,11 @@
      "time": "about 3 h 30"
     }
    ]
+  },
+  "overnight": {
+   "1": "Erg Chebbi",
+   "2": "Erg Chebbi",
+   "3": "Midelt"
   }
  },
  "fes-10-days": {
@@ -899,7 +1067,18 @@
     }
    ]
   },
-  "profileDay": 6
+  "profileDay": 6,
+  "overnight": {
+   "1": "Fes",
+   "2": "Chefchaouen",
+   "3": "Rabat",
+   "4": "Marrakech",
+   "5": "Marrakech",
+   "6": "Dades Valley",
+   "7": "Erg Chebbi",
+   "8": "Erg Chebbi",
+   "9": "Midelt"
+  }
  },
  "fes-6-days": {
   "days": {
@@ -934,7 +1113,14 @@
     }
    ]
   },
-  "profileDay": 6
+  "profileDay": 6,
+  "overnight": {
+   "1": "Fes",
+   "2": "Fes",
+   "3": "Erg Chebbi",
+   "4": "Dades Valley",
+   "5": "Ouarzazate"
+  }
  },
  "fes-3-days-merzouga": {
   "days": {
@@ -953,6 +1139,10 @@
      "time": "about 7 h 30 with stops"
     }
    ]
+  },
+  "overnight": {
+   "1": "Erg Chebbi",
+   "2": "Erg Chebbi"
   }
  },
  "fes-3-days-desert": {
@@ -979,7 +1169,11 @@
     }
    ]
   },
-  "profileDay": 3
+  "profileDay": 3,
+  "overnight": {
+   "1": "Erg Chebbi",
+   "2": "Dades Valley"
+  }
  },
  "fes-4-days-marrakech": {
   "days": {
@@ -1006,7 +1200,12 @@
     }
    ]
   },
-  "profileDay": 4
+  "profileDay": 4,
+  "overnight": {
+   "1": "Erg Chebbi",
+   "2": "Erg Chebbi",
+   "3": "Dades Valley"
+  }
  },
  "a-family-week-in-the-kasbah-valleys": {
   "days": {

@@ -470,7 +470,13 @@ for (const t of trips) {
   placeLabels(stops, lineXY, viewBox);
   const data = { viewBox, layers: layersFor(viewBox), legs: legsOut, stops, stopOfDay, ...(profile ? { profile } : {}) };
   fs.writeFileSync(root('public', 'maps', `${t.id}.json`), JSON.stringify(data));
-  stats[t.id] = { days: dayStats, ...(profile ? { profileDay: profile.day } : {}), ...(t.source === 'day' ? { from: place(t.start).name } : {}) };
+  stats[t.id] = {
+    days: dayStats,
+    ...(profile ? { profileDay: profile.day } : {}),
+    ...(t.source === 'day' ? { from: place(t.start).name } : {}),
+    // The site's own tours: where each night is spent, from the corrected route (src/lib/trip.ts shows it).
+    ...(t.source === 'site' ? { overnight: Object.fromEntries(t.days.filter((d) => d.day <= t.nights).map((d) => [String(d.day), place(d.stop).name])) } : {}),
+  };
   if (t.source !== 'day') {
     // Legs that meet run on as one line; a leg that starts elsewhere (after a there-and-back or a walk) starts a new one.
     const runs = [];

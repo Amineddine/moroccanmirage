@@ -7,6 +7,7 @@ import { journeys, KIND_LABEL, type Kind } from "@/lib/journeys";
 import type { Price } from "@/lib/price";
 import type { RegionId } from "@/data/places";
 import sketches from "@/generated/sketches.json";
+import { CITY_TOUR_PRICES } from "@/data/prices";
 
 /**
  * One list of everything bookable as a journey: the 22 city tours, the Grand
@@ -59,7 +60,11 @@ export function catalog(): Entry[] {
       nights: r.nights,
       route: routeSummary(r.stops).replace(/ → /g, " to "),
       regions: r.regions,
-      price: grand ? { amount: GRAND_TRAVERSE.priceFrom, currency: "USD", basis: "per person" } : null,
+      price: grand
+        ? { amount: GRAND_TRAVERSE.priceFrom, currency: "USD", basis: "per person" }
+        : CITY_TOUR_PRICES[r.id]
+          ? { amount: CITY_TOUR_PRICES[r.id], currency: "USD", basis: "per person" }
+          : null,
       photo: leadPhoto(r.stops, r.id) ?? (t ? photo(t.image) ?? null : null),
       tagline: r.tagline,
       dated: grand,

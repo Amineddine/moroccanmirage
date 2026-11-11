@@ -10,6 +10,7 @@ import { GRAND_TRAVERSE, GRAND_DAYS, GRAND_INCLUDED, GRAND_EXCLUDED, GRAND_PRACT
 import { SITE_FAQ } from "@/data/faq";
 import type { Price } from "@/lib/price";
 import stats from "@/generated/route-stats.json";
+import { CITY_TOUR_PRICES } from "@/data/prices";
 
 /** What a journey page shows, whatever the journey's source. */
 /** `loop`: km is the whole there-and-back; `each`: km is one way and the day returns the same way. */
@@ -68,7 +69,7 @@ export type TripView = {
   dates?: string;
 };
 
-type Stats = Record<string, { days: Record<string, LegView[]>; profileDay?: number }>;
+type Stats = Record<string, { days: Record<string, LegView[]>; profileDay?: number; overnight?: Record<string, string> }>;
 const S = stats as Stats;
 
 const MODE_WORD: Record<Mode, string> = { road: "road", rail: "rail", foot: "on foot", camel: "camel", track: "desert track" };
@@ -97,6 +98,20 @@ export function fromTour(t: Tour): TripView {
     profile: st?.profileDay === d.day,
   }));
   const city = CITY_META[t.city];
+  // Half board on every city tour (client decision, session 2): dinner the first evening,
+  // breakfast and dinner each full day, breakfast on the last morning; lunch is not included.
+  const nightOf = (n: number) => st?.overnight?.[String(n)];
+  const desert = (n: number) => nightOf(n) === "Erg Chebbi";
+  for (const d of days) {
+    const night = nightOf(d.day);
+    Object.assign(d, {
+      overnight: night ? (desert(d.day) ? "Erg Chebbi, in a camp among the dunes" : night) : undefined,
+      meals: d.day === 1 ? "Dinner" : d.day > t.nights ? "Breakfast" : "Breakfast and dinner",
+      lodging: night ? (desert(d.day) ? "A desert camp among the dunes" : "A hand-picked hotel or riad") : undefined,
+    });
+  }
+  const camp = days.some((d) => desert(d.day));
+  const price = CITY_TOUR_PRICES[t.id];
   return {
     id: t.id,
     href: `/tours/${t.city}/${t.id}`,
@@ -111,12 +126,27 @@ export function fromTour(t: Tour): TripView {
     end: routeSummary(r.stops).split(" → ").pop() ?? city.name,
     tagline: t.tagline,
     intro: [imperial(t.summary)],
-    price: null,
+    price: price ? { amount: price, currency: "USD", basis: "per person" } : null,
     hero,
     itinerary: days,
-    included: [...INCLUDED],
-    excluded: [...EXCLUDED],
+    // The tour's own inclusions (data/tours.ts INCLUDED / EXCLUDED), written out in full.
+    included: [
+      "A private driver and air-conditioned vehicle (SUV or minivan) for the whole journey",
+      `Pick-up from your hotel or riad in ${city.name} and drop-off at the end`,
+      camp ? "Hand-picked hotels and riads, and a night in a desert camp among the dunes of Erg Chebbi" : "Hand-picked hotels and riads",
+      "Breakfast and dinner every day: dinner on the first evening, breakfast on the last morning",
+      "Local guides where the day names a guided visit",
+      ...(camp ? ["A camel trek into the dunes, one camel per person", "Sandboarding in the dunes, if you would like to try"] : []),
+      "Stops wherever you ask",
+    ],
+    excluded: ["International flights", "Travel insurance", "Lunches", "Drinks", "Entrance tickets to monuments and museums", "Tips for your driver and guides", "Personal expenses"],
     notes: [],
+    practical: [
+      { label: "Travel", value: "By road in a private air-conditioned vehicle with your own driver; every leg and its distance is listed day by day." },
+      { label: "Meals", value: "Half board: breakfast and dinner each day; lunch is yours to choose on the road." },
+      { label: "Accommodation", value: camp ? "Hand-picked hotels and riads, and a desert camp among the dunes of Erg Chebbi." : "Hand-picked hotels and riads." },
+      { label: "Private", value: "Your party only, on your own dates; the route and the pace can be changed when you ask for your plan." },
+    ],
     travel: "By road, with your own driver",
     related: catalog().filter((e) => e.city === t.city && e.id !== t.id).slice(0, 3),
     faq: SITE_FAQ.slice(0, 6),
