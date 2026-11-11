@@ -1,4 +1,4 @@
-export type CityId = "marrakech" | "casablanca" | "tangier" | "fes";
+export type CityId = "marrakech" | "casablanca" | "tangier" | "fes" | "agadir" | "ouarzazate" | "oujda";
 
 export type ItineraryDay = {
   day: number;
@@ -70,6 +70,30 @@ export const CITY_META: Record<
     image: "/TOURS FROM FES.avif",
     intro:
       "The world's oldest living medina. From Fes, cedar forests and the Ziz Valley's million palms lead straight to the highest dunes in Morocco.",
+  },
+  agadir: {
+    name: "Agadir",
+    epithet: "The Atlantic south",
+    coordinates: "30.4278° N — 9.5981° W",
+    image: "",
+    intro:
+      "Agadir's airport opens the far south-west: the granite of the Anti-Atlas around Tafraoute, the palm oases of Tata, and the long, empty coast toward Sidi Ifni.",
+  },
+  ouarzazate: {
+    name: "Ouarzazate",
+    epithet: "The edge of the south",
+    coordinates: "30.9335° N — 6.9370° W",
+    image: "/photos/aitbenahddou-kasbah.jpg",
+    intro:
+      "A small airport on the south side of the High Atlas, half an hour from Aït Benhaddou, and the starting point for the walking routes across Jebel Saghro.",
+  },
+  oujda: {
+    name: "Oujda",
+    epithet: "The east",
+    coordinates: "34.6814° N — 1.9086° W",
+    image: "",
+    intro:
+      "The largest city of Morocco's east, close to the Algerian border, and the start of the desert railway south across the steppe to Bouarfa.",
   },
 };
 
@@ -1402,4 +1426,4 @@ export const TOURS_BY_CITY = (city: CityId) => TOURS.filter((t) => t.city === ci
 export const getTour = (city: CityId, id: string) =>
   TOURS.find((t) => t.city === city && t.id === id);
 
-export const CITY_IDS: CityId[] = ["marrakech", "casablanca", "tangier", "fes"];
+export const CITY_IDS: CityId[] = ["marrakech", "casablanca", "tangier", "fes", "agadir", "ouarzazate", "oujda"];

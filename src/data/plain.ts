@@ -98,6 +98,9 @@ export const AIRPORTS: Record<string, { code: string; name: string }> = {
   casablanca: { code: "CMN", name: "Casablanca Mohammed V" },
   fes: { code: "FEZ", name: "Fès–Saïs" },
   tangier: { code: "TNG", name: "Tangier Ibn Battouta" },
+  agadir: { code: "AGA", name: "Agadir Al Massira" },
+  ouarzazate: { code: "OZZ", name: "Ouarzazate" },
+  oujda: { code: "OUD", name: "Oujda Angads" },
 };
 
 export type MarketId = "us" | "uk" | "au";

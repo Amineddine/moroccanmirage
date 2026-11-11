@@ -1,0 +1,1880 @@
+[
+ {
+  "ref": "MERZOUGAEN04JOURS",
+  "day": 1,
+  "route": "MARRAKECH - OUARZAZATE - TINGHIR",
+  "via": [
+   "marrakech",
+   "tichka",
+   "ouarzazate",
+   "skoura",
+   "kelaat-mgouna",
+   "tinghir"
+  ],
+  "note": "",
+  "srcKm": 363,
+  "srcMin": 360,
+  "srcDrive": "6 h (363 Km)",
+  "osrmKm": 359,
+  "osrmMin": 411,
+  "diffPct": -1
+ },
+ {
+  "ref": "MERZOUGAEN04JOURS",
+  "day": 2,
+  "route": "TINGHIR - MERZOUGA",
+  "via": [
+   "tinghir",
+   "tinejdad",
+   "erfoud",
+   "rissani",
+   "merzouga"
+  ],
+  "note": "",
+  "srcKm": 196,
+  "srcMin": 180,
+  "srcDrive": "3 h (196 Km)",
+  "osrmKm": 205,
+  "osrmMin": 233,
+  "diffPct": 5
+ },
+ {
+  "ref": "MERZOUGAEN04JOURS",
+  "day": 4,
+  "route": "MERZOUGA - MARRAKECH",
+  "via": [
+   "merzouga",
+   "rissani",
+   "alnif",
+   "tinghir",
+   "ouarzazate",
+   "tichka",
+   "marrakech"
+  ],
+  "note": "",
+  "srcKm": 564,
+  "srcMin": 525,
+  "srcDrive": "8 h 45 min (564 Km)",
+  "osrmKm": 564,
+  "osrmMin": 655,
+  "diffPct": 0
+ },
+ {
+  "ref": "TRNDESERT",
+  "day": 1,
+  "route": "ARRIVÉE à CASABLANCA - RABAT",
+  "via": [
+   "casablanca",
+   "rabat"
+  ],
+  "note": "",
+  "srcKm": 90,
+  "srcMin": 80,
+  "srcDrive": "1 h 20 min (90 Km)",
+  "osrmKm": 89,
+  "osrmMin": 68,
+  "diffPct": -1
+ },
+ {
+  "ref": "TRNDESERT",
+  "day": 6,
+  "route": "BOUARFA – MERZOUGA",
+  "via": [
+   "bouarfa",
+   "errachidia",
+   "erfoud",
+   "merzouga"
+  ],
+  "note": "",
+  "srcKm": 350,
+  "srcMin": 330,
+  "srcDrive": "5 h 30 min (350 Km)",
+  "osrmKm": 391,
+  "osrmMin": 369,
+  "diffPct": 12
+ },
+ {
+  "ref": "TRNDESERT",
+  "day": 7,
+  "route": "MERZOUGA – ERFOUD – TINGHIR",
+  "via": [
+   "merzouga",
+   "rissani",
+   "erfoud",
+   "tinejdad",
+   "tinghir"
+  ],
+  "note": "",
+  "srcKm": 210,
+  "srcMin": 180,
+  "srcDrive": "3 h (210 Km)",
+  "osrmKm": 205,
+  "osrmMin": 233,
+  "diffPct": -2
+ },
+ {
+  "ref": "TRNDESERT",
+  "day": 8,
+  "route": "TINGHIR  – MARRAKECH",
+  "via": [
+   "tinghir",
+   "ouarzazate",
+   "ait-ben-haddou",
+   "tichka",
+   "marrakech"
+  ],
+  "note": "",
+  "srcKm": 365,
+  "srcMin": 390,
+  "srcDrive": "6 h 30 min (365 Km)",
+  "osrmKm": 370,
+  "osrmMin": 435,
+  "diffPct": 1
+ },
+ {
+  "ref": "RAKSKRZAT",
+  "day": 3,
+  "route": "MARRAKECH – DEMNATE – SKOURA",
+  "via": [
+   "marrakech",
+   "demnate",
+   "imi-n-ifri",
+   "skoura"
+  ],
+  "note": "Mountain road over Tizi n'Outfi; routing may choose another pass",
+  "srcKm": 270,
+  "srcMin": 345,
+  "srcDrive": "5 h 45 min (270 Km)",
+  "osrmKm": 273,
+  "osrmMin": 333,
+  "diffPct": 1
+ },
+ {
+  "ref": "RAKSKRZAT",
+  "day": 4,
+  "route": "SKOURA - OUARZAZATE",
+  "via": [
+   "skoura",
+   "ouarzazate"
+  ],
+  "note": "",
+  "srcKm": 40,
+  "srcMin": 45,
+  "srcDrive": "45 min (40 Km)",
+  "osrmKm": 44,
+  "osrmMin": 46,
+  "diffPct": 11
+ },
+ {
+  "ref": "RAKSKRZAT",
+  "day": 7,
+  "route": "OUARZAZATE - AIT BEN HADDOU - TELOUET - MARRAKECH",
+  "via": [
+   "ouarzazate",
+   "ait-ben-haddou",
+   "telouet",
+   "tichka",
+   "marrakech"
+  ],
+  "note": "",
+  "srcKm": 200,
+  "srcMin": 300,
+  "srcDrive": "5 h (200 Km)",
+  "osrmKm": 201,
+  "osrmMin": 267,
+  "diffPct": 1
+ },
+ {
+  "ref": "MOROCO20JRS",
+  "day": 2,
+  "route": "CASABLANCA - RABAT avec guide local",
+  "via": [
+   "casablanca",
+   "rabat"
+  ],
+  "note": "",
+  "srcKm": 90,
+  "srcMin": 120,
+  "srcDrive": "2 h (90 Km)",
+  "osrmKm": 89,
+  "osrmMin": 68,
+  "diffPct": -1
+ },
+ {
+  "ref": "MOROCO20JRS",
+  "day": 3,
+  "route": "RABAT - CHEFCHAOUEN",
+  "via": [
+   "rabat",
+   "chefchaouen"
+  ],
+  "note": "",
+  "srcKm": 250,
+  "srcMin": 240,
+  "srcDrive": "4 h (250 Km)",
+  "osrmKm": 245,
+  "osrmMin": 253,
+  "diffPct": -2
+ },
+ {
+  "ref": "MOROCO20JRS",
+  "day": 5,
+  "route": "CHEFCHAOUEN – FES",
+  "via": [
+   "chefchaouen",
+   "fes"
+  ],
+  "note": "",
+  "srcKm": 200,
+  "srcMin": 210,
+  "srcDrive": "3 h 30 min (200 Km)",
+  "osrmKm": 196,
+  "osrmMin": 236,
+  "diffPct": -2
+ },
+ {
+  "ref": "MOROCO20JRS",
+  "day": 7,
+  "route": "FES – VOLUBILIS – MEKNES – FES",
+  "via": [
+   "fes",
+   "volubilis",
+   "meknes",
+   "fes"
+  ],
+  "note": "Blank in source",
+  "srcKm": null,
+  "srcMin": null,
+  "srcDrive": "",
+  "osrmKm": 191,
+  "osrmMin": 174,
+  "diffPct": null
+ },
+ {
+  "ref": "MOROCO20JRS",
+  "day": 8,
+  "route": "FES – MIDELT",
+  "via": [
+   "fes",
+   "ifrane",
+   "azrou",
+   "midelt"
+  ],
+  "note": "",
+  "srcKm": 240,
+  "srcMin": 240,
+  "srcDrive": "4 h (240 Km)",
+  "osrmKm": 204,
+  "osrmMin": 228,
+  "diffPct": -15
+ },
+ {
+  "ref": "MOROCO20JRS",
+  "day": 9,
+  "route": "MIDELT – ERFOUD – RISSANI – MERZOUGA",
+  "via": [
+   "midelt",
+   "errachidia",
+   "erfoud",
+   "rissani",
+   "merzouga"
+  ],
+  "note": "",
+  "srcKm": 270,
+  "srcMin": 270,
+  "srcDrive": "4 h 30 min (270 Km)",
+  "osrmKm": 274,
+  "osrmMin": 295,
+  "diffPct": 1
+ },
+ {
+  "ref": "MOROCO20JRS",
+  "day": 10,
+  "route": "MERZOUGA – TINJDAD – TINGHIR",
+  "via": [
+   "merzouga",
+   "rissani",
+   "erfoud",
+   "tinejdad",
+   "tinghir"
+  ],
+  "note": "",
+  "srcKm": 200,
+  "srcMin": 210,
+  "srcDrive": "3 h 30 min (200 Km)",
+  "osrmKm": 205,
+  "osrmMin": 233,
+  "diffPct": 3
+ },
+ {
+  "ref": "MOROCO20JRS",
+  "day": 12,
+  "route": "TINGHIR – ALNIF – TAZZARINE - ZAGORA",
+  "via": [
+   "tinghir",
+   "alnif",
+   "tazzarine",
+   "zagora"
+  ],
+  "note": "",
+  "srcKm": 240,
+  "srcMin": 210,
+  "srcDrive": "3 h 30 min (240 Km)",
+  "osrmKm": 227,
+  "osrmMin": 266,
+  "diffPct": -5
+ },
+ {
+  "ref": "MOROCO20JRS",
+  "day": 13,
+  "route": "ZAGORA – M’HAMID EL GHIZLANE & Randonnée à dos de dromadaire",
+  "via": [
+   "zagora",
+   "tamegroute",
+   "tagounite",
+   "mhamid"
+  ],
+  "note": "",
+  "srcKm": 90,
+  "srcMin": 90,
+  "srcDrive": "1 h 30 min (90 Km)",
+  "osrmKm": 97,
+  "osrmMin": 124,
+  "diffPct": 8
+ },
+ {
+  "ref": "MOROCO20JRS",
+  "day": 14,
+  "route": "M’HAMID EL GHIZLANE - ZAGORA –OUARZAZATE – AIT BEN HADDOU",
+  "via": [
+   "mhamid",
+   "zagora",
+   "agdz",
+   "ouarzazate",
+   "ait-ben-haddou"
+  ],
+  "note": "",
+  "srcKm": 270,
+  "srcMin": 270,
+  "srcDrive": "4 h 30 min (270 Km)",
+  "osrmKm": 284,
+  "osrmMin": 349,
+  "diffPct": 5
+ },
+ {
+  "ref": "MOROCO20JRS",
+  "day": 15,
+  "route": "AIT BEN HADDOU - TELOUET - MARRAKECH",
+  "via": [
+   "ait-ben-haddou",
+   "telouet",
+   "tichka",
+   "marrakech"
+  ],
+  "note": "",
+  "srcKm": 190,
+  "srcMin": 240,
+  "srcDrive": "4 h (190 Km)",
+  "osrmKm": 172,
+  "osrmMin": 221,
+  "diffPct": -9
+ },
+ {
+  "ref": "MOROCO20JRS",
+  "day": 17,
+  "route": "MARRAKECH – ESSAOUIRA",
+  "via": [
+   "marrakech",
+   "essaouira"
+  ],
+  "note": "",
+  "srcKm": 190,
+  "srcMin": 210,
+  "srcDrive": "3 h 30 min (190 Km)",
+  "osrmKm": 185,
+  "osrmMin": 162,
+  "diffPct": -3
+ },
+ {
+  "ref": "MOROCO20JRS",
+  "day": 19,
+  "route": "ESSAOUIRA - SAFI - CASABLANCA",
+  "via": [
+   "essaouira",
+   "safi",
+   "el-jadida",
+   "casablanca"
+  ],
+  "note": "",
+  "srcKm": 380,
+  "srcMin": 255,
+  "srcDrive": "4 h 15 min (380 Km)",
+  "osrmKm": 369,
+  "osrmMin": 292,
+  "diffPct": -3
+ },
+ {
+  "ref": "LUXSRAK",
+  "day": 3,
+  "route": "Excursion d'OUZOUD",
+  "via": [
+   "marrakech",
+   "ouzoud"
+  ],
+  "note": "One way; the day returns to Marrakech",
+  "srcKm": 160,
+  "srcMin": 155,
+  "srcDrive": "2 h 35 min (160 Km)",
+  "osrmKm": 158,
+  "osrmMin": 179,
+  "diffPct": -1
+ },
+ {
+  "ref": "LUXSRAK",
+  "day": 4,
+  "route": "MARRAKECH - DÉSERT AGAFAY",
+  "via": [
+   "marrakech",
+   "agafay"
+  ],
+  "note": "",
+  "srcKm": 35,
+  "srcMin": 60,
+  "srcDrive": "1 h (35 Km)",
+  "osrmKm": 41,
+  "osrmMin": 56,
+  "diffPct": 16
+ },
+ {
+  "ref": "LUXSRAK",
+  "day": 5,
+  "route": "AGAFAY - OUIRGANE - TINMEL - ASNI",
+  "via": [
+   "agafay",
+   "asni",
+   "ouirgane",
+   "tinmel",
+   "asni"
+  ],
+  "note": "",
+  "srcKm": 70,
+  "srcMin": 85,
+  "srcDrive": "1 h 25 min (70 Km)",
+  "osrmKm": 169,
+  "osrmMin": 243,
+  "diffPct": 141
+ },
+ {
+  "ref": "LUXSRAK",
+  "day": 7,
+  "route": "ASNI - MARRAKECH - DÉPART",
+  "via": [
+   "asni",
+   "marrakech"
+  ],
+  "note": "",
+  "srcKm": 50,
+  "srcMin": 60,
+  "srcDrive": "1 h (50 Km)",
+  "osrmKm": 51,
+  "osrmMin": 59,
+  "diffPct": 2
+ },
+ {
+  "ref": "VIMPMATLS",
+  "day": 3,
+  "route": "MARRAKECH - RABAT",
+  "via": [
+   "marrakech",
+   "rabat"
+  ],
+  "note": "",
+  "srcKm": 330,
+  "srcMin": 210,
+  "srcDrive": "3 h 30 min (330 Km)",
+  "osrmKm": 318,
+  "osrmMin": 216,
+  "diffPct": -4
+ },
+ {
+  "ref": "VIMPMATLS",
+  "day": 4,
+  "route": "RABAT – MEKNES – FES",
+  "via": [
+   "rabat",
+   "meknes",
+   "fes"
+  ],
+  "note": "",
+  "srcKm": 220,
+  "srcMin": 180,
+  "srcDrive": "3 h (220 Km)",
+  "osrmKm": 213,
+  "osrmMin": 160,
+  "diffPct": -3
+ },
+ {
+  "ref": "VIMPMATLS",
+  "day": 6,
+  "route": "FES – IFRANE  - BIN EL OUIDANE",
+  "via": [
+   "fes",
+   "ifrane",
+   "azrou",
+   "ain-leuh",
+   "khenifra",
+   "beni-mellal",
+   "afourer",
+   "bin-el-ouidane"
+  ],
+  "note": "",
+  "srcKm": 350,
+  "srcMin": 390,
+  "srcDrive": "6 h 30 min (350 Km)",
+  "osrmKm": 355,
+  "osrmMin": 405,
+  "diffPct": 1
+ },
+ {
+  "ref": "VIMPMATLS",
+  "day": 7,
+  "route": "BIN EL OUIDANE - CASCADES D'OUZOUD - MARRAKECH",
+  "via": [
+   "bin-el-ouidane",
+   "azilal",
+   "ouzoud",
+   "tanant",
+   "demnate",
+   "marrakech"
+  ],
+  "note": "Source drive time reads \"330 h\"",
+  "srcKm": 220,
+  "srcMin": 19800,
+  "srcDrive": "330 h (220 Km)",
+  "osrmKm": 228,
+  "osrmMin": 286,
+  "diffPct": 4
+ },
+ {
+  "ref": "TATATLNTC",
+  "day": 2,
+  "route": "AGADIR – TAROUDANT",
+  "via": [
+   "agadir",
+   "taroudant"
+  ],
+  "note": "",
+  "srcKm": 82,
+  "srcMin": 90,
+  "srcDrive": "1 h 30 min (82 Km)",
+  "osrmKm": 82,
+  "osrmMin": 79,
+  "diffPct": 0
+ },
+ {
+  "ref": "TATATLNTC",
+  "day": 3,
+  "route": "TAROUDANT – AKKA NAIT SIDI",
+  "via": [
+   "taroudant",
+   "taliouine",
+   "tissint",
+   "akka-nait-sidi"
+  ],
+  "note": "",
+  "srcKm": 265,
+  "srcMin": 230,
+  "srcDrive": "3 h 50 min (265 Km)",
+  "osrmKm": 266,
+  "osrmMin": 257,
+  "diffPct": 0
+ },
+ {
+  "ref": "TATATLNTC",
+  "day": 4,
+  "route": "AKKA NAIT SIDI – TATA",
+  "via": [
+   "akka-nait-sidi",
+   "tata"
+  ],
+  "note": "",
+  "srcKm": 75,
+  "srcMin": 60,
+  "srcDrive": "1 h (75 Km)",
+  "osrmKm": 70,
+  "osrmMin": 68,
+  "diffPct": -7
+ },
+ {
+  "ref": "TATATLNTC",
+  "day": 5,
+  "route": "TATA – AMTOUDI",
+  "via": [
+   "tata",
+   "akka",
+   "icht",
+   "amtoudi"
+  ],
+  "note": "",
+  "srcKm": 230,
+  "srcMin": 180,
+  "srcDrive": "3 h (230 Km)",
+  "osrmKm": 219,
+  "osrmMin": 236,
+  "diffPct": -5
+ },
+ {
+  "ref": "TATATLNTC",
+  "day": 6,
+  "route": "AMTOUDI – BOU JERIF",
+  "via": [
+   "amtoudi",
+   "bou-izakarn",
+   "guelmim",
+   "fort-bou-jerif"
+  ],
+  "note": "",
+  "srcKm": 155,
+  "srcMin": 150,
+  "srcDrive": "2 h 30 min (155 Km)",
+  "osrmKm": 156,
+  "osrmMin": 208,
+  "diffPct": 1
+ },
+ {
+  "ref": "TATATLNTC",
+  "day": 7,
+  "route": "BOU JERIF – SIDI IFNI – EL GZIRA – AGADIR",
+  "via": [
+   "fort-bou-jerif",
+   "guelmim",
+   "sidi-ifni",
+   "legzira",
+   "tiznit",
+   "agadir"
+  ],
+  "note": "",
+  "srcKm": 260,
+  "srcMin": 270,
+  "srcDrive": "4 h 30 min (260 Km)",
+  "osrmKm": 266,
+  "osrmMin": 329,
+  "diffPct": 2
+ },
+ {
+  "ref": "TREKDRA",
+  "day": 2,
+  "route": "MARRAKECH - OUARZAZATE - RASSE ANKHAL",
+  "via": [
+   "marrakech",
+   "tichka",
+   "ouarzazate",
+   "agdz",
+   "zagora",
+   "tagounite",
+   "mhamid"
+  ],
+  "note": "Road part only; the day ends with 2 h on foot",
+  "srcKm": 448,
+  "srcMin": 440,
+  "srcDrive": "7 h 20 min (448 Km)",
+  "osrmKm": 446,
+  "osrmMin": 524,
+  "diffPct": 0
+ },
+ {
+  "ref": "TREKDRA",
+  "day": 7,
+  "route": "ERG BOUGARNE - OUARZAZATE - MARRAKECH",
+  "via": [
+   "tagounite",
+   "zagora",
+   "ouarzazate",
+   "tichka",
+   "marrakech"
+  ],
+  "note": "Pick-up point near Erg Bouguern is not named; measured from Tagounite",
+  "srcKm": 351,
+  "srcMin": 360,
+  "srcDrive": "6 h (351 Km)",
+  "osrmKm": 416,
+  "osrmMin": 486,
+  "diffPct": 18
+ },
+ {
+  "ref": "MERDSRT8J",
+  "day": 2,
+  "route": "AGADIR - TAFRAOUTE",
+  "via": [
+   "agadir",
+   "tiznit",
+   "kerdous",
+   "tafraoute"
+  ],
+  "note": "",
+  "srcKm": 205,
+  "srcMin": 230,
+  "srcDrive": "3 h 50 min (205 Km)",
+  "osrmKm": 206,
+  "osrmMin": 249,
+  "diffPct": 0
+ },
+ {
+  "ref": "MERDSRT8J",
+  "day": 3,
+  "route": "TAFRAOUTE  -  TATA",
+  "via": [
+   "tafraoute",
+   "tata"
+  ],
+  "note": "",
+  "srcKm": 165,
+  "srcMin": 165,
+  "srcDrive": "2 h 45 min (165 Km)",
+  "osrmKm": 160,
+  "osrmMin": 177,
+  "diffPct": -3
+ },
+ {
+  "ref": "MERDSRT8J",
+  "day": 4,
+  "route": "TATA  -  FOUM ZGUID  -  CHEGAGA",
+  "via": [
+   "tata",
+   "foum-zguid",
+   "chegaga"
+  ],
+  "note": "Last stretch is desert piste across Lake Iriki",
+  "srcKm": 397,
+  "srcMin": 340,
+  "srcDrive": "5 h 40 min (397 Km)",
+  "osrmKm": 230,
+  "osrmMin": 252,
+  "diffPct": -42
+ },
+ {
+  "ref": "MERDSRT8J",
+  "day": 5,
+  "route": "CHEGAGA  -  M’HAMID",
+  "via": [
+   "chegaga",
+   "mhamid"
+  ],
+  "note": "Desert piste; blank in source",
+  "srcKm": null,
+  "srcMin": null,
+  "srcDrive": "",
+  "osrmKm": 160,
+  "osrmMin": 202,
+  "diffPct": null
+ },
+ {
+  "ref": "MERDSRT8J",
+  "day": 6,
+  "route": "M’HAMID – ZAGORA – OUARZAZATE",
+  "via": [
+   "mhamid",
+   "zagora",
+   "ouarzazate"
+  ],
+  "note": "",
+  "srcKm": 255,
+  "srcMin": 240,
+  "srcDrive": "4 h (255 Km)",
+  "osrmKm": 255,
+  "osrmMin": 302,
+  "diffPct": 0
+ },
+ {
+  "ref": "MERDSRT8J",
+  "day": 7,
+  "route": "OUARZAZATE - AIT BENHADDOU - MARRAKECH",
+  "via": [
+   "ouarzazate",
+   "ait-ben-haddou",
+   "tichka",
+   "marrakech"
+  ],
+  "note": "",
+  "srcKm": 205,
+  "srcMin": 240,
+  "srcDrive": "4 h (205 Km)",
+  "osrmKm": 198,
+  "osrmMin": 246,
+  "diffPct": -3
+ },
+ {
+  "ref": "SFNARGN",
+  "day": 2,
+  "route": "MARRAKECH – OURIKA & le Safran – \tTAROUDANT",
+  "via": [
+   "marrakech",
+   "ourika",
+   "asni",
+   "ouirgane",
+   "tinmel",
+   "tizi-n-test",
+   "taroudant"
+  ],
+  "note": "",
+  "srcKm": 266,
+  "srcMin": 370,
+  "srcDrive": "6 h 10 min (266 Km)",
+  "osrmKm": 267,
+  "osrmMin": 366,
+  "diffPct": 0
+ },
+ {
+  "ref": "SFNARGN",
+  "day": 3,
+  "route": "TAROUDANT - AGADIR – l’huile d’Argan - \tESSAOUIRA",
+  "via": [
+   "taroudant",
+   "agadir",
+   "essaouira"
+  ],
+  "note": "",
+  "srcKm": 265,
+  "srcMin": 270,
+  "srcDrive": "4 h 30 min (265 Km)",
+  "osrmKm": 258,
+  "osrmMin": 252,
+  "diffPct": -3
+ },
+ {
+  "ref": "SFNARGN",
+  "day": 5,
+  "route": "ESSAOUIRA – OUNARA - MARRAKECH",
+  "via": [
+   "essaouira",
+   "ounagha",
+   "marrakech"
+  ],
+  "note": "",
+  "srcKm": 190,
+  "srcMin": 210,
+  "srcDrive": "3 h 30 min (190 Km)",
+  "osrmKm": 186,
+  "osrmMin": 163,
+  "diffPct": -2
+ },
+ {
+  "ref": "FNTSUDMRC",
+  "day": 2,
+  "route": "MARRAKECH – TELOUET – AIT BEN HADDOU – OUARZAZATE",
+  "via": [
+   "marrakech",
+   "tichka",
+   "telouet",
+   "ait-ben-haddou",
+   "ouarzazate"
+  ],
+  "note": "",
+  "srcKm": 200,
+  "srcMin": 240,
+  "srcDrive": "4 h (200 Km)",
+  "osrmKm": 202,
+  "osrmMin": 265,
+  "diffPct": 1
+ },
+ {
+  "ref": "FNTSUDMRC",
+  "day": 3,
+  "route": "OUARZAZATE – EL KELAAT M’GOUNA – BOUMALNE DADES - TINGHIR",
+  "via": [
+   "ouarzazate",
+   "skoura",
+   "kelaat-mgouna",
+   "boutaghrar",
+   "dades-gorge",
+   "boumalne-dades",
+   "tinghir"
+  ],
+  "note": "Includes a piste from the M'Goun valley to the Dadès",
+  "srcKm": 240,
+  "srcMin": 270,
+  "srcDrive": "4 h 30 min (240 Km)",
+  "osrmKm": 240,
+  "osrmMin": 302,
+  "diffPct": 0
+ },
+ {
+  "ref": "FNTSUDMRC",
+  "day": 5,
+  "route": "TINGHIR - MERZOUGA",
+  "via": [
+   "tinghir",
+   "tinejdad",
+   "erfoud",
+   "rissani",
+   "merzouga"
+  ],
+  "note": "",
+  "srcKm": 200,
+  "srcMin": 195,
+  "srcDrive": "3 h 15 min (200 Km)",
+  "osrmKm": 205,
+  "osrmMin": 233,
+  "diffPct": 3
+ },
+ {
+  "ref": "FNTSUDMRC",
+  "day": 6,
+  "route": "MERZOUGA – ALNIF – N‘KOB",
+  "via": [
+   "merzouga",
+   "rissani",
+   "alnif",
+   "tazzarine",
+   "nkob"
+  ],
+  "note": "",
+  "srcKm": 235,
+  "srcMin": 195,
+  "srcDrive": "3 h 15 min (235 Km)",
+  "osrmKm": 232,
+  "osrmMin": 283,
+  "diffPct": -1
+ },
+ {
+  "ref": "FNTSUDMRC",
+  "day": 7,
+  "route": "N'KOB – TAROUDANT",
+  "via": [
+   "nkob",
+   "agdz",
+   "tazenakht",
+   "taliouine",
+   "taroudant"
+  ],
+  "note": "",
+  "srcKm": 340,
+  "srcMin": 300,
+  "srcDrive": "5 h (340 Km)",
+  "osrmKm": 344,
+  "osrmMin": 352,
+  "diffPct": 1
+ },
+ {
+  "ref": "FNTSUDMRC",
+  "day": 8,
+  "route": "TAROUDANT – AGADIR – ESSAOUIRA",
+  "via": [
+   "taroudant",
+   "agadir",
+   "essaouira"
+  ],
+  "note": "",
+  "srcKm": 260,
+  "srcMin": 270,
+  "srcDrive": "4 h 30 min (260 Km)",
+  "osrmKm": 258,
+  "osrmMin": 252,
+  "diffPct": -1
+ },
+ {
+  "ref": "FNTSUDMRC",
+  "day": 9,
+  "route": "ESSAOUIRA – MARRAKECH  visite guidée ½ Jour",
+  "via": [
+   "essaouira",
+   "marrakech"
+  ],
+  "note": "",
+  "srcKm": 190,
+  "srcMin": 210,
+  "srcDrive": "3 h 30 min (190 Km)",
+  "osrmKm": 186,
+  "osrmMin": 161,
+  "diffPct": -2
+ },
+ {
+  "ref": "GRTOURCAR",
+  "day": 2,
+  "route": "CASABLANCA – RABAT – ASSILAH",
+  "via": [
+   "casablanca",
+   "rabat",
+   "asilah"
+  ],
+  "note": "",
+  "srcKm": 300,
+  "srcMin": 195,
+  "srcDrive": "3 h 15 min (300 Km)",
+  "osrmKm": 294,
+  "osrmMin": 205,
+  "diffPct": -2
+ },
+ {
+  "ref": "GRTOURCAR",
+  "day": 4,
+  "route": "ASSILAH – CHEFCHAOUEN",
+  "via": [
+   "asilah",
+   "akchour",
+   "chefchaouen"
+  ],
+  "note": "",
+  "srcKm": 150,
+  "srcMin": 150,
+  "srcDrive": "2 h 30 min (150 Km)",
+  "osrmKm": 187,
+  "osrmMin": 191,
+  "diffPct": 25
+ },
+ {
+  "ref": "GRTOURCAR",
+  "day": 5,
+  "route": "CHEFCHAOUEN – FES",
+  "via": [
+   "chefchaouen",
+   "fes"
+  ],
+  "note": "",
+  "srcKm": 215,
+  "srcMin": 200,
+  "srcDrive": "3 h 20 min (215 Km)",
+  "osrmKm": 196,
+  "osrmMin": 236,
+  "diffPct": -9
+ },
+ {
+  "ref": "GRTOURCAR",
+  "day": 7,
+  "route": "FES – MIDELT",
+  "via": [
+   "fes",
+   "imouzzer-kandar",
+   "ifrane",
+   "azrou",
+   "midelt"
+  ],
+  "note": "",
+  "srcKm": 240,
+  "srcMin": 240,
+  "srcDrive": "4 h (240 Km)",
+  "osrmKm": 204,
+  "osrmMin": 228,
+  "diffPct": -15
+ },
+ {
+  "ref": "GRTOURCAR",
+  "day": 8,
+  "route": "MIDELT – MERZOUGA",
+  "via": [
+   "midelt",
+   "errachidia",
+   "erfoud",
+   "merzouga"
+  ],
+  "note": "",
+  "srcKm": 365,
+  "srcMin": 240,
+  "srcDrive": "4 h (365 Km)",
+  "osrmKm": 265,
+  "osrmMin": 276,
+  "diffPct": -27
+ },
+ {
+  "ref": "GRTOURCAR",
+  "day": 9,
+  "route": "MERZOUGA – RISSANI – TINJDAD – GOULMIMA – TINGHIR",
+  "via": [
+   "merzouga",
+   "rissani",
+   "erfoud",
+   "goulmima",
+   "tinejdad",
+   "tinghir"
+  ],
+  "note": "",
+  "srcKm": 200,
+  "srcMin": 180,
+  "srcDrive": "3 h (200 Km)",
+  "osrmKm": 224,
+  "osrmMin": 263,
+  "diffPct": 12
+ },
+ {
+  "ref": "GRTOURCAR",
+  "day": 11,
+  "route": "TINGHIR – OUARZAZATE – AIT BEN HADDOU",
+  "via": [
+   "tinghir",
+   "boumalne-dades",
+   "kelaat-mgouna",
+   "skoura",
+   "ouarzazate",
+   "ait-ben-haddou"
+  ],
+  "note": "",
+  "srcKm": 200,
+  "srcMin": 180,
+  "srcDrive": "3 h (200 Km)",
+  "osrmKm": 204,
+  "osrmMin": 257,
+  "diffPct": 2
+ },
+ {
+  "ref": "GRTOURCAR",
+  "day": 12,
+  "route": "AIT BEN HADDOU – TAROUDANT",
+  "via": [
+   "ait-ben-haddou",
+   "ouarzazate",
+   "tazenakht",
+   "taliouine",
+   "taroudant"
+  ],
+  "note": "",
+  "srcKm": 265,
+  "srcMin": 225,
+  "srcDrive": "3 h 45 min (265 Km)",
+  "osrmKm": 286,
+  "osrmMin": 328,
+  "diffPct": 8
+ },
+ {
+  "ref": "GRTOURCAR",
+  "day": 13,
+  "route": "TAROUDANT – ESSAOUIRA",
+  "via": [
+   "taroudant",
+   "agadir",
+   "essaouira"
+  ],
+  "note": "",
+  "srcKm": 300,
+  "srcMin": 260,
+  "srcDrive": "4 h 20 min (300 Km)",
+  "osrmKm": 258,
+  "osrmMin": 252,
+  "diffPct": -14
+ },
+ {
+  "ref": "GRTOURCAR",
+  "day": 15,
+  "route": "ESSAOUIRA - OUNARA - MARRAKECH",
+  "via": [
+   "essaouira",
+   "ounagha",
+   "marrakech"
+  ],
+  "note": "",
+  "srcKm": 190,
+  "srcMin": 210,
+  "srcDrive": "3 h 30 min (190 Km)",
+  "osrmKm": 186,
+  "osrmMin": 163,
+  "diffPct": -2
+ },
+ {
+  "ref": "GRTOURCAR",
+  "day": 17,
+  "route": "Excursion la vallée d'OURIKA",
+  "via": [
+   "marrakech",
+   "ourika"
+  ],
+  "note": "One way; the day returns to Marrakech",
+  "srcKm": 42,
+  "srcMin": 50,
+  "srcDrive": "50 min (42 Km)",
+  "osrmKm": 41,
+  "osrmMin": 55,
+  "diffPct": -2
+ },
+ {
+  "ref": "LESPORTESDUDSERTTAZARINE",
+  "day": 2,
+  "route": "MARRAKECH - OUARZAZATE - ABDI IMELCHANE",
+  "via": [
+   "marrakech",
+   "tichka",
+   "ouarzazate",
+   "agdz",
+   "nkob",
+   "tazzarine"
+  ],
+  "note": "Camp at Tamsahlte is not mapped; measured to Tazzarine",
+  "srcKm": 533,
+  "srcMin": 470,
+  "srcDrive": "7 h 50 min (533 Km)",
+  "osrmKm": 360,
+  "osrmMin": 407,
+  "diffPct": -32
+ },
+ {
+  "ref": "LESPORTESDUDSERTTAZARINE",
+  "day": 7,
+  "route": "SERDRAR - TAZZARINE - MARRAKECH",
+  "via": [
+   "tazzarine",
+   "nkob",
+   "agdz",
+   "ouarzazate",
+   "tichka",
+   "marrakech"
+  ],
+  "note": "Measured from Tazzarine",
+  "srcKm": 585,
+  "srcMin": 555,
+  "srcDrive": "9 h 15 min (585 Km)",
+  "osrmKm": 359,
+  "osrmMin": 408,
+  "diffPct": -39
+ },
+ {
+  "ref": "LXSATSKSBH",
+  "day": 3,
+  "route": "Excursion à OURIKA",
+  "via": [
+   "marrakech",
+   "ourika"
+  ],
+  "note": "One way; the day returns to Marrakech",
+  "srcKm": 42,
+  "srcMin": 50,
+  "srcDrive": "50 min (42 Km)",
+  "osrmKm": 41,
+  "osrmMin": 55,
+  "diffPct": -2
+ },
+ {
+  "ref": "LXSATSKSBH",
+  "day": 4,
+  "route": "MARRAKECH - CASCADES D'OUZOUD - BIN EL OUIDANE",
+  "via": [
+   "marrakech",
+   "ouzoud",
+   "bin-el-ouidane"
+  ],
+  "note": "",
+  "srcKm": 220,
+  "srcMin": 210,
+  "srcDrive": "3 h 30 min (220 Km)",
+  "osrmKm": 220,
+  "osrmMin": 257,
+  "diffPct": 0
+ },
+ {
+  "ref": "LXSATSKSBH",
+  "day": 5,
+  "route": "BIN EL OUIDANE - AFOURER - KHENIFRA - AZROU - IFRANE - FES",
+  "via": [
+   "bin-el-ouidane",
+   "afourer",
+   "khenifra",
+   "azrou",
+   "ifrane",
+   "imouzzer-kandar",
+   "fes"
+  ],
+  "note": "",
+  "srcKm": 350,
+  "srcMin": 390,
+  "srcDrive": "6 h 30 min (350 Km)",
+  "osrmKm": 348,
+  "osrmMin": 376,
+  "diffPct": -1
+ },
+ {
+  "ref": "LXSATSKSBH",
+  "day": 7,
+  "route": "FES – MIDELT",
+  "via": [
+   "fes",
+   "imouzzer-kandar",
+   "ifrane",
+   "azrou",
+   "midelt"
+  ],
+  "note": "",
+  "srcKm": 240,
+  "srcMin": 240,
+  "srcDrive": "4 h (240 Km)",
+  "osrmKm": 204,
+  "osrmMin": 228,
+  "diffPct": -15
+ },
+ {
+  "ref": "LXSATSKSBH",
+  "day": 8,
+  "route": "MIDELT – ERFOUD – RISSANI – MERZOUGA",
+  "via": [
+   "midelt",
+   "errachidia",
+   "meski",
+   "erfoud",
+   "rissani",
+   "merzouga"
+  ],
+  "note": "",
+  "srcKm": 270,
+  "srcMin": 270,
+  "srcDrive": "4 h 30 min (270 Km)",
+  "osrmKm": 275,
+  "osrmMin": 300,
+  "diffPct": 2
+ },
+ {
+  "ref": "LXSATSKSBH",
+  "day": 9,
+  "route": "MERZOUGA – TINJDAD – TINGHIR",
+  "via": [
+   "merzouga",
+   "rissani",
+   "erfoud",
+   "tinejdad",
+   "tinghir"
+  ],
+  "note": "",
+  "srcKm": 200,
+  "srcMin": 180,
+  "srcDrive": "3 h (200 Km)",
+  "osrmKm": 205,
+  "osrmMin": 233,
+  "diffPct": 3
+ },
+ {
+  "ref": "LXSATSKSBH",
+  "day": 10,
+  "route": "TINGHIR – OUARZAZATE – AIT BEN HADDOU",
+  "via": [
+   "tinghir",
+   "boumalne-dades",
+   "kelaat-mgouna",
+   "skoura",
+   "ouarzazate",
+   "ait-ben-haddou"
+  ],
+  "note": "",
+  "srcKm": 200,
+  "srcMin": 180,
+  "srcDrive": "3 h (200 Km)",
+  "osrmKm": 204,
+  "osrmMin": 257,
+  "diffPct": 2
+ },
+ {
+  "ref": "LXSATSKSBH",
+  "day": 11,
+  "route": "AIT BEN HADDOU – TAROUDANT",
+  "via": [
+   "ait-ben-haddou",
+   "ouarzazate",
+   "tazenakht",
+   "taliouine",
+   "taroudant"
+  ],
+  "note": "",
+  "srcKm": 260,
+  "srcMin": 240,
+  "srcDrive": "4 h (260 Km)",
+  "osrmKm": 286,
+  "osrmMin": 328,
+  "diffPct": 10
+ },
+ {
+  "ref": "LXSATSKSBH",
+  "day": 12,
+  "route": "TAROUDANT – TAGHAZOUT",
+  "via": [
+   "taroudant",
+   "agadir",
+   "taghazout"
+  ],
+  "note": "",
+  "srcKm": 100,
+  "srcMin": 120,
+  "srcDrive": "2 h (100 Km)",
+  "osrmKm": 106,
+  "osrmMin": 103,
+  "diffPct": 6
+ },
+ {
+  "ref": "LXSATSKSBH",
+  "day": 14,
+  "route": "TAGHAZOUT – AGADIR  DÉPART",
+  "via": [
+   "taghazout",
+   "agadir"
+  ],
+  "note": "",
+  "srcKm": 48,
+  "srcMin": 75,
+  "srcDrive": "1 h 15 min (48 Km)",
+  "osrmKm": 24,
+  "osrmMin": 25,
+  "diffPct": -51
+ },
+ {
+  "ref": "RAK1001NIT",
+  "day": 3,
+  "route": "Excursion à OURIKA",
+  "via": [
+   "marrakech",
+   "ourika"
+  ],
+  "note": "One way; the day returns to Marrakech",
+  "srcKm": 42,
+  "srcMin": 50,
+  "srcDrive": "50 min (42 Km)",
+  "osrmKm": 41,
+  "osrmMin": 55,
+  "diffPct": -2
+ },
+ {
+  "ref": "VIMP8JR",
+  "day": 3,
+  "route": "MARRAKECH - CASABLANCA - RABAT INCL. ½ JOURNÉE DE VISITE DE LA VILLE",
+  "via": [
+   "marrakech",
+   "casablanca",
+   "rabat"
+  ],
+  "note": "",
+  "srcKm": 325,
+  "srcMin": 210,
+  "srcDrive": "3 h 30 min (325 Km)",
+  "osrmKm": 328,
+  "osrmMin": 237,
+  "diffPct": 1
+ },
+ {
+  "ref": "VIMP8JR",
+  "day": 4,
+  "route": "RABAT – MEKNES – VOLUBILIS – FES",
+  "via": [
+   "rabat",
+   "meknes",
+   "moulay-idriss",
+   "volubilis",
+   "fes"
+  ],
+  "note": "",
+  "srcKm": 280,
+  "srcMin": 240,
+  "srcDrive": "4 h (280 Km)",
+  "osrmKm": 271,
+  "osrmMin": 234,
+  "diffPct": -3
+ },
+ {
+  "ref": "VIMP8JR",
+  "day": 6,
+  "route": "FES – IFRANE - AZROU – KHENIFRA - BIN EL OUIDANE",
+  "via": [
+   "fes",
+   "imouzzer-kandar",
+   "ifrane",
+   "azrou",
+   "khenifra",
+   "beni-mellal",
+   "afourer",
+   "bin-el-ouidane"
+  ],
+  "note": "",
+  "srcKm": 350,
+  "srcMin": 390,
+  "srcDrive": "6 h 30 min (350 Km)",
+  "osrmKm": 347,
+  "osrmMin": 379,
+  "diffPct": -1
+ },
+ {
+  "ref": "VIMP8JR",
+  "day": 7,
+  "route": "BIN EL OUIDANE - CASCADES D'OUZOUD - MARRAKECH",
+  "via": [
+   "bin-el-ouidane",
+   "azilal",
+   "ouzoud",
+   "tanant",
+   "demnate",
+   "marrakech"
+  ],
+  "note": "",
+  "srcKm": 220,
+  "srcMin": 210,
+  "srcDrive": "3 h 30 min (220 Km)",
+  "osrmKm": 228,
+  "osrmMin": 286,
+  "diffPct": 4
+ },
+ {
+  "ref": "VALLEROS",
+  "day": 2,
+  "route": "MARRAKECH - AIT YOUL",
+  "via": [
+   "marrakech",
+   "tichka",
+   "ouarzazate",
+   "skoura",
+   "kelaat-mgouna",
+   "ait-youl"
+  ],
+  "note": "Blank in source",
+  "srcKm": null,
+  "srcMin": null,
+  "srcDrive": "",
+  "osrmKm": 314,
+  "osrmMin": 359,
+  "diffPct": null
+ },
+ {
+  "ref": "VALLEROS",
+  "day": 7,
+  "route": "BOUTAGHRAR - MAARRAKECH",
+  "via": [
+   "boutaghrar",
+   "kelaat-mgouna",
+   "ouarzazate",
+   "tichka",
+   "marrakech"
+  ],
+  "note": "Blank in source",
+  "srcKm": null,
+  "srcMin": null,
+  "srcDrive": "",
+  "osrmKm": 311,
+  "osrmMin": 362,
+  "diffPct": null
+ },
+ {
+  "ref": "VALLBOUG",
+  "day": 2,
+  "route": "MARRAKECH  AGOUTI",
+  "via": [
+   "marrakech",
+   "demnate",
+   "azilal",
+   "ait-bouguemez"
+  ],
+  "note": "Blank in source",
+  "srcKm": null,
+  "srcMin": null,
+  "srcDrive": "",
+  "osrmKm": 251,
+  "osrmMin": 306,
+  "diffPct": null
+ },
+ {
+  "ref": "VALLBOUG",
+  "day": 7,
+  "route": "AGUERD OUZROU - AZILAL - MARRAKECH",
+  "via": [
+   "ait-bouguemez",
+   "azilal",
+   "demnate",
+   "marrakech"
+  ],
+  "note": "Blank in source",
+  "srcKm": null,
+  "srcMin": null,
+  "srcDrive": "",
+  "osrmKm": 251,
+  "osrmMin": 307,
+  "diffPct": null
+ },
+ {
+  "ref": "RAKSUDMAROKKO3TAGEN",
+  "day": 1,
+  "route": "MARRAKESCH - AIT BEN HADDOU - OUARZAZATE - DADES - TINGHIR",
+  "via": [
+   "marrakech",
+   "tichka",
+   "ait-ben-haddou",
+   "ouarzazate",
+   "skoura",
+   "kelaat-mgouna",
+   "boumalne-dades",
+   "tinghir"
+  ],
+  "note": "",
+  "srcKm": 362,
+  "srcMin": 358,
+  "srcDrive": "5 h 58 min (362 Km)",
+  "osrmKm": 374,
+  "osrmMin": 457,
+  "diffPct": 3
+ },
+ {
+  "ref": "RAKSUDMAROKKO3TAGEN",
+  "day": 2,
+  "route": "TINGHIR - MERZOUGA/ERG CHEBBI",
+  "via": [
+   "tinghir",
+   "tinejdad",
+   "erfoud",
+   "rissani",
+   "merzouga"
+  ],
+  "note": "",
+  "srcKm": 200,
+  "srcMin": 195,
+  "srcDrive": "3 h 15 min (200 Km)",
+  "osrmKm": 205,
+  "osrmMin": 233,
+  "diffPct": 3
+ },
+ {
+  "ref": "RAKSUDMAROKKO3TAGEN",
+  "day": 3,
+  "route": "MERZOUGA - MARRAKESCH",
+  "via": [
+   "merzouga",
+   "rissani",
+   "alnif",
+   "tinghir",
+   "ouarzazate",
+   "tichka",
+   "marrakech"
+  ],
+  "note": "",
+  "srcKm": 555,
+  "srcMin": 499,
+  "srcDrive": "8 h 19 min (555 Km)",
+  "osrmKm": 564,
+  "osrmMin": 655,
+  "diffPct": 2
+ },
+ {
+  "ref": "SUDMAROC07TAGEN",
+  "day": 2,
+  "route": "MARRAKESCH - AIT BEN HADDOU - OUARZAZATE - DADES",
+  "via": [
+   "marrakech",
+   "tichka",
+   "telouet",
+   "ait-ben-haddou",
+   "ouarzazate",
+   "skoura",
+   "kelaat-mgouna",
+   "dades-gorge"
+  ],
+  "note": "",
+  "srcKm": 300,
+  "srcMin": 330,
+  "srcDrive": "5 h 30 min (300 Km)",
+  "osrmKm": 338,
+  "osrmMin": 423,
+  "diffPct": 13
+ },
+ {
+  "ref": "SUDMAROC07TAGEN",
+  "day": 3,
+  "route": "DADES - TINGHIR - MERZOUGA",
+  "via": [
+   "dades-gorge",
+   "tinghir",
+   "tinejdad",
+   "erfoud",
+   "rissani",
+   "merzouga"
+  ],
+  "note": "",
+  "srcKm": 308,
+  "srcMin": 266,
+  "srcDrive": "4 h 26 min (308 Km)",
+  "osrmKm": 277,
+  "osrmMin": 322,
+  "diffPct": -10
+ },
+ {
+  "ref": "SUDMAROC07TAGEN",
+  "day": 4,
+  "route": "MERZOUGA – AGDZ – OUARZAZATE – AIT BEN HADDOU",
+  "via": [
+   "merzouga",
+   "rissani",
+   "alnif",
+   "tazzarine",
+   "nkob",
+   "agdz",
+   "ouarzazate",
+   "ait-ben-haddou"
+  ],
+  "note": "Blank in source",
+  "srcKm": null,
+  "srcMin": null,
+  "srcDrive": "",
+  "osrmKm": 397,
+  "osrmMin": 474,
+  "diffPct": null
+ },
+ {
+  "ref": "SUDMAROC07TAGEN",
+  "day": 5,
+  "route": "AIT BEN HADDOU – TELOUET – TISCHKA PASSSTRASSE – MARRAKESCH",
+  "via": [
+   "ait-ben-haddou",
+   "telouet",
+   "tichka",
+   "marrakech"
+  ],
+  "note": "",
+  "srcKm": 190,
+  "srcMin": 240,
+  "srcDrive": "4 h (190 Km)",
+  "osrmKm": 172,
+  "osrmMin": 221,
+  "diffPct": -9
+ },
+ {
+  "ref": "VOYAGEAUTOURDEMARRAKESCH",
+  "day": 4,
+  "route": "MARRAKECH - DÉSERT D’AGAFAY",
+  "via": [
+   "marrakech",
+   "agafay"
+  ],
+  "note": "Blank in source",
+  "srcKm": null,
+  "srcMin": null,
+  "srcDrive": "",
+  "osrmKm": 41,
+  "osrmMin": 56,
+  "diffPct": null
+ },
+ {
+  "ref": "VOYAGEAUTOURDEMARRAKESCH",
+  "day": 5,
+  "route": "AGAFAY – ESSAOUIRA",
+  "via": [
+   "agafay",
+   "chichaoua",
+   "ounagha",
+   "essaouira"
+  ],
+  "note": "Blank in source",
+  "srcKm": null,
+  "srcMin": null,
+  "srcDrive": "",
+  "osrmKm": 187,
+  "osrmMin": 184,
+  "diffPct": null
+ },
+ {
+  "ref": "VOYAGEAUTOURDEMARRAKESCH",
+  "day": 7,
+  "route": "ESSAOUIRA – MARRAKESCH",
+  "via": [
+   "essaouira",
+   "ounagha",
+   "marrakech"
+  ],
+  "note": "",
+  "srcKm": 190,
+  "srcMin": 210,
+  "srcDrive": "3 h 30 min (190 Km)",
+  "osrmKm": 186,
+  "osrmMin": 163,
+  "diffPct": -2
+ },
+ {
+  "ref": "RANDOTHALA",
+  "day": 2,
+  "route": "MARRAKECH - ESSAOUIRA",
+  "via": [
+   "marrakech",
+   "essaouira"
+  ],
+  "note": "",
+  "srcKm": 190,
+  "srcMin": 210,
+  "srcDrive": "3 h 30 min (190 Km)",
+  "osrmKm": 185,
+  "osrmMin": 162,
+  "diffPct": -3
+ },
+ {
+  "ref": "RANDOTHALA",
+  "day": 6,
+  "route": "SOINS PUIS RETOUR À MARRAKECH",
+  "via": [
+   "essaouira",
+   "marrakech"
+  ],
+  "note": "",
+  "srcKm": 190,
+  "srcMin": 210,
+  "srcDrive": "3 h 30 min (190 Km)",
+  "osrmKm": 186,
+  "osrmMin": 161,
+  "diffPct": -2
+ },
+ {
+  "ref": "TDOUJDA",
+  "day": 3,
+  "route": "BOUARFA – FIGUIG - BOUARFA",
+  "via": [
+   "bouarfa",
+   "figuig",
+   "bouarfa"
+  ],
+  "note": "Blank in source; return trip",
+  "srcKm": null,
+  "srcMin": null,
+  "srcDrive": "",
+  "osrmKm": 218,
+  "osrmMin": 210,
+  "diffPct": null
+ },
+ {
+  "ref": "TDOUJDA",
+  "day": 4,
+  "route": "BOUARFA – ERRACHIDIA - MERZOUGA",
+  "via": [
+   "bouarfa",
+   "errachidia",
+   "erfoud",
+   "merzouga"
+  ],
+  "note": "",
+  "srcKm": 360,
+  "srcMin": 270,
+  "srcDrive": "4 h 30 min (360 Km)",
+  "osrmKm": 391,
+  "osrmMin": 369,
+  "diffPct": 9
+ },
+ {
+  "ref": "TDOUJDA",
+  "day": 5,
+  "route": "MERZOUGA – TINGHIR",
+  "via": [
+   "merzouga",
+   "erfoud",
+   "tinejdad",
+   "tinghir"
+  ],
+  "note": "",
+  "srcKm": 202,
+  "srcMin": 174,
+  "srcDrive": "2 h 54 min (202 Km)",
+  "osrmKm": 195,
+  "osrmMin": 213,
+  "diffPct": -3
+ },
+ {
+  "ref": "TDOUJDA",
+  "day": 6,
+  "route": "TINGHIR - OUARZAZATE - MARRAKECH",
+  "via": [
+   "tinghir",
+   "boumalne-dades",
+   "ouarzazate",
+   "ait-ben-haddou",
+   "tichka",
+   "marrakech"
+  ],
+  "note": "",
+  "srcKm": 364,
+  "srcMin": 360,
+  "srcDrive": "6 h (364 Km)",
+  "osrmKm": 371,
+  "osrmMin": 455,
+  "diffPct": 2
+ }
+]

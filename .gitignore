@@ -178,3 +178,7 @@ scripts/*.log
 # Sirocco: a separate website template with its own git repository.
 # It must never be committed, built or deployed with this site.
 /sirocco/
+
+# Map build sources (Natural Earth, OSM extracts, terrain tiles): fetched by scripts/map, never committed
+/scripts/map/sources/
+/scripts/map/node_modules/

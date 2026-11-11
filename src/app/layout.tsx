@@ -2,12 +2,11 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { display, text } from "./fonts";
 import { SITE_URL, BRAND } from "@/data/site";
-import Nav from "@/components/site/Nav";
-import Footer from "@/components/site/Footer";
-import Book from "@/components/site/Book";
-import SunScript from "@/components/site/SunScript";
-import RouteEffects from "@/components/site/RouteEffects";
-import { JsonLd } from "@/components/fs/Blocks";
+import Nav from "@/components/lime/Nav";
+import { Footer } from "@/components/lime/Chrome";
+import { BookBar, Transitions } from "@/components/lime/Motion";
+import { JsonLd } from "@/components/lime/Ui";
+import { MOTION_SCRIPT } from "@/lib/motion-script";
 
 const DESCRIPTION =
   "Private, chauffeured tours of Morocco for travelers from the US, UK and Australia, with one driver from start to finish. A written plan and a price within 24 hours.";
@@ -60,7 +59,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
+  themeColor: "#ECEAE4",
 };
 
 /** The one site-wide statement of who the business is. Pages add their own types. */
@@ -84,15 +83,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
       <head>
-        <SunScript />
+        <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
       </head>
       <body>
         <JsonLd data={AGENCY} />
         <Nav />
-        <main id="main">{children}</main>
+        <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
-        <Book />
-        <RouteEffects />
+        <BookBar />
+        <Transitions />
       </body>
     </html>
   );

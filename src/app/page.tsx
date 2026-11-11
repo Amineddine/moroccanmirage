@@ -1,255 +1,208 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Sign from "@/components/fs/Sign";
-import { Btn, Go, WhatsApp } from "@/components/fs/Btn";
-import { PhotoBox } from "@/components/fs/Media";
-import { Board, Card, Faq, Promises, RouteLine, Steps } from "@/components/fs/Blocks";
-import MarketTabs from "@/components/fs/MarketTabs";
-import Airports from "@/components/fs/Airports";
-import { homepagePlaces, GRAND_TRAVERSE } from "@/lib/catalogue";
-import { GRAND_DAYS } from "@/data/grand-traverse";
-import { EXCURSIONS } from "@/data/excursions";
-import { PLACES, REGIONS } from "@/data/places";
-import { plainName } from "@/data/plain";
-import { SITE_FAQ } from "@/data/faq";
-import { allRoutes, routeById } from "@/lib/routes";
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { Hero, Head, Lines, Pic, JsonLd } from "@/components/lime/Ui";
+import JourneyCard from "@/components/lime/JourneyCard";
+import OverviewMap from "@/components/lime/OverviewMap";
+import MarketTabs from "@/components/lime/MarketTabs";
+import { catalog, KINDS } from "@/lib/catalog";
 import { photo, placePhoto } from "@/lib/photos";
-import { quoteHref } from "@/lib/contact";
+import { homepagePlaces } from "@/lib/catalogue";
+import { STEPS } from "@/data/plain";
+import { JOURNAL } from "@/data/journal";
+import { EXCURSIONS } from "@/data/excursions";
+import { SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Private Morocco Tours with One Driver | Moroccan Mirage" },
+  title: { absolute: "Private Journeys Through Morocco | Moroccan Mirage" },
   description:
-    "Private, chauffeured Morocco tours with one driver from start to finish: 23 routes from 3 to 15 days. A written plan and a price within 24 hours.",
+    "Private journeys through Morocco with your own driver-guide, by road, by rail and on foot, from the Atlantic coast to the edge of the Sahara. A written plan and a price within 24 hours.",
   alternates: { canonical: "/" },
 };
 
-function dateFor(dayNo: number) {
-  const [y, m, d] = GRAND_TRAVERSE.startDate.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d + (dayNo - 1))).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
-}
+const PROMISES = [
+  { b: "Private, never a group", s: "Your party only, in your own vehicle, on your own schedule." },
+  { b: "One driver-guide", s: "The same person from the airport to your last day." },
+  { b: "Nothing to pay here", s: "A written day-by-day plan and a price come first." },
+  { b: "Since 2018", s: "Based in Marrakech, on these roads all year." },
+];
+
+const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 export default function Home() {
-  const routes = allRoutes();
-  const gt = routeById("grand-traverse")!;
+  const all = catalog();
+  const hero = photo("/photos/palm-trees-nearby-clay-homes.jpg")!;
+  const camp = photo("/photos/desert-camp-from-above-beautiful.jpg")!;
+  const featuredIds = ["grand-traverse", "figuig-and-the-desert-line", "atlas-to-atlantic"];
+  const featured = [...featuredIds.map((id) => all.find((e) => e.id === id)).filter(Boolean), ...all].filter((e, i, a) => e && a.indexOf(e) === i).slice(0, 3);
+  const sahara = all.filter((e) => e.regions.includes("sahara")).length;
   const places = homepagePlaces().slice(0, 6);
-  const doors = photo("/photos/b-31.jpg")!;
-  const blue = photo("/photos/chefchaouen-1.jpg")!;
+  const story = JOURNAL[0];
+  const min = Math.min(...all.map((e) => e.days)), max = Math.max(...all.map((e) => e.days));
 
   return (
     <>
-      {/* ── The live sun ── */}
-      <section className="sunhero" data-sun-hero aria-labelledby="home-h1">
-        <div className="sunhero__in wrap">
-          <p className="sign sunhero__word" aria-hidden="true" data-shade="Morocco">
-            Morocco
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Moroccan Mirage",
+          url: SITE_URL,
+          publisher: { "@id": `${SITE_URL}/#agency` },
+        }}
+      />
+      <Hero p={hero} caption="An oasis on the road of the kasbahs">
+        <h1 className="t-hero" style={{ "--o": 0 } as CSSProperties}>
+          Private journeys through Morocco
+        </h1>
+        <p className="t-lead" style={{ "--o": 1 } as CSSProperties}>
+          From the Atlantic coast to the edge of the Sahara, with your own driver&#8209;guide, at your own pace.
+        </p>
+        <div className="row row--center" style={{ "--o": 2 } as CSSProperties}>
+          <Link className="btn" href="/customize">
+            Plan a journey
+          </Link>
+          <Link className="more" href="/tours">
+            See the journeys
+          </Link>
+        </div>
+      </Hero>
+
+      <section className="section" aria-labelledby="promise-h">
+        <div className="wrap">
+          <Head id="promise-h" title={["One driver-guide,", "from the first day to the last"]} />
+          <ul className="promises">
+            {PROMISES.map((p, i) => (
+              <li key={p.b} className="rv" style={d(700 + i * 120)}>
+                <b>{p.b}</b>
+                <span>{p.s}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section section--tight" aria-labelledby="journeys-h" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <Head id="journeys-h" title="Journeys" lead={`${all.length} journeys, from ${min} days to ${max}, by road, by rail and on foot.`} />
+          <ul className="jlist" style={{ marginTop: "var(--s6)" }}>
+            {featured.map((e, i) => e && <JourneyCard key={e.id} e={e} delay={i * 160} sizes="(min-width: 1080px) 30vw, (min-width: 640px) 46vw, 92vw" />)}
+          </ul>
+          <p className="axis" style={{ marginTop: "var(--s6)" }}>
+            <Link className="more" href="/tours">
+              See all {all.length} journeys
+            </Link>
           </p>
-          <div className="sunhero__photo">
-            <Image
-              src={doors.src}
-              alt={doors.alt}
-              width={doors.width}
-              height={doors.height}
-              priority
-              fetchPriority="high"
-              sizes="(min-width: 900px) 58vw, 100vw"
-              style={{ objectPosition: "50% 60%" }}
-            />
-          </div>
-          <div className="sunhero__copy">
-            <p className="label sunhero__live" data-live="line" suppressHydrationWarning>
-              Marrakech, Morocco · on Morocco time (UTC+1)
-            </p>
-            <h1 id="home-h1" className="sunhero__h">
-              Private Morocco tours, with one driver from the first morning to the last.
-            </h1>
-            <div className="row">
-              <Btn href="/tours" arrow>
-                Find my trip
-              </Btn>
-              <Btn href="/customize" kind="cobalt">
-                Plan my own
-              </Btn>
-              <WhatsApp text="Hello, I'm planning a private trip to Morocco." />
-            </div>
-            <ul className="sunhero__facts" aria-label="Every trip">
-              <li>{routes.length} private routes</li>
-              <li>Visa-free for US, UK &amp; AU</li>
-              <li>Written price in 24 hours</li>
-              <li>Nothing to pay here</li>
-            </ul>
+        </div>
+      </section>
+
+      <section className="section section--light" aria-labelledby="map-h">
+        <div className="wrap">
+          <Head id="map-h" title="Every journey, drawn" lead="From Tangier to Tata, and from the Atlantic to Figuig. Each line is a route we drive, ride or walk." />
+          <div style={{ marginTop: "var(--s6)" }}>
+            <OverviewMap />
           </div>
         </div>
       </section>
 
-      {/* ── What is true of every trip ── */}
-      <section className="field field--saffron" aria-labelledby="promise-h">
-        <div className="wrap">
-          <div className="shead">
-            <Sign id="promise-h" size="xl" text="One driver. The whole of Morocco." />
-          </div>
-          <Promises />
-        </div>
-      </section>
-
-      {/* ── How booking works ── */}
-      <section className="field" aria-labelledby="steps-h">
-        <div className="wrap">
-          <div className="shead">
-            <div className="shead__row">
-              <Sign id="steps-h" size="l" text="Plan first. Pay later." />
-              <Go href="/about#booking">How booking works</Go>
-            </div>
-            <p className="lead">You see the whole plan and the price in writing before you pay anything, and nothing is ever paid on this website.</p>
-          </div>
-          <Steps />
-        </div>
-      </section>
-
-      {/* ── The flagship ── */}
-      <section className="field field--carbon on-dark" aria-labelledby="gt-h">
-        <div className="wrap">
-          <div className="shead">
-            <p className="label">
-              <span className="label--chip">Our flagship · set dates</span>
-            </p>
-            <Sign id="gt-h" size="xl" text={GRAND_TRAVERSE.name} />
-          </div>
-          <div className="split">
-            <div className="stack">
-              <div className="board board--saffron">
-                <p className="price num">US${GRAND_TRAVERSE.priceFrom.toLocaleString("en-US")}</p>
-                <p className="h4" style={{ marginTop: 10 }}>
-                  per person, the final price. {GRAND_TRAVERSE.dates}.
-                </p>
-              </div>
-              <p className="lead">{GRAND_TRAVERSE.subtitle} Every hotel is named before you book.</p>
-              <div className="row">
-                <Btn href="/tours/the-grand-traverse" kind="white" arrow>
-                  See all twelve days
-                </Btn>
-                <Btn href={quoteHref("the-grand-traverse")} kind="saffron">
-                  Hold my place
-                </Btn>
-              </div>
-            </div>
-            <PhotoBox p={blue} sizes="(min-width: 960px) 56vw, 92vw" caption="Day 2 · Chefchaouen" />
-          </div>
-          <div style={{ marginTop: "var(--sp-5)" }}>
-            <RouteLine stops={gt.stops} dayEnds={gt.dayEnds} label="The Grand Traverse route, stop by stop" />
-          </div>
-          <Board
-            className="board--cols"
-            tone="white"
-            items={GRAND_DAYS.slice(0, 12).map((d) => ({
-              k: `Day ${String(d.day).padStart(2, "0")} · ${dateFor(d.day)}`,
-              v: d.day === 6 ? `${d.title} — a new-moon night in the dunes` : d.title,
-            }))}
-          />
-        </div>
-      </section>
-
-      {/* ── Where you land ── */}
-      <section className="field" aria-labelledby="land-h">
-        <div className="wrap">
-          <div className="shead">
-            <Sign id="land-h" size="xl" text="Land in four cities." />
-            <p className="lead">Pick the airport your flight lands at. Your driver is waiting inside arrivals, and the trip runs outward from there.</p>
-          </div>
-          <Airports />
-        </div>
-      </section>
-
-      {/* ── Where the roads go ── */}
-      <section className="field field--tight" aria-labelledby="places-h">
-        <div className="wrap">
-          <div className="shead">
-            <div className="shead__row">
-              <Sign id="places-h" size="l" text="Where the roads go." />
-              <Go href="/places">All {PLACES.length} places</Go>
-            </div>
-            <p className="lead">Names you may not know yet, said plainly. Each card shows how many of our trips go there.</p>
-          </div>
-          <ul className="cards">
-            {places.map((p) => (
-              <li key={p.id}>
-                <Card
-                  href={`/places/${p.id}`}
-                  photo={placePhoto(p.id)}
-                  plate={{ id: p.id, name: p.name, kicker: REGIONS[p.region], fact: plainName(p.id) }}
-                  kicker={plainName(p.id)}
-                  title={p.name}
-                  meta={`On ${p.trips} of our trips`}
-                />
-              </li>
-            ))}
+      <section className="section" aria-labelledby="ways-h">
+        <div className="wrap wrap--mid">
+          <Head id="ways-h" title="Ways to travel" />
+          <ul className="ways">
+            {KINDS.map((k, i) => {
+              const n = all.filter((e) => e.kind === k.id).length;
+              if (!n) return null;
+              return (
+                <li key={k.id} className="rv" style={d(500 + i * 110)}>
+                  <Link href={`/tours?kind=${k.id}`}>
+                    <span className="ways__k">{k.label}</span>
+                    <span className="ways__n t-num">{n} {n === 1 ? "journey" : "journeys"}</span>
+                  </Link>
+                </li>
+              );
+            })}
+            <li className="rv" style={d(500 + KINDS.length * 110)}>
+              <Link href="/excursions">
+                <span className="ways__k">Day trips</span>
+                <span className="ways__n t-num">{EXCURSIONS.length} from Marrakech and Fes</span>
+              </Link>
+            </li>
           </ul>
         </div>
       </section>
 
-      {/* ── Before you go ── */}
-      <section className="field" aria-labelledby="go-h">
-        <div className="wrap">
-          <div className="shead">
-            <Sign id="go-h" size="l" text="Before you book flights." />
-            <p className="lead">The answers change with the passport you hold, so pick yours. We link your own government&rsquo;s advice rather than paraphrase it.</p>
-          </div>
-          <MarketTabs />
+      <section aria-label="A night in the Sahara">
+        <Pic p={camp} ratio="21 / 9" sizes="100vw" depth caption={false} className="bleed-ph" />
+        <div className="wrap axis" style={{ paddingBlock: "var(--s6) 0" }}>
+          <p className="t-sub rv" style={{ maxWidth: "24em" }}>
+            {sahara} of our {all.length} journeys reach the Sahara, most with a night in a tented camp among the dunes.
+          </p>
+          <p className="t-cap rv" style={d(300)}>The camp at night, Erg Chebbi</p>
         </div>
       </section>
 
-      {/* ── Day trips ── */}
-      <section className="field field--tight" aria-labelledby="day-h">
+      <section className="section" aria-labelledby="steps-h">
         <div className="wrap">
-          <div className="shead">
-            <div className="shead__row">
-              <Sign id="day-h" size="l" text="Out and back in a day." />
-              <Go href="/excursions">All {EXCURSIONS.length} day trips</Go>
-            </div>
-          </div>
-          <ul className="cards">
-            {EXCURSIONS.slice(0, 3).map((e) => (
-              <li key={e.id}>
-                <Card
-                  href={`/excursions/${e.id}`}
-                  photo={photo(e.image)}
-                  kicker={e.duration}
-                  title={e.location}
-                  note={e.blurb}
-                  meta="Priced for your group"
-                />
+          <Head id="steps-h" title={["Plan first,", "pay later"]} />
+          <ol className="steps">
+            {STEPS.map((s, i) => (
+              <li key={s.n} className="rv" style={d(600 + i * 140)}>
+                <span className="steps__n t-num" aria-hidden="true">{Number(s.n)}</span>
+                <h3 className="t-sub">{s.h}</h3>
+                <p className="t-shade">{s.p}</p>
               </li>
             ))}
+          </ol>
+          <p className="axis" style={{ marginTop: "var(--s5)" }}>
+            <Link className="more" href="/about#booking">How booking works</Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="section section--deep" aria-labelledby="places-h">
+        <div className="wrap">
+          <Head id="places-h" title="Places we know well" />
+          <ul className="jlist" style={{ marginTop: "var(--s6)" }}>
+            {places.map((pl, i) => {
+              const p = placePhoto(pl.id);
+              return (
+                <li key={pl.id} className="jcard">
+                  <Link href={`/places/${pl.id}`} className="jcard__link">
+                    {p && <Pic p={p} ratio="3 / 2" caption={false} delay={i * 120} sizes="(min-width: 1080px) 30vw, (min-width: 640px) 46vw, 92vw" />}
+                    <span className="jcard__name">{pl.name}</span>
+                    <span className="jcard__meta t-num">On {pl.trips} of our journeys</span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
+          <p className="axis" style={{ marginTop: "var(--s6)" }}>
+            <Link className="more" href="/places">All places</Link>
+          </p>
         </div>
       </section>
 
-      {/* ── Questions ── */}
-      <section className="field" aria-labelledby="faq-h">
-        <div className="wrap split">
-          <div className="shead">
-            <Sign id="faq-h" size="l" text="What people ask first." />
-            <p className="lead">Answered from our booking terms. Anything else, ask us on WhatsApp and a person replies.</p>
+      <section className="section" aria-labelledby="flights-h">
+        <div className="wrap wrap--mid">
+          <Head id="flights-h" title="Before you book flights" lead="The answers depend on the passport you hold. We link your own government's advice rather than paraphrase it." />
+          <div style={{ marginTop: "var(--s5)" }}>
+            <MarketTabs />
           </div>
-          <Faq items={SITE_FAQ} />
         </div>
       </section>
 
-      {/* ── The close ── */}
-      <section className="field field--cobalt on-dark" aria-labelledby="close-h">
-        <div className="wrap stack">
-          <Sign id="close-h" size="xl" text="Tell us where you land. We draw the rest." />
-          <p className="lead">Answer a few questions and a written route with a price comes back within 24 hours. No payment, no sales call, no mailing list.</p>
-          <div className="row">
-            <Btn href="/customize" kind="saffron" arrow>
-              Plan my own trip
-            </Btn>
-            <Btn href="/contact" kind="white">
-              Get my price
-            </Btn>
-            <WhatsApp text="Hello, I'd like help planning a private trip to Morocco." />
+      {story && (
+        <section className="section section--light" aria-labelledby="journal-h">
+          <div className="wrap wrap--mid axis stack--l" style={{ display: "flex", gap: "var(--s4)" }}>
+            <p className="t-label rv">From the journal</p>
+            <Lines id="journal-h" lines={[story.title]} className="t-title" />
+            <p className="t-lead t-shade rv" style={d(400)}>{story.standfirst}</p>
+            <Link className="more rv" style={d(600)} href={`/journal/${story.slug}`}>
+              Read the story
+            </Link>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </>
   );
 }

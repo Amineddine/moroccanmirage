@@ -1,0 +1,1 @@
+{"name":"mm-geo","private":true,"type":"module","dependencies":{"d3-array":"^3.2.5","d3-contour":"^4.0.3","d3-geo":"^3.1.2","pngjs":"^7.0.0","simplify-js":"^1.2.4"}}

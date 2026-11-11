@@ -6,7 +6,9 @@ commercial websites.
 
 | File | Family | Source |
 |---|---|---|
-| `big-shoulders-display-900.woff2` | Big Shoulders Display, weight 900, Latin subset | https://fonts.google.com/specimen/Big+Shoulders+Display |
-| `schibsted-grotesk-var.woff2` | Schibsted Grotesk, variable weight 400–800, Latin subset | https://fonts.google.com/specimen/Schibsted+Grotesk |
+| `ysabeau-var.woff2` | Ysabeau, variable weight 200–700, Latin subset | https://fonts.google.com/specimen/Ysabeau |
+| `ysabeau-office-var.woff2` | Ysabeau Office, variable weight 300–700, Latin subset | https://fonts.google.com/specimen/Ysabeau+Office |
+| `../og/ysabeau-300.ttf` | Ysabeau Light, static, for share cards | as above |
+| `../og/ysabeau-office-400.ttf`, `../og/ysabeau-office-600.ttf` | Ysabeau Office, static, for share cards | as above |
 
-Upright styles only. No italic files are shipped, by design.
+Designer: Christian Thalmann (Catatype). Upright styles only. No italic files are shipped, by design.
