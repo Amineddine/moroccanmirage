@@ -8,7 +8,11 @@
   "end": "Marrakech",
   "days": 8,
   "nights": 7,
-  "price": { "amount": 972, "currency": "USD", "basis": "per person" },
+  "price": {
+    "amount": 972,
+    "currency": "USD",
+    "basis": "per person"
+  },
   "tagline": "Drive yourself from Marrakech to Rabat, Meknes and Fes and home through the Middle Atlas, with hotels booked and a local guide waiting in each great city.",
   "intro": [
     "For travellers who like to be at the wheel. You collect a rental car in Marrakech and drive the imperial circuit at your own pace: north by motorway to Rabat, east to Meknes and Fes, and back through the cedar forests of the Middle Atlas and past the Ouzoud waterfalls.",
@@ -24,14 +28,148 @@
     "The Ouzoud waterfalls, 110 m (360 ft) high"
   ],
   "itinerary": [
-    { "day": 1, "title": "Marrakech", "route": "Arrival in Marrakech", "text": "You are met at Marrakech airport and taken to your riad or hotel. The evening is free for the square of Jemaa el-Fnaa and its food stalls.", "overnight": "Marrakech", "stop": "marrakech", "meals": [], "lodging": "A riad or hotel of character", "legs": [] },
-    { "day": 2, "title": "Marrakech with a guide", "route": "A guided morning, then your car", "text": "A local guide shows you the Red City in the morning: the Koutoubia mosque from outside, the El Badi and Bahia palaces, and the souks. Your rental car is ready for the start of the drive tomorrow.", "overnight": "Marrakech", "stop": "marrakech", "meals": [], "lodging": "A riad or hotel of character", "legs": [], "photo": "/marrakech tour 2.jpg" },
-    { "day": 3, "title": "North to Rabat", "route": "Marrakech to Rabat", "text": "By motorway north to Rabat, the capital, at the mouth of the Bou Regreg river. A local guide meets you for the afternoon: the Royal Palace from outside, the Hassan Tower, the Mausoleum of Mohammed V and the Kasbah of the Udayas, with its white and blue lanes above the ocean.", "overnight": "Rabat", "stop": "rabat", "meals": [], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["marrakech", "rabat"], "km": 330, "time": "3 h 30" }], "photo": "/photos/7r505509.jpg" },
-    { "day": 4, "title": "Meknes, then Fes", "route": "Rabat to Fes", "text": "East to Meknes, the imperial city of Sultan Moulay Ismail: park outside the walls and walk to the Bab Mansour, the finest gate in Morocco, and the square of El Hedim in front of it. Then on to Fes for two nights.", "overnight": "Fes", "stop": "fes", "meals": [], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["rabat", "meknes", "fes"], "km": 220, "time": "3 h" }] },
-    { "day": 5, "title": "Fes with a guide", "route": "A guided half day in Fes", "text": "From the Borj Sud, a fort above the city, you take in the whole of Fes, then walk into the medina with your guide: the Andalusian quarter, the Attarine madrasa, a 14th-century Quranic school of carved cedar and zellige, the Nejjarine square with its tiled fountain, and the lanes around the great mosque. The car stays parked today.", "overnight": "Fes", "stop": "fes", "meals": [], "lodging": "A riad or hotel of character", "legs": [], "photo": "/fes tour 3.jpg" },
-    { "day": 6, "title": "Through the Middle Atlas", "route": "Fes to Bin el Ouidane", "text": "The longest drive: south over the Middle Atlas by Ifrane, a mountain resort of sloping roofs at 1,650 m (5,415 ft), and through cedar forests where Barbary macaques live wild, then Azrou, Aïn Leuh, Khenifra and Beni Mellal at the foot of the mountains, to the lake of Bin el Ouidane.", "overnight": "Bin el Ouidane", "stop": "bin-el-ouidane", "meals": [], "lodging": "A hotel at Bin el Ouidane", "legs": [{ "mode": "road", "via": ["fes", "ifrane", "azrou", "ain-leuh", "khenifra", "beni-mellal", "afourer", "bin-el-ouidane"], "km": 350, "time": "6 h 30" }] },
-    { "day": 7, "title": "Ouzoud and home", "route": "Bin el Ouidane to Marrakech", "text": "Along the lake and through olive and carob trees to the Ouzoud waterfalls, 110 m (360 ft) high; leave the car at the top and walk down to the pools at their foot. Then back through Demnate to Marrakech.", "overnight": "Marrakech", "stop": "marrakech", "meals": [], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["bin-el-ouidane", "azilal", "ouzoud", "tanant", "demnate", "marrakech"], "km": 228, "time": "about 4 h 45" }], "photo": "/OUZOUD.jpg" },
-    { "day": 8, "title": "Departure", "route": "Marrakech airport", "text": "Return the car and take your transfer to Marrakech airport.", "stop": "marrakech", "meals": [], "legs": [] }
+    {
+      "day": 1,
+      "title": "Marrakech",
+      "route": "Arrival in Marrakech",
+      "text": "You are met at Marrakech airport and taken to your riad or hotel. The evening is free for the square of Jemaa el-Fnaa and its food stalls.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": [],
+      "lodging": "A riad or hotel of character",
+      "legs": []
+    },
+    {
+      "day": 2,
+      "title": "Marrakech with a guide",
+      "route": "A guided morning, then your car",
+      "text": "A local guide shows you the Red City in the morning: the Koutoubia mosque from outside, the El Badi and Bahia palaces, and the souks. Your rental car is ready for the start of the drive tomorrow.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": [],
+      "lodging": "A riad or hotel of character",
+      "legs": [],
+      "photo": "/marrakech tour 2.jpg"
+    },
+    {
+      "day": 3,
+      "title": "North to Rabat",
+      "route": "Marrakech to Rabat",
+      "text": "By motorway north to Rabat, the capital, at the mouth of the Bou Regreg river. A local guide meets you for the afternoon: the Royal Palace from outside, the Hassan Tower, the Mausoleum of Mohammed V and the Kasbah of the Udayas, with its white and blue lanes above the ocean.",
+      "overnight": "Rabat",
+      "stop": "rabat",
+      "meals": [],
+      "lodging": "A riad or hotel of character",
+      "legs": [
+        {
+          "mode": "road",
+          "via": [
+            "marrakech",
+            "rabat"
+          ],
+          "km": 330,
+          "time": "3 h 30"
+        }
+      ],
+      "photo": "/photos/7r505509.jpg"
+    },
+    {
+      "day": 4,
+      "title": "Meknes, then Fes",
+      "route": "Rabat to Fes",
+      "text": "East to Meknes, the imperial city of Sultan Moulay Ismail: park outside the walls and walk to the Bab Mansour, the finest gate in Morocco, and the square of El Hedim in front of it. Then on to Fes for two nights.",
+      "overnight": "Fes",
+      "stop": "fes",
+      "meals": [],
+      "lodging": "A riad or hotel of character",
+      "legs": [
+        {
+          "mode": "road",
+          "via": [
+            "rabat",
+            "meknes",
+            "fes"
+          ],
+          "km": 220,
+          "time": "3 h"
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "title": "Fes with a guide",
+      "route": "A guided half day in Fes",
+      "text": "From the Borj Sud, a fort above the city, you take in the whole of Fes, then walk into the medina with your guide: the Andalusian quarter, the Attarine madrasa, a 14th-century Quranic school of carved cedar and zellige, the Nejjarine square with its tiled fountain, and the lanes around the great mosque. The car stays parked today.",
+      "overnight": "Fes",
+      "stop": "fes",
+      "meals": [],
+      "lodging": "A riad or hotel of character",
+      "legs": [],
+      "photo": "/fes tour 3.jpg"
+    },
+    {
+      "day": 6,
+      "title": "Through the Middle Atlas",
+      "route": "Fes to Bin el Ouidane",
+      "text": "The longest drive: south over the Middle Atlas by Ifrane, a mountain resort of sloping roofs at 1,650 m (5,415 ft), and through cedar forests where Barbary macaques live wild, then Azrou, Aïn Leuh, Khenifra and Beni Mellal at the foot of the mountains, to the lake of Bin el Ouidane.",
+      "overnight": "Bin el Ouidane",
+      "stop": "bin-el-ouidane",
+      "meals": [],
+      "lodging": "A hotel at Bin el Ouidane",
+      "legs": [
+        {
+          "mode": "road",
+          "via": [
+            "fes",
+            "ifrane",
+            "azrou",
+            "ain-leuh",
+            "khenifra",
+            "beni-mellal",
+            "afourer",
+            "bin-el-ouidane"
+          ],
+          "km": 350,
+          "time": "6 h 30"
+        }
+      ],
+      "photo": "/azrou-cedars.png"
+    },
+    {
+      "day": 7,
+      "title": "Ouzoud and home",
+      "route": "Bin el Ouidane to Marrakech",
+      "text": "Along the lake and through olive and carob trees to the Ouzoud waterfalls, 110 m (360 ft) high; leave the car at the top and walk down to the pools at their foot. Then back through Demnate to Marrakech.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": [],
+      "lodging": "A riad or hotel of character",
+      "legs": [
+        {
+          "mode": "road",
+          "via": [
+            "bin-el-ouidane",
+            "azilal",
+            "ouzoud",
+            "tanant",
+            "demnate",
+            "marrakech"
+          ],
+          "km": 228,
+          "time": "about 4 h 45"
+        }
+      ],
+      "photo": "/OUZOUD.jpg"
+    },
+    {
+      "day": 8,
+      "title": "Departure",
+      "route": "Marrakech airport",
+      "text": "Return the car and take your transfer to Marrakech airport.",
+      "stop": "marrakech",
+      "meals": [],
+      "legs": []
+    }
   ],
   "included": [
     "A category B rental car (a compact car) for the drive, from Marrakech and back",
@@ -56,18 +194,50 @@
     "You need a driving licence held for at least a year; check with us whether yours needs an international permit."
   ],
   "practical": [
-    { "label": "Driving", "value": "About 1,130 km (700 mi) over five days at the wheel; the longest day is about six and a half hours through the Middle Atlas." },
-    { "label": "Roads", "value": "Motorway from Marrakech to Rabat and Fes; good paved roads in the Middle Atlas, with mountain bends and, in winter, possible snow." },
-    { "label": "In the cities", "value": "Medinas are visited on foot, with the car parked outside the walls." },
-    { "label": "Accommodation", "value": "Riads and hotels of character, room only." },
-    { "label": "Guides", "value": "English-speaking local guides in Marrakech, Rabat and Fes." },
-    { "label": "Best months", "value": "March to June and September to November." }
+    {
+      "label": "Driving",
+      "value": "About 1,130 km (700 mi) over five days at the wheel; the longest day is about six and a half hours through the Middle Atlas."
+    },
+    {
+      "label": "Roads",
+      "value": "Motorway from Marrakech to Rabat and Fes; good paved roads in the Middle Atlas, with mountain bends and, in winter, possible snow."
+    },
+    {
+      "label": "In the cities",
+      "value": "Medinas are visited on foot, with the car parked outside the walls."
+    },
+    {
+      "label": "Accommodation",
+      "value": "Riads and hotels of character, room only."
+    },
+    {
+      "label": "Guides",
+      "value": "English-speaking local guides in Marrakech, Rabat and Fes."
+    },
+    {
+      "label": "Best months",
+      "value": "March to June and September to November."
+    }
   ],
   "faq": [
-    { "q": "Is it easy to drive in Morocco?", "a": "On the motorways and main roads, yes: they are well kept and traffic is light outside the cities. City driving is busy and the medinas are closed to cars, so leave the car at your hotel and walk." },
-    { "q": "What car is it?", "a": "A category B rental car, a compact five-seater. Ask us if you would like a larger car." },
-    { "q": "Would we be better with a driver?", "a": "If you would rather look than drive, yes: The Imperial Cities and the Middle Atlas follows the same route with your own driver-guide." }
+    {
+      "q": "Is it easy to drive in Morocco?",
+      "a": "On the motorways and main roads, yes: they are well kept and traffic is light outside the cities. City driving is busy and the medinas are closed to cars, so leave the car at your hotel and walk."
+    },
+    {
+      "q": "What car is it?",
+      "a": "A category B rental car, a compact five-seater. Ask us if you would like a larger car."
+    },
+    {
+      "q": "Would we be better with a driver?",
+      "a": "If you would rather look than drive, yes: The Imperial Cities and the Middle Atlas follows the same route with your own driver-guide."
+    }
   ],
-  "regions": ["imperial", "atlas"],
-  "photos": { "hero": "/photos/7r505712.jpg" }
+  "regions": [
+    "imperial",
+    "atlas"
+  ],
+  "photos": {
+    "hero": "/photos/7r505712.jpg"
+  }
 }

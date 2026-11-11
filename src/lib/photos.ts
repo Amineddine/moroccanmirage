@@ -81,6 +81,11 @@ const RAW: { src: string; place: string; alt: string; caption: string }[] = [
   { src: "/photos/dji-0579.jpg", place: "erg-chebbi", alt: "Wind-shaped ripples on dunes, seen from directly above", caption: "Dune ripples from above" },
   { src: "/photos/img-2550.jpg", place: "erg-chebbi", alt: "Two travellers riding camels led across the sand by a guide", caption: "Riding into the dunes" },
   { src: "/photos/img-13.jpg", place: "erg-chebbi", alt: "A rider in a helmet on a quad bike cresting a sand dune", caption: "By quad in the dunes" },
+  // AI-generated images (the "ten generated places" set, 3adf219), restored for these three places
+  // at the user's request on 2026-11-11, overriding the brief's no-AI rule for them only.
+  { src: "/azrou-cedars.png", place: "azrou-cedars", alt: "Old Atlas cedars in the Middle Atlas forest, a Barbary macaque on a low branch", caption: "The cedar forest near Azrou" },
+  { src: "/ouarzazate.png", place: "ouarzazate", alt: "A tall earthen kasbah with decorated towers above palm trees, in late-afternoon light", caption: "A kasbah at Ouarzazate" },
+  { src: "/volubilis.png", place: "volubilis", alt: "The columns and the triumphal arch of the Roman city of Volubilis, hills behind", caption: "Volubilis" },
   // Quads: where they were photographed is not recorded, so the caption names no place.
   { src: "/photos/quads.jpg", place: "quad", alt: "A row of red quad bikes parked on stony ground, hills behind", caption: "Quads lined up before a ride" },
   { src: "/photos/sand-dunes.jpg", place: "erg-chebbi", alt: "High orange dunes against a clear sky", caption: "The dunes" },

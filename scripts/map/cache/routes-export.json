@@ -1167,6 +1167,15 @@
     "h": 2400
    }
   ],
+  "ouarzazate": [
+   {
+    "src": "/ouarzazate.png",
+    "alt": "A tall earthen kasbah with decorated towers above palm trees, in late-afternoon light",
+    "cap": "A kasbah at Ouarzazate",
+    "w": 1536,
+    "h": 1024
+   }
+  ],
   "skoura": [
    {
     "src": "/photos/skoura-and-valley-of-roses.jpg",
@@ -1174,6 +1183,15 @@
     "cap": "Roses in bloom",
     "w": 940,
     "h": 788
+   }
+  ],
+  "azrou-cedars": [
+   {
+    "src": "/azrou-cedars.png",
+    "alt": "Old Atlas cedars in the Middle Atlas forest, a Barbary macaque on a low branch",
+    "cap": "The cedar forest near Azrou",
+    "w": 1536,
+    "h": 1024
    }
   ],
   "imlil": [
@@ -1252,6 +1270,15 @@
     "cap": "The Grand Theatre, Rabat",
     "w": 2400,
     "h": 1472
+   }
+  ],
+  "volubilis": [
+   {
+    "src": "/volubilis.png",
+    "alt": "The columns and the triumphal arch of the Roman city of Volubilis, hills behind",
+    "cap": "Volubilis",
+    "w": 1536,
+    "h": 1024
    }
   ],
   "casablanca": [

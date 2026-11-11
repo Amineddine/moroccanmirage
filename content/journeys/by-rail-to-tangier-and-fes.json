@@ -8,7 +8,11 @@
   "end": "Casablanca",
   "days": 8,
   "nights": 7,
-  "price": { "amount": 1267, "currency": "USD", "basis": "per person" },
+  "price": {
+    "amount": 1267,
+    "currency": "USD",
+    "basis": "per person"
+  },
   "tagline": "A loop of the north by first-class train: Casablanca, Rabat, the high-speed line to Tangier, then Fes, with a guide waiting in every city.",
   "intro": [
     "Morocco's railways are the easiest way to see its northern cities, and the fastest: the Al Boraq, Africa's first high-speed line, covers the stretch from Kenitra, near Rabat, to Tangier in under an hour. This loop uses the trains between every city, in first class, with a driver waiting at each station and a local guide in each city.",
@@ -30,7 +34,9 @@
       "text": "Your driver meets you at the exit of the terminal at Casablanca Mohammed V airport and takes you to your hotel. Dinner is at the hotel.",
       "overnight": "Casablanca",
       "stop": "casablanca",
-      "meals": ["Dinner"],
+      "meals": [
+        "Dinner"
+      ],
       "lodging": "A riad or hotel of character",
       "legs": []
     },
@@ -41,9 +47,22 @@
       "text": "After breakfast a guided tour of Casablanca: the United Nations and Mohammed V squares, the Habous quarter, built in the 1930s as a new medina, and the Mahkama du Pacha, a jewel of Casablanca's architecture that served as the Muslim court and the pasha's residence, with a stop to photograph the Hassan II Mosque on the ocean. Then the train to Rabat, where your driver meets you at the station and a local guide shows you the capital: the Hassan Tower, the Mausoleum of Mohammed V and the Kasbah of the Udayas above the river mouth.",
       "overnight": "Rabat",
       "stop": "rabat",
-      "meals": ["Breakfast", "Dinner"],
+      "meals": [
+        "Breakfast",
+        "Dinner"
+      ],
       "lodging": "A riad or hotel of character",
-      "legs": [{ "mode": "rail", "via": ["casablanca", "rabat"], "km": 90, "time": "about 1 h" }],
+      "legs": [
+        {
+          "mode": "rail",
+          "via": [
+            "casablanca",
+            "rabat"
+          ],
+          "km": 90,
+          "time": "about 1 h"
+        }
+      ],
       "photo": "/TOURS FROM CASABLANCA.avif"
     },
     {
@@ -53,9 +72,22 @@
       "text": "A transfer to the station and the Al Boraq high-speed train to Tangier, the gateway to Africa on the Strait of Gibraltar. With your driver and a guide you explore a city that once had a reputation for mystery and mischief: thanks to its closeness to Europe it was an international zone from 1923 to 1956, and drew artists, poets, outsiders and smugglers. Walk up through the medina to the kasbah for the view across the strait to Spain.",
       "overnight": "Tangier",
       "stop": "tangier",
-      "meals": ["Breakfast", "Dinner"],
+      "meals": [
+        "Breakfast",
+        "Dinner"
+      ],
       "lodging": "A riad or hotel of character",
-      "legs": [{ "mode": "rail", "via": ["rabat", "tangier"], "km": 250, "time": "about 2 h" }],
+      "legs": [
+        {
+          "mode": "rail",
+          "via": [
+            "rabat",
+            "tangier"
+          ],
+          "km": 250,
+          "time": "about 2 h"
+        }
+      ],
       "photo": "/tangier tour 2.jpg"
     },
     {
@@ -65,9 +97,22 @@
       "text": "A morning train south to Fes, with a packed lunch on board. In the afternoon you arrive in the oldest of the imperial cities, the spiritual and intellectual capital of Morocco and a UNESCO World Heritage site: a living record of learning and faith, of craft, and of Moroccan cooking. The rest of the day is free.",
       "overnight": "Fes",
       "stop": "fes",
-      "meals": ["Breakfast", "Lunch"],
+      "meals": [
+        "Breakfast",
+        "Lunch"
+      ],
       "lodging": "A riad or hotel of character",
-      "legs": [{ "mode": "rail", "via": ["tangier", "fes"], "km": 305, "time": "4 h 15" }]
+      "legs": [
+        {
+          "mode": "rail",
+          "via": [
+            "tangier",
+            "fes"
+          ],
+          "km": 305,
+          "time": "4 h 15"
+        }
+      ]
     },
     {
       "day": 5,
@@ -76,7 +121,9 @@
       "text": "A local guide collects you from the riad at nine. Fes has three parts: Fes el-Bali, the old city founded in the 9th century, a maze of lanes so narrow that two people sometimes cannot pass, where almost all its historic sites are; Fes el-Jdid, the 'new Fes' of the 13th century, with the royal palace; and the Ville Nouvelle of the French protectorate. With your guide you see the old city's madrasas, fountains and souks, and the tanneries from the terraces above them. The afternoon is yours.",
       "overnight": "Fes",
       "stop": "fes",
-      "meals": ["Breakfast"],
+      "meals": [
+        "Breakfast"
+      ],
       "lodging": "A riad or hotel of character",
       "legs": [],
       "photo": "/fes tour 2.jpg"
@@ -88,10 +135,12 @@
       "text": "A day of your own in Fes. Or, as an option not included in the price, a day out to Moulay Idriss Zerhoun and Volubilis: through rolling hills to Moulay Idriss, a small white town on a hill among olive groves, the most important place of pilgrimage in Morocco, where the founder of Fes, Idriss I, is buried; and on to Volubilis, the Roman city whose mosaics, triumphal arch and columns stand in the open fields below it.",
       "overnight": "Fes",
       "stop": "fes",
-      "meals": ["Breakfast"],
+      "meals": [
+        "Breakfast"
+      ],
       "lodging": "A riad or hotel of character",
       "legs": [],
-      "photo": "/fes tour 6.jpg"
+      "photo": "/volubilis.png"
     },
     {
       "day": 7,
@@ -100,9 +149,22 @@
       "text": "A transfer to the station in Fes and about four hours by train to Casablanca. The rest of the day is free: walk the Corniche, the city's seafront promenade, go shopping, or simply rest and look back over the week. Dinner at your hotel.",
       "overnight": "Casablanca",
       "stop": "casablanca",
-      "meals": ["Breakfast", "Dinner"],
+      "meals": [
+        "Breakfast",
+        "Dinner"
+      ],
       "lodging": "A riad or hotel of character",
-      "legs": [{ "mode": "rail", "via": ["fes", "casablanca"], "km": 300, "time": "about 4 h" }]
+      "legs": [
+        {
+          "mode": "rail",
+          "via": [
+            "fes",
+            "casablanca"
+          ],
+          "km": 300,
+          "time": "about 4 h"
+        }
+      ]
     },
     {
       "day": 8,
@@ -110,7 +172,9 @@
       "route": "Casablanca airport",
       "text": "Free time until your transfer to Casablanca Mohammed V airport.",
       "stop": "casablanca",
-      "meals": ["Breakfast"],
+      "meals": [
+        "Breakfast"
+      ],
       "legs": []
     }
   ],
@@ -133,18 +197,51 @@
     "Personal expenses"
   ],
   "practical": [
-    { "label": "Pace", "value": "Easy: one train a day on four days, each two to four hours, and three days in Fes." },
-    { "label": "Travel", "value": "About 945 km (585 mi) by first-class train; a driver meets every train." },
-    { "label": "Accommodation", "value": "Riads, traditional courtyard houses, or hotels of character in each city." },
-    { "label": "Guides", "value": "English-speaking local guides in Casablanca, Rabat, Tangier and Fes." },
-    { "label": "Best months", "value": "All year; the north is mild in winter and the coast is fresh in summer. Fes is hot in July and August." },
-    { "label": "How it differs", "value": "Our Imperial Cities journeys travel by road with a driver-guide and add the Middle Atlas; this one is by train, with no long drives." }
+    {
+      "label": "Pace",
+      "value": "Easy: one train a day on four days, each two to four hours, and three days in Fes."
+    },
+    {
+      "label": "Travel",
+      "value": "About 945 km (585 mi) by first-class train; a driver meets every train."
+    },
+    {
+      "label": "Accommodation",
+      "value": "Riads, traditional courtyard houses, or hotels of character in each city."
+    },
+    {
+      "label": "Guides",
+      "value": "English-speaking local guides in Casablanca, Rabat, Tangier and Fes."
+    },
+    {
+      "label": "Best months",
+      "value": "All year; the north is mild in winter and the coast is fresh in summer. Fes is hot in July and August."
+    },
+    {
+      "label": "How it differs",
+      "value": "Our Imperial Cities journeys travel by road with a driver-guide and add the Middle Atlas; this one is by train, with no long drives."
+    }
   ],
   "faq": [
-    { "q": "How fast is the Al Boraq?", "a": "It runs at up to 320 km/h (200 mph) on its high-speed section between Kenitra and Tangier, and cut the trip from Rabat to Tangier to under two hours." },
-    { "q": "Do we carry our own bags to the trains?", "a": "No. Your driver takes you and your luggage from the hotel to the station, and another meets you at the next station." },
-    { "q": "Can we add Chefchaouen?", "a": "Yes. The blue town is two hours from Tangier or three from Fes by road, and an extra night there fits easily between the two." }
+    {
+      "q": "How fast is the Al Boraq?",
+      "a": "It runs at up to 320 km/h (200 mph) on its high-speed section between Kenitra and Tangier, and cut the trip from Rabat to Tangier to under two hours."
+    },
+    {
+      "q": "Do we carry our own bags to the trains?",
+      "a": "No. Your driver takes you and your luggage from the hotel to the station, and another meets you at the next station."
+    },
+    {
+      "q": "Can we add Chefchaouen?",
+      "a": "Yes. The blue town is two hours from Tangier or three from Fes by road, and an extra night there fits easily between the two."
+    }
   ],
-  "regions": ["imperial", "north", "atlantic"],
-  "photos": { "hero": "/tangier tour 4.jpg" }
+  "regions": [
+    "imperial",
+    "north",
+    "atlantic"
+  ],
+  "photos": {
+    "hero": "/tangier tour 4.jpg"
+  }
 }
