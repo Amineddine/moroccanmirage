@@ -265,7 +265,7 @@ function Panel({ s, onClose }: { s: MStop | null; onClose: () => void }) {
           </button>
           <h3>{s.name}</h3>
           <p className="mpanel__sub">
-            {s.note ?? (s.nights ? `${s.nights} night${s.nights > 1 ? "s" : ""}` : "Departure")}, {dayWords(s.days)}
+            {[s.nights ? `${s.nights} night${s.nights > 1 ? "s" : ""}` : null, s.note].filter(Boolean).join("; ") || "Departure"}, {dayWords(s.days)}
           </p>
           {(s.meals || s.lodging) && (
             <dl className="day__facts" style={{ marginTop: 0 }}>

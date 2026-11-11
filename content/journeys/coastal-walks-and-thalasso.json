@@ -1,0 +1,160 @@
+{
+  "slug": "coastal-walks-and-thalasso",
+  "sourceRef": "RANDOTHALA",
+  "name": "Coastal Walks and Thalasso, Essaouira",
+  "kind": "foot",
+  "city": "marrakech",
+  "start": "Marrakech",
+  "end": "Marrakech",
+  "days": 8,
+  "nights": 7,
+  "price": { "amount": 1185, "currency": "USD", "basis": "per person" },
+  "tagline": "Four nights in Essaouira: walks along the empty Atlantic beaches and into the argan hills, and sea-water treatments in the afternoons.",
+  "intro": [
+    "Essaouira is the calm end of Morocco: a white-walled port on the Atlantic, its ramparts built in the 18th century, its air cooled by the trade wind that blows almost every afternoon. This journey gives it four nights and alternates two pleasures: walking the wild coast and the argan country around the town in the mornings, and thalassotherapy, treatments with sea water, in the afternoons.",
+    "You walk back to town along the beaches from Moulay Bouzerktoun, past dunes and rocky headlands where the only people are a few fishermen; you go by local bus to the weekly market of Ida Ougourd in the hills and walk its hamlets; and you follow the long sand from Sidi Kaouki to Sidi M'Barek, an old resting place of the caravans from Timbuktu. Three nights in Marrakech, at the start and the end, frame the stay.",
+    "The walks are three to four hours on flat or gently rolling ground: this is a restful journey, not a hard one."
+  ],
+  "highlights": [
+    "Four nights in a riad in Essaouira, within the ramparts",
+    "A coastal walk from Moulay Bouzerktoun to Essaouira, along empty beaches",
+    "The Wednesday market of Ida Ougourd in the argan hills, by local bus",
+    "The beach walk from Sidi Kaouki to Sidi M'Barek and its small waterfalls",
+    "Thalassotherapy and hammam treatments in Essaouira",
+    "A women's argan oil cooperative on the road back to Marrakech"
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Marrakech",
+      "route": "Arrival in Marrakech",
+      "text": "You are met at Marrakech airport and taken to your riad or hotel in the medina. If you arrive in time, walk to the square of Jemaa el-Fnaa for a first evening in the city.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": [],
+      "lodging": "A riad or hotel in the medina",
+      "legs": []
+    },
+    {
+      "day": 2,
+      "title": "To the coast",
+      "route": "Marrakech to Essaouira",
+      "text": "A straight road west through farming country of orange groves, vines and olives, then drier land of argan trees and thuya forest; with luck you will see goats standing in the branches of the argan trees, which grow wild almost nowhere but south-west Morocco. Lunch on the way or in Essaouira, then four nights in a riad inside the ramparts. The afternoon is free for a first walk round the port, the fish market and the sea walls.",
+      "overnight": "Essaouira",
+      "stop": "essaouira",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "A riad or hotel in the medina of Essaouira",
+      "legs": [{ "mode": "road", "via": ["marrakech", "essaouira"], "km": 190, "time": "3 h 30" }],
+      "photo": "/photos/essaouira-1.jpg"
+    },
+    {
+      "day": 3,
+      "title": "The beaches north of town",
+      "route": "Moulay Bouzerktoun to Essaouira, on foot",
+      "text": "A short drive north to Moulay Bouzerktoun, then the walk back to Essaouira along the ocean: across a few dunes and rocky barriers between immense empty beaches, where the only people you meet are fishermen. You are back at the riad by mid-afternoon for your first traditional treatments.",
+      "overnight": "Essaouira",
+      "stop": "essaouira",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "A riad or hotel in the medina of Essaouira",
+      "legs": [
+        { "mode": "road", "via": ["essaouira", "moulay-bouzerktoun"] },
+        { "mode": "foot", "via": ["moulay-bouzerktoun", "essaouira"], "hours": "about 4 h" }
+      ],
+      "photo": "/photos/essaouira-3.jpg"
+    },
+    {
+      "day": 4,
+      "title": "The market of Ida Ougourd",
+      "route": "Ida Ougourd and its hamlets, on foot",
+      "text": "By local bus to the weekly market of Ida Ougourd, about 30 km (19 mi) south-east of Essaouira, held on the side of a hill with a wide view over the argan trees. After the market you walk out to the surrounding hamlets to meet the people who live there, past the remains of a 16th-century sugar mill and several marabouts, the small domed tombs of local saints. Lunch is with a village family before you return to Essaouira in the early afternoon for your treatments. The market is held on Wednesdays; if day 4 does not fall on a Wednesday, the programme is rearranged.",
+      "overnight": "Essaouira",
+      "stop": "essaouira",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "A riad or hotel in the medina of Essaouira",
+      "legs": [
+        { "mode": "road", "via": ["essaouira", "ida-ougourd"], "each": true },
+        { "mode": "foot", "via": ["ida-ougourd"], "hours": "about 3 h" }
+      ]
+    },
+    {
+      "day": 5,
+      "title": "Sidi Kaouki to Sidi M'Barek",
+      "route": "A beach walk south of Essaouira",
+      "text": "A 25 km (16 mi) drive south to Sidi Kaouki, a small coastal village and a place of pilgrimage for Moroccans who come to the tomb of its saint. From there you walk the long, wild beach of fine sand between the dunes and the ocean to the village of Sidi M'Barek, once a resting place for the caravans travelling from Timbuktu to Essaouira and known for its small waterfalls, fed by a spring above. You meet fishermen on the way and see many kinds of sea birds.",
+      "overnight": "Essaouira",
+      "stop": "essaouira",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "A riad or hotel in the medina of Essaouira",
+      "legs": [
+        { "mode": "road", "via": ["essaouira", "sidi-kaouki"] },
+        { "mode": "foot", "via": ["sidi-kaouki", "sidi-mbarek"], "hours": "about 4 h" }
+      ]
+    },
+    {
+      "day": 6,
+      "title": "Thalasso, then Marrakech",
+      "route": "Essaouira to Marrakech",
+      "text": "A morning of thalassotherapy, two hydrotherapy treatments with sea water. Lunch is yours to choose in Essaouira before you leave for Marrakech. On the way you stop at a women's cooperative that makes argan oil, where you see the nuts cracked by hand and the oil pressed. You reach Marrakech in the late afternoon.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": ["Breakfast"],
+      "lodging": "A riad or hotel in the medina",
+      "legs": [{ "mode": "road", "via": ["essaouira", "marrakech"], "km": 190, "time": "3 h 30" }]
+    },
+    {
+      "day": 7,
+      "title": "Marrakech, at your own pace",
+      "route": "A free day",
+      "text": "A whole day to explore Marrakech on your own: the palaces and the Ben Youssef madrasa, the Jardin Majorelle or one of the museums, the souks with their scents, and above all the square of Jemaa el-Fnaa, listed by UNESCO as part of humanity's intangible heritage, with its storytellers, musicians, fortune tellers, snake charmers and food stalls.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": ["Breakfast"],
+      "lodging": "A riad or hotel in the medina",
+      "legs": [],
+      "photo": "/marrakech tour 3.jpg"
+    },
+    {
+      "day": 8,
+      "title": "Departure",
+      "route": "Marrakech airport",
+      "text": "Free time until your transfer to Marrakech Menara airport. Most riads ask you to leave your room by noon; tell us your flight time and we will arrange somewhere for your bags.",
+      "stop": "marrakech",
+      "meals": ["Breakfast"],
+      "legs": []
+    }
+  ],
+  "included": [
+    "Transfers from and to Marrakech airport",
+    "A private driver-guide and vehicle, fuel included, for the road days and the transfers to the walks",
+    "Seven nights: three in Marrakech and four in Essaouira, in riads or hotels in the medinas",
+    "Meals as listed: full board in Essaouira from breakfast on day 2 to dinner on day 5; breakfast every other day",
+    "Thalassotherapy and hammam treatments as in the programme",
+    "A 1.5-litre bottle of water per person for every day"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "Lunch on day 6, meals in Marrakech other than breakfast, and drinks other than water",
+    "Entrance fees in Marrakech",
+    "Tips for your driver-guide",
+    "Personal expenses"
+  ],
+  "notes": [
+    "The Ida Ougourd market is held on Wednesdays. If your day 4 falls on another day of the week, the programme is rearranged; we set the order with your dates."
+  ],
+  "practical": [
+    { "label": "Walking", "value": "Three walks of 3 to 4 hours, on beaches, dunes and country paths; no climbing." },
+    { "label": "Treatments", "value": "Traditional treatments on days 3 and 4 and two sea-water hydrotherapy treatments on the morning of day 6." },
+    { "label": "Accommodation", "value": "Riads, traditional courtyard houses, or hotels inside the old cities of Marrakech and Essaouira." },
+    { "label": "Guides", "value": "Your driver-guide speaks English." },
+    { "label": "Weather", "value": "Essaouira stays mild all year, rarely above 25 °C (77 °F), and the wind blows most afternoons: bring a windproof layer." },
+    { "label": "Best months", "value": "All year. In July and August, when Marrakech is very hot, the coast is at its best." }
+  ],
+  "faq": [
+    { "q": "What is thalassotherapy?", "a": "Treatments using sea water, seaweed and the sea air: baths, jets and wraps, given in a spa. Essaouira's are combined here with a traditional hammam." },
+    { "q": "Do the goats really climb the trees?", "a": "Yes. Goats climb into argan trees to eat the fruit, between Marrakech and Essaouira. Some are put there for photographs, so you may be asked for a coin." },
+    { "q": "How hard are the walks?", "a": "Easy: three to four hours on flat or gently rolling ground, mostly on sand." }
+  ],
+  "regions": ["atlantic"],
+  "photos": { "hero": "/ESSAOUIRA.jpg" }
+}

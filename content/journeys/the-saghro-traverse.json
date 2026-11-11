@@ -1,0 +1,161 @@
+{
+  "slug": "the-saghro-traverse",
+  "sourceRef": "TRAVERSAGHRO",
+  "name": "The Saghro Traverse",
+  "kind": "foot",
+  "city": "ouarzazate",
+  "start": "Ouarzazate",
+  "end": "Ouarzazate",
+  "days": 8,
+  "nights": 7,
+  "price": { "amount": 799, "currency": "USD", "basis": "per person" },
+  "tagline": "Six days on foot across the Jebel Saghro, the dark range between the High Atlas and the Sahara, with a mountain guide, a cook and a mule team.",
+  "intro": [
+    "Jebel Saghro is a range of dark, sun-scorched rock between the High Atlas and the Sahara, crossed by mule paths and very few roads. This is a six-day walk across it with a mountain guide, a cook and a team of mules carrying the camp. You walk four to six hours a day, through gorges and over passes up to 2,300 m (7,550 ft), past the villages of the Aït Atta, and spend five nights in a tented camp. It suits anyone fit for steady walking on rough ground; there is no climbing.",
+    "The country changes by the day: from the green valley of the Dadès over the Tizi n'Tagourt, with the snows of the High Atlas behind you, down the one river in the range that still flows, into the bare mineral heart of the Saghro at Bab n'Ali, where the rock towers have the look of the central Sahara, and up through a forest of old thuya trees to the last pass, the Tizi n'Iferd, above the Dadès plain.",
+    "The walking figures each day are the mountain guide's own: hours on foot, the highest point and the climb. They are given in both metres and feet."
+  ],
+  "highlights": [
+    "A six-day traverse of the Jebel Saghro on mule paths, with five nights in camp",
+    "The Tizi n'Tagourt, 1,913 m (6,275 ft), with the High Atlas behind it",
+    "The gorges of the Assif Assaka n'Aït Ouzzine, the only river in the range that still flows",
+    "Bab n'Ali and the rock towers of Taghourte, the most mineral country of the trek",
+    "The Kouaouch pass and the quartz geode called the Camel's Head",
+    "The Tizi n'Iferd, 2,300 m (7,550 ft), through a forest of giant thuyas"
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Ouarzazate",
+      "route": "Arrival in Ouarzazate",
+      "text": "Your guide meets you at Ouarzazate airport and drives you the short way into town. There is nothing to do this evening but settle in, check your boots and meet the mountain guide who will walk with you for the next six days.",
+      "overnight": "Ouarzazate",
+      "stop": "ouarzazate",
+      "meals": [],
+      "lodging": "Hotel",
+      "legs": []
+    },
+    {
+      "day": 2,
+      "title": "Into the Saghro",
+      "route": "Ouarzazate to Aït Youl, then on foot to Tikdit",
+      "text": "A morning transfer east along the Dadès valley to Aït Youl, where you meet the muleteers and their animals. The walk begins by leaving the green of the Dadès and climbing, little by little, into the heart of the Jebel Saghro. Camp is pitched near the small village of Tikdit.",
+      "overnight": "Tikdit, in camp",
+      "stop": "tikdit",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "Tents pitched by the team",
+      "altitude": { "max": 1658, "gain": 233 },
+      "legs": [
+        { "mode": "road", "via": ["ouarzazate", "skoura", "kelaat-mgouna", "ait-youl"] },
+        { "mode": "foot", "via": ["ait-youl", "tikdit"], "hours": "about 4 h" }
+      ]
+    },
+    {
+      "day": 3,
+      "title": "The Tizi n'Tagourt",
+      "route": "Tikdit to Assaka",
+      "text": "Over the Tizi n'Tagourt, at 1,913 m (6,275 ft), with the snow-capped High Atlas and the Dadès valley behind you, then down across the gravel plain of Tagourt into the gorges of Assaka. The camp is near the fine village of Assaka n'Aït Ouzzine, at 1,584 m (5,195 ft).",
+      "overnight": "Assaka n'Aït Ouzzine, in camp",
+      "stop": "assaka",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "Tents pitched by the team",
+      "altitude": { "max": 1913, "gain": 329, "loss": 313 },
+      "legs": [{ "mode": "foot", "via": ["tikdit", "assaka"], "hours": "about 5 h" }]
+    },
+    {
+      "day": 4,
+      "title": "The living river",
+      "route": "Assaka to Tifdassine",
+      "text": "You follow the Assif Assaka n'Aït Ouzzine, the only river in this part of the Saghro that still flows. Now and then islands of green and a few houses appear in the middle of nowhere, between gorges and high cliffs.",
+      "overnight": "Tifdassine, in camp",
+      "stop": "tifdassine",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "Tents pitched by the team",
+      "altitude": { "max": 1584, "gain": 284 },
+      "legs": [{ "mode": "foot", "via": ["assaka", "tifdassine"], "hours": "about 5 h" }]
+    },
+    {
+      "day": 5,
+      "title": "Bab n'Ali",
+      "route": "Tifdassine to Igli",
+      "text": "Today you reach the most mineral country in this range on the edge of the Sahara. Bab n'Ali, the Gate of Ali, and the rock pinnacles of Taghourte rise out of bare stone, and the landscape has the air of the Hoggar mountains of the central Sahara. Camp is at Igli.",
+      "overnight": "Igli, in camp",
+      "stop": "igli",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "Tents pitched by the team",
+      "altitude": { "max": 1800, "gain": 500 },
+      "legs": [{ "mode": "foot", "via": ["tifdassine", "bab-n-ali", "igli"], "hours": "about 6 h" }]
+    },
+    {
+      "day": 6,
+      "title": "The Camel's Head",
+      "route": "Igli to Almou n'Ouarg",
+      "text": "A more mountainous day. You climb to the Kouaouch pass, going round the Camel's Head, a well-known geode of quartz, to the highest point of the route so far, with a wide view over the southern side of the range. Camp is in the meadows of Almou n'Ouarg.",
+      "overnight": "Almou n'Ouarg, in camp",
+      "stop": "almou-n-ouarg",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "Tents pitched by the team",
+      "altitude": { "max": 2050, "gain": 700, "loss": 300 },
+      "legs": [{ "mode": "foot", "via": ["igli", "kouaouch", "almou-n-ouarg"], "hours": "5 to 6 h" }]
+    },
+    {
+      "day": 7,
+      "title": "The Tizi n'Iferd",
+      "route": "Almou n'Ouarg to Tagdilt, then Ouarzazate",
+      "text": "A mule path climbs through a forest of giant thuyas, a juniper-like cypress of the dry mountains, to the Tizi n'Iferd at 2,300 m (7,550 ft), with a last great view over the Dadès plain and the High Atlas. Then the long descent to the village of Tagdilt, where the vehicle waits to take you back to Ouarzazate in the afternoon.",
+      "overnight": "Ouarzazate",
+      "stop": "ouarzazate",
+      "meals": ["Breakfast", "Lunch"],
+      "lodging": "Hotel",
+      "altitude": { "max": 2300, "gain": 100, "loss": 640 },
+      "legs": [
+        { "mode": "foot", "via": ["almou-n-ouarg", "tagdilt"], "hours": "about 5 h" },
+        { "mode": "road", "via": ["tagdilt", "kelaat-mgouna", "skoura", "ouarzazate"] }
+      ]
+    },
+    {
+      "day": 8,
+      "title": "Departure",
+      "route": "Ouarzazate airport",
+      "text": "A transfer to Ouarzazate airport, with help through to check-in. Or carry on to Marrakech for a few days: tell us and we will add them.",
+      "stop": "ouarzazate",
+      "meals": ["Breakfast"],
+      "legs": []
+    }
+  ],
+  "included": [
+    "Transfers from and to Ouarzazate airport, and the transfers to and from the trail",
+    "Two nights in a hotel in Ouarzazate and five nights in camp",
+    "Meals as listed: full board from breakfast on day 2 to lunch on day 7, breakfast on day 8",
+    "A qualified mountain guide, an experienced cook, and the muleteers and mules who carry the camp and the luggage",
+    "A 1.5-litre bottle of water per person for every day"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "Dinner on days 1 and 7, and drinks other than water",
+    "Tips for the guide, cook, muleteers and driver",
+    "Personal expenses"
+  ],
+  "notes": [
+    "Several camps lie at places that are not on published maps: their pins are placed by the day's walk and marked as approximate.",
+    "The walking figures (hours, highest point, climb) are the mountain guide's own."
+  ],
+  "practical": [
+    { "label": "Walking", "value": "Six days on foot, 4 to 6 hours a day, on mule paths over rough, stony ground. No climbing, but some long ascents: up to 700 m (2,300 ft) on day 6." },
+    { "label": "Altitude", "value": "Camps between about 1,550 and 2,000 m (5,100 and 6,550 ft); the highest pass, the Tizi n'Iferd, at 2,300 m (7,550 ft)." },
+    { "label": "Fitness", "value": "Moderate: fit for steady walking on rough ground for several days running." },
+    { "label": "The team", "value": "A qualified mountain guide, a cook and muleteers; the mules carry the camp and your luggage." },
+    { "label": "Accommodation", "value": "A hotel in Ouarzazate; on the trek, tents pitched by the team each evening." },
+    { "label": "Guides", "value": "Your mountain guide speaks English." },
+    { "label": "Best months", "value": "October to April. Winter days are clear and mild, but the nights are below freezing in camp." },
+    { "label": "What to bring", "value": "Broken-in walking boots, a warm sleeping layer, a sun hat, sunglasses, sun cream and a head torch." }
+  ],
+  "faq": [
+    { "q": "How hard is it?", "a": "Moderate. You walk four to six hours a day on stony mule paths with some long climbs, the longest about 700 m (2,300 ft). There is no scrambling or climbing." },
+    { "q": "Who are the Aït Atta?", "a": "The Berber confederation of the Saghro and the pre-Sahara, once nomads who moved their herds between the mountain and the desert. Many still do, and their villages are the ones you pass." },
+    { "q": "Is there a camel ride?", "a": "No. This is a mountain walk with mules, which carry the camp; camels belong to the sand further south." }
+  ],
+  "regions": ["atlas", "sahara"],
+  "photos": { "hero": "" }
+}

@@ -26,7 +26,20 @@ export type DayView = {
   drive?: string;
   photo: Photo | null;
   profile?: boolean;
+  /** Walking days: "Highest point 900 m (2,955 ft); 50 m up, 70 m down". */
+  altitude?: string;
 };
+
+const ft = (m: number) => `${(Math.round((m * 3.28084) / 5) * 5).toLocaleString("en-US")} ft`;
+function altitudeWords(a?: { max?: number; gain?: number; loss?: number }): string | undefined {
+  if (!a || (a.max == null && a.gain == null && a.loss == null)) return undefined;
+  const parts: string[] = [];
+  if (a.max != null) parts.push(`highest point ${a.max.toLocaleString("en-US")} m (${ft(a.max)})`);
+  const climb = [a.gain != null ? `${a.gain.toLocaleString("en-US")} m (${ft(a.gain)}) up` : "", a.loss != null ? `${a.loss.toLocaleString("en-US")} m (${ft(a.loss)}) down` : ""].filter(Boolean).join(", ");
+  if (climb) parts.push(climb);
+  const s = parts.join("; ");
+  return s[0].toUpperCase() + s.slice(1);
+}
 export type TripView = {
   id: string;
   href: string;
@@ -124,6 +137,7 @@ export function fromJourney(j: Journey): TripView {
     legs: legsOf(d.day, d.legs),
     photo: d.photo ? photo(d.photo) ?? null : null,
     profile: st?.profileDay === d.day,
+    altitude: altitudeWords(d.altitude),
   }));
   return {
     id: j.slug,

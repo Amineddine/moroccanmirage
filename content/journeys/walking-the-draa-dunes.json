@@ -1,0 +1,156 @@
+{
+  "slug": "walking-the-draa-dunes",
+  "sourceRef": "TREKDRA",
+  "name": "Walking the Drâa Dunes",
+  "kind": "foot",
+  "city": "marrakech",
+  "start": "Marrakech",
+  "end": "Marrakech",
+  "days": 8,
+  "nights": 7,
+  "price": { "amount": 1120, "currency": "USD", "basis": "per person" },
+  "tagline": "Five days on foot with a camel caravan through the dunes beyond M'Hamid, on an old trade route of the Sahara, sleeping under canvas.",
+  "intro": [
+    "Beyond M'Hamid, where the road ends and the Drâa river runs dry into the sand, the Sahara of Morocco begins in earnest. This journey walks into it: five days on foot with a camel caravan, a guide, cameleers and a cook, from dune field to dune field along an old caravan track that once linked Morocco with Timbuktu.",
+    "You walk between two and six hours a day across the three faces of the desert: erg, the sea of dunes; reg, the gravel plain; and hammada, the stony plateau. The camels carry the camp and the luggage. Each evening the team pitches the tents at the foot of a new erg, cooks dinner over the fire, and the night sky does the rest.",
+    "It is a walking journey, not a climbing one: the ground is flat or rolling, and the effort is the heat, the sand underfoot and the distance. Anyone used to a day's hiking can do it."
+  ],
+  "highlights": [
+    "Five days on foot through the dunes and stony plains of the Drâa, beyond the last road",
+    "A camel caravan with cameleers and a cook, carrying the camp from one erg to the next",
+    "Nights under canvas at the foot of Erg Zaher, between the ergs of Smar and Sedrar, and at Erg Bouguern",
+    "The dry bed of the Drâa river and the long black wall of the Jebel Bani",
+    "The road south through the Drâa valley's 200 km (125 mi) of palm groves, from Agdz to M'Hamid"
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Marrakech",
+      "route": "Arrival in Marrakech",
+      "text": "You are met at Marrakech Menara airport and driven to your hotel. The evening is free: if you have the energy, walk to Jemaa el-Fnaa, the great square of the old city, to see its food stalls come to life. Tomorrow starts early.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": [],
+      "lodging": "Hotel",
+      "legs": []
+    },
+    {
+      "day": 2,
+      "title": "Down the Drâa to the sand",
+      "route": "Marrakech to M'Hamid, then on foot",
+      "text": "A long drive south: over the High Atlas by the Tizi n'Tichka pass, 2,260 m (7,415 ft), to Ouarzazate, then into the Drâa valley, a ribbon of date palms about 200 km (125 mi) long, through Agdz, Zagora and Tagounite. At Ouled Driss, in the palm grove of M'Hamid, the team loads the camp onto the pack camels and the walk begins: about two hours through gardens and palms, past M'Hamid El Ghizlane, to the first camp.",
+      "overnight": "Ras Nkhal, under canvas",
+      "stop": "ras-nkhal",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "Tents pitched by the team",
+      "legs": [
+        { "mode": "road", "via": ["marrakech", "tichka", "ouarzazate", "agdz", "zagora", "tagounite", "mhamid"], "km": 448, "time": "7 h 20" },
+        { "mode": "foot", "via": ["ouled-driss", "ras-nkhal"], "hours": "about 2 h" }
+      ]
+    },
+    {
+      "day": 3,
+      "title": "Toward the first erg",
+      "route": "Ras Nkhal to the Aït Ounir dunes",
+      "text": "With the cliffs of the Drâa hammada to the south, the stony plateau that walls the valley, you walk at the pace of the camels toward the first dune field, the erg of Aït Ounir. A few tamarisk trees give shade at midday, and in the late afternoon the team makes camp among the dunes.",
+      "overnight": "Aït Ounir dunes, under canvas",
+      "stop": "ait-ounir-erg",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "Tents pitched by the team",
+      "legs": [{ "mode": "foot", "via": ["ras-nkhal", "ait-ounir-erg"], "hours": "about 6 h" }]
+    },
+    {
+      "day": 4,
+      "title": "Erg Zaher",
+      "route": "The Aït Ounir dunes to Erg Zaher",
+      "text": "Still on the left bank of the dry bed of the Drâa, you take the high dunes of Erg Zaher as your landmark and walk toward them all day. The night is spent at their foot, the best place on the trek to climb a dune for the sunset.",
+      "overnight": "Erg Zaher, under canvas",
+      "stop": "erg-zaher",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "Tents pitched by the team",
+      "legs": [{ "mode": "foot", "via": ["ait-ounir-erg", "erg-zaher"], "hours": "about 5 h 30" }]
+    },
+    {
+      "day": 5,
+      "title": "Across the Drâa",
+      "route": "Erg Zaher to Erg Smar",
+      "text": "Due north today, across the bed of the Drâa, the river that rises in the High Atlas and in most years never reaches this far. Lunch is in the shade at Sidi Taïb, and the camp is set between two dune fields, the ergs of Sedrar and Smar.",
+      "overnight": "Between Erg Sedrar and Erg Smar, under canvas",
+      "stop": "erg-smar",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "Tents pitched by the team",
+      "legs": [{ "mode": "foot", "via": ["erg-zaher", "erg-smar"], "hours": "about 5 h" }]
+    },
+    {
+      "day": 6,
+      "title": "Toward the Jebel Bani",
+      "route": "Erg Smar to Erg Bouguern",
+      "text": "Behind you the cliffs of the Drâa hammada fade into the heat haze, while ahead the long black wall of the Jebel Bani, the last range before the Sahara proper, grows clearer. You leave the Oued El Attach, the River of Thirst, and walk to the last camp at Erg Bouguern.",
+      "overnight": "Erg Bouguern, under canvas",
+      "stop": "erg-bouguern",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "Tents pitched by the team",
+      "legs": [{ "mode": "foot", "via": ["erg-smar", "erg-bouguern"], "hours": "about 5 h 30" }]
+    },
+    {
+      "day": 7,
+      "title": "Back to the road",
+      "route": "Erg Bouguern to Marrakech",
+      "text": "A short last walk brings you to the meeting point with the 4×4s, which take you across the desert tracks to the road. Lunch is at a restaurant near Zagora, and the afternoon is the drive back north through the Drâa valley and over the High Atlas, to reach Marrakech in the evening. Dinner tonight is yours to choose in the city.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": ["Breakfast", "Lunch"],
+      "lodging": "Hotel",
+      "legs": [
+        { "mode": "track", "via": ["erg-bouguern", "zagora"], "estimate": true },
+        { "mode": "road", "via": ["zagora", "ouarzazate", "tichka", "marrakech"], "km": 351, "time": "6 h" }
+      ],
+      "photo": "/photos/img-2791.jpg"
+    },
+    {
+      "day": 8,
+      "title": "Departure",
+      "route": "Marrakech airport",
+      "text": "A transfer to Marrakech Menara airport in time for your flight, with help through to check-in.",
+      "stop": "marrakech",
+      "meals": ["Breakfast"],
+      "legs": []
+    }
+  ],
+  "included": [
+    "Transfers from and to Marrakech airport, and all road transport in the programme, with a driver",
+    "Two nights in a hotel in Marrakech and five nights under canvas in the desert",
+    "Meals as listed: full board from breakfast on day 2 to lunch on day 7, breakfast on day 8",
+    "The trek team: a desert guide, cameleers and a cook",
+    "The camel caravan, which carries the camp and the luggage, and a camel ride",
+    "The 4×4 transfer from the last camp to the road",
+    "A 1.5-litre bottle of water per person for every day"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "Dinner on days 1 and 7, and drinks other than water",
+    "Tips for the guide, cameleers, cook and driver",
+    "Personal expenses"
+  ],
+  "notes": [
+    "The camps on days 2, 3 and 6 lie at named places that are not on published maps: their pins are placed by the day's walk and marked as approximate.",
+    "Day 2 is a long day: more than seven hours on the road before the first two hours on foot."
+  ],
+  "practical": [
+    { "label": "Walking", "value": "Five days on foot, 2 to 6 hours a day, on sand, gravel and stony ground. Flat or rolling: no climbing." },
+    { "label": "Fitness", "value": "Comfortable with a full day's hiking. The effort is the heat and the soft sand, not the gradient." },
+    { "label": "The team", "value": "A desert guide, cameleers and a cook travel with you; the camels carry the camp and your luggage, so you walk with a day pack." },
+    { "label": "Accommodation", "value": "A hotel in Marrakech; in the desert, tents pitched by the team each evening." },
+    { "label": "Guides", "value": "Your guide speaks English." },
+    { "label": "Best months", "value": "October to April. From May to September the Drâa is too hot for walking." },
+    { "label": "What to bring", "value": "Walking shoes you can shake sand out of, a sun hat, sunglasses, high-factor sun cream, a warm layer for the nights and a head torch." }
+  ],
+  "faq": [
+    { "q": "How hard is it?", "a": "Moderate. The ground is flat or rolling and there is no climbing, but you walk up to six hours a day in the sun and the sand slows every step. If you hike for a day at home without trouble, you can do this." },
+    { "q": "Do we carry our luggage?", "a": "No. The camels carry the camp, the food, the water and your bags; you carry a day pack with water, sun cream and a layer." },
+    { "q": "Can we ride the camels?", "a": "A camel ride is included. This is a walking journey, though: the caravan's camels are pack animals first." }
+  ],
+  "regions": ["sahara"],
+  "photos": { "hero": "" }
+}

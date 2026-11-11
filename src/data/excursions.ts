@@ -8,6 +8,8 @@ export type Excursion = {
   blurb: string;
   program: string;
   highlights: string[];
+  /** Per person, in US dollars, where a fixed price is published. */
+  price?: number;
 };
 
 export const EXCURSIONS: Excursion[] = [
@@ -129,6 +131,24 @@ export const EXCURSIONS: Excursion[] = [
       "Wild Barbary macaques",
       "Rainbow views and clifftop lunch",
     ],
+  },
+  {
+    id: "quad-palmeraie",
+    title: "Half a Day by Quad in the Palmeraie",
+    location: "The Palmeraie",
+    duration: "Half day",
+    image: "/photos/quads.jpg",
+    coordinates: "31.6720° N — 7.9580° W",
+    blurb: "Half a day at the handlebars of a quad, through the palm grove on the edge of Marrakech and out onto the stony desert beyond.",
+    program:
+      "Your driver collects you from your riad or hotel and takes you the short way out of the city to the Palmeraie, the great palm grove on the north-eastern edge of Marrakech, planted, so the story goes, from the date stones of an Almoravid army. At the quad base you are given a helmet and a short lesson, then set off behind your guide on tracks between the palms, through small earthen villages and out onto the open, stony country beyond, with the High Atlas on the horizon on a clear day. You can drive your own quad or ride as a passenger behind someone else. The ride takes about half a day with stops, and your driver brings you back to your riad afterwards.",
+    highlights: [
+      "Tracks through the palm grove and its earthen villages",
+      "Out onto the stony desert, the High Atlas on the horizon",
+      "A guide, fuel, helmet and liability insurance included",
+      "Drive your own quad, or ride as a passenger",
+    ],
+    price: 277,
   },
 ];
 

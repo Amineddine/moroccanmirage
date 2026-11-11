@@ -1,0 +1,68 @@
+{
+  "slug": "the-imperial-cities-and-the-middle-atlas",
+  "sourceRef": "VIMP8JR",
+  "name": "The Imperial Cities and the Middle Atlas",
+  "kind": "private",
+  "city": "marrakech",
+  "start": "Marrakech",
+  "end": "Marrakech",
+  "days": 8,
+  "nights": 7,
+  "price": { "amount": 1683, "currency": "USD", "basis": "per person" },
+  "tagline": "All four imperial cities with a driver-guide, Volubilis on the way, and home through the cedar forests of the Middle Atlas and the Ouzoud falls.",
+  "intro": [
+    "Morocco's four imperial cities, each a capital in its turn, in one week: Marrakech, Rabat, Meknes and Fes, with a guide in each of the three great ones and your own driver-guide between them.",
+    "You go north by the motorway through Casablanca to Rabat, cross to Meknes and the Roman city of Volubilis, and spend two nights in Fes. Then, instead of driving back the way you came, you return through the Middle Atlas: Ifrane, the cedar forests where Barbary macaques live wild, the carpet town of Azrou, and a night by the lake of Bin el Ouidane, before the Ouzoud waterfalls on the last day.",
+    "It is the classic imperial circuit with a second half most visitors never see."
+  ],
+  "highlights": [
+    "Guided half days in Marrakech, Rabat and Fes",
+    "Casablanca's squares and the Hassan II Mosque on the ocean",
+    "Meknes and the Bab Mansour, and the Roman city of Volubilis",
+    "Two nights in Fes, the oldest of the imperial cities",
+    "The cedar forests of the Middle Atlas and their Barbary macaques",
+    "A night at the lake of Bin el Ouidane and the Ouzoud waterfalls, 110 m (360 ft) high"
+  ],
+  "itinerary": [
+    { "day": 1, "title": "Marrakech", "route": "Arrival in Marrakech", "text": "Your guide meets you at the airport and takes you to your riad or hotel. If there is time, walk to the square of Jemaa el-Fnaa, where every evening dozens of food stalls are set up, each with its own speciality.", "overnight": "Marrakech", "stop": "marrakech", "meals": [], "lodging": "A riad or hotel of character", "legs": [] },
+    { "day": 2, "title": "The Red City", "route": "A guided morning in Marrakech", "text": "A local guide shows you the Red City, as Marrakech is called for its walls: the Koutoubia mosque from outside, the ruined El Badi palace and the Bahia palace. The afternoon is free for a museum, a garden or the souks.", "overnight": "Marrakech", "stop": "marrakech", "meals": ["Breakfast"], "lodging": "A riad or hotel of character", "legs": [], "photo": "/marrakech tour 1.jpg" },
+    { "day": 3, "title": "Casablanca and Rabat", "route": "Marrakech to Rabat", "text": "Your driver collects you at nine. The motorway runs north past Settat, the market town of the Chaouia plain, to Casablanca, the economic capital, where you see the United Nations and Mohammed V squares and the Hassan II Mosque from outside, built, as its builders put it, between sky, earth and sea. On to Rabat for a half-day visit with a local guide: the Hassan Tower, the Mausoleum of Mohammed V and the Kasbah of the Udayas.", "overnight": "Rabat", "stop": "rabat", "meals": ["Breakfast"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["marrakech", "casablanca", "rabat"], "km": 325, "time": "3 h 30" }], "photo": "/casablanca tour 2.jpg" },
+    { "day": 4, "title": "Meknes and Volubilis", "route": "Rabat to Fes", "text": "East to Meknes, a market town known for its wines and the best olive oil in Morocco and the imperial city of Sultan Moulay Ismail. You stop at the Bab Mansour, the finest gate in the country, covered in carved reliefs and tilework, and explore on your own. Then past the hill town of Moulay Idriss to Volubilis, the Roman city whose mosaics and columns stand in open fields, and on to Fes.", "overnight": "Fes", "stop": "fes", "meals": ["Breakfast"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["rabat", "meknes", "moulay-idriss", "volubilis", "fes"], "km": 280, "time": "4 h" }], "photo": "/fes tour 1.jpg" },
+    { "day": 5, "title": "Fes", "route": "A guided half day in Fes", "text": "A local guide collects you at nine. Fes el-Bali, the old city of the 9th century, is a tangle of lanes so narrow that two people sometimes cannot pass, holding almost all the city's historic sites: madrasas, fountains, souks and the tanneries. Fes el-Jdid, the 'new Fes', has the royal palace and the Mellah, the old Jewish quarter. The afternoon is yours.", "overnight": "Fes", "stop": "fes", "meals": ["Breakfast"], "lodging": "A riad or hotel of character", "legs": [], "photo": "/photos/tannerie.jpg" },
+    { "day": 6, "title": "Through the cedars", "route": "Fes to Bin el Ouidane", "text": "Through the Berber village of Imouzzer Kandar and the university town of Ifrane, often called the Switzerland of Morocco for its sloping roofs, the road crosses huge forests of cedar, where with luck you see Barbary macaques living wild. Then the carpet town of Azrou, Khenifra on the Oum Er-Rbia river, and Beni Mellal at the foot of the mountains, to the lake of Bin el Ouidane behind its dam, for dinner and the night.", "overnight": "Bin el Ouidane", "stop": "bin-el-ouidane", "meals": ["Breakfast", "Dinner"], "lodging": "A hotel at Bin el Ouidane", "legs": [{ "mode": "road", "via": ["fes", "imouzzer-kandar", "ifrane", "azrou", "khenifra", "beni-mellal", "afourer", "bin-el-ouidane"], "km": 350, "time": "6 h 30" }] },
+    { "day": 7, "title": "The Ouzoud waterfalls", "route": "Bin el Ouidane to Marrakech", "text": "Views over the clear water of the lake, then through olive and carob trees to the waterfalls of Ouzoud, at 110 m (360 ft) among the highest and finest in Morocco. There is time to walk down to the pools at their foot before the drive back to Marrakech.", "overnight": "Marrakech", "stop": "marrakech", "meals": ["Breakfast"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["bin-el-ouidane", "azilal", "ouzoud", "tanant", "demnate", "marrakech"], "km": 220, "time": "3 h 30" }], "photo": "/OUZOUD.jpg" },
+    { "day": 8, "title": "Departure", "route": "Marrakech airport", "text": "Free time until your transfer to Marrakech Menara airport.", "stop": "marrakech", "meals": ["Breakfast"], "legs": [] }
+  ],
+  "included": [
+    "A private driver-guide and air-conditioned vehicle, fuel included, for the journey, with airport transfers",
+    "Seven nights in riads and hotels of character, and a hotel at Bin el Ouidane",
+    "Meals as listed: breakfast daily and dinner at Bin el Ouidane",
+    "Guided half days with English-speaking local guides in Marrakech, Rabat and Fes",
+    "Entrance fees for the sites in the itinerary",
+    "A 1.5-litre bottle of water per person for every day"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "Lunches, dinners other than at Bin el Ouidane, and drinks other than water",
+    "The Jardin Majorelle, the Berber Museum and the Yves Saint Laurent Museum",
+    "A cooking class (we can book one)",
+    "Tips for your driver-guide and local guides",
+    "Personal expenses"
+  ],
+  "practical": [
+    { "label": "Pace", "value": "Balanced: four road days, the longest about six and a half hours through the Middle Atlas, and three city days; about 1,175 km (730 mi) in all." },
+    { "label": "Altitude", "value": "Ifrane lies at 1,650 m (5,415 ft); the cedar forests rise above 2,000 m (6,560 ft)." },
+    { "label": "Accommodation", "value": "Riads and hotels of character in the cities, and a hotel at Bin el Ouidane." },
+    { "label": "Guides", "value": "An English-speaking driver-guide, and English-speaking local guides in Marrakech, Rabat and Fes." },
+    { "label": "Best months", "value": "March to June and September to November. The Middle Atlas can have snow from December to February." },
+    { "label": "How it differs", "value": "The Imperial Cities, Self-Drive covers much of the same ground at the wheel of your own car; this one is with a driver-guide and local guides." }
+  ],
+  "faq": [
+    { "q": "What are the four imperial cities?", "a": "Fes, Marrakech, Meknes and Rabat: each was the capital of Morocco under one dynasty or another. Rabat is the capital today." },
+    { "q": "Will we see the monkeys?", "a": "Often. Barbary macaques live wild in the cedar forests around Ifrane and Azrou, and also at the Ouzoud falls. Do not feed them." },
+    { "q": "Can we add the desert?", "a": "Yes. Three days from Marrakech to Erg Chebbi and back fit after day 7; tell us and we will join them up." }
+  ],
+  "regions": ["imperial", "atlas"],
+  "photos": { "hero": "/fes tour 5.avif" }
+}

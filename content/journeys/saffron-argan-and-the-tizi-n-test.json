@@ -1,0 +1,197 @@
+{
+  "slug": "saffron-argan-and-the-tizi-n-test",
+  "sourceRef": "SFNARGN",
+  "name": "Saffron, Argan and the Tizi n'Test",
+  "kind": "private",
+  "city": "marrakech",
+  "start": "Marrakech",
+  "end": "Marrakech",
+  "days": 6,
+  "nights": 5,
+  "price": {
+    "amount": 1019,
+    "currency": "USD",
+    "basis": "per person"
+  },
+  "tagline": "A loop of the south-west's flavours: the gardens and saffron of the Ourika, the wild Tizi n'Test pass, walled Taroudant, argan oil, two nights in Essaouira and a vineyard on the way home.",
+  "intro": [
+    "A short journey built around what the south-west grows. You start in the Ourika valley with two gardens, the sculpted Anima garden of André Heller and a saffron garden where you lunch on its terrace, then cross the High Atlas by the Tizi n'Test, the wildest of the passes, by the Almohad village of Tinmel, to the walled town of Taroudant.",
+    "From Taroudant you drive down the Souss valley to the coast, stopping at an argan oil cooperative, and spend two nights in Essaouira, the white port of the Atlantic. On the way back to Marrakech you visit the Val d'Argan estate at Ounagha, a vineyard in the argan country.",
+    "Your own driver-guide is with you throughout. Meals after day 2 are not included, so you eat where you choose, which on this coast means grilled fish at the port."
+  ],
+  "highlights": [
+    "The Anima garden and a saffron garden in the Ourika valley, with lunch on its terrace",
+    "The Tizi n'Test, one of the great mountain roads of the Atlas, by Tinmel",
+    "Taroudant inside its 7.5 km (4.7 mi) of earthen walls",
+    "An argan oil cooperative in the Souss",
+    "Two nights in Essaouira, a UNESCO World Heritage site",
+    "The Val d'Argan vineyard at Ounagha"
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Marrakech",
+      "route": "Arrival in Marrakech",
+      "text": "You are met at Marrakech airport and taken to your riad or hotel. If there is time, walk to Jemaa el-Fnaa, the great square, as its evening food stalls are set up.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": [],
+      "lodging": "A riad or hotel of character",
+      "legs": []
+    },
+    {
+      "day": 2,
+      "title": "Saffron and the Tizi n'Test",
+      "route": "Marrakech to Taroudant, by the Ourika and the Tizi n'Test",
+      "text": "In the morning you drive to the Ourika valley, at the foot of the High Atlas, among olive groves and gardens. You visit the Anima garden, an exotic garden of sculpture and planting created by the Austrian artist André Heller, and then a saffron garden nearby, where you learn how saffron is grown and harvested and walk among the aromatic and medicinal herbs before lunch on the terrace. In the afternoon the road climbs through Asni and past the Ouirgane lake to Tinmel, the cradle of the Almohad empire, and over the Tizi n'Test at 2,092 m (6,865 ft), a narrow road of hairpins with views south over the Souss plain, before dropping to Taroudant.",
+      "overnight": "Taroudant",
+      "stop": "taroudant",
+      "meals": [
+        "Breakfast",
+        "Lunch"
+      ],
+      "lodging": "A riad or hotel of character",
+      "legs": [
+        {
+          "mode": "road",
+          "via": [
+            "marrakech",
+            "ourika",
+            "asni",
+            "ouirgane",
+            "tinmel",
+            "tizi-n-test",
+            "taroudant"
+          ],
+          "km": 266,
+          "time": "6 h 10"
+        }
+      ],
+      "photo": "/OURIKA.avif"
+    },
+    {
+      "day": 3,
+      "title": "Argan country",
+      "route": "Taroudant to Essaouira",
+      "text": "A short morning in Taroudant, whose ramparts and lively souks recall its big sister Marrakech: 7.5 km (4.7 mi) of earthen walls with their gates surround the town. Then west through the Souss to Agadir and up the coast, stopping at a women's cooperative where you see argan oil made by hand, from cracking the nuts to pressing the oil. You reach Essaouira in the afternoon.",
+      "overnight": "Essaouira",
+      "stop": "essaouira",
+      "meals": [],
+      "lodging": "A riad or hotel of character",
+      "legs": [
+        {
+          "mode": "road",
+          "via": [
+            "taroudant",
+            "agadir",
+            "essaouira"
+          ],
+          "km": 265,
+          "time": "4 h 30"
+        }
+      ],
+      "photo": "/photos/essaouira-1.jpg"
+    },
+    {
+      "day": 4,
+      "title": "Essaouira",
+      "route": "A free day",
+      "text": "The old Portuguese port of Mogador is easy to explore on your own. Go to the harbour in the morning, when the fishing boats come in and the fish market is busiest, walk the ramparts and the sea fort, browse the woodworkers' shops under the walls, and keep the late afternoon for the beach. Essaouira's medina has been a UNESCO World Heritage site since 2001.",
+      "overnight": "Essaouira",
+      "stop": "essaouira",
+      "meals": [],
+      "lodging": "A riad or hotel of character",
+      "legs": [],
+      "photo": "/photos/essaouira-2.jpg"
+    },
+    {
+      "day": 5,
+      "title": "The vineyard",
+      "route": "Essaouira to Marrakech",
+      "text": "Inland through the thuya forests to Ounagha, where you visit the Val d'Argan wine estate, a vineyard grown organically among the argan trees. Then on across the plain to Marrakech.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": [],
+      "lodging": "A riad or hotel of character",
+      "legs": [
+        {
+          "mode": "road",
+          "via": [
+            "essaouira",
+            "ounagha",
+            "marrakech"
+          ],
+          "km": 190,
+          "time": "3 h 30"
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "title": "Departure",
+      "route": "Marrakech airport",
+      "text": "Free time until your transfer to Marrakech Menara airport.",
+      "stop": "marrakech",
+      "meals": [],
+      "legs": []
+    }
+  ],
+  "included": [
+    "A private driver-guide and vehicle, fuel included, for the journey, with airport transfers",
+    "Five nights in riads and hotels of character",
+    "Breakfast on day 2, and lunch at the saffron garden",
+    "Entrance to the Anima garden and the saffron garden",
+    "A 1.5-litre bottle of water per person for every day"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "Meals other than on day 2, and drinks other than water",
+    "A guided visit of Marrakech or a cooking class (we can book either)",
+    "The Jardin Majorelle, the Berber Museum and the Yves Saint Laurent Museum",
+    "Tips for your driver-guide",
+    "Personal expenses"
+  ],
+  "notes": [
+    "From day 3 the price covers your room and not your meals, as the itinerary lists them. Breakfast is served at every hotel, payable locally."
+  ],
+  "practical": [
+    {
+      "label": "Pace",
+      "value": "Easy, with one long day over the Tizi n'Test; about 720 km (450 mi) in all."
+    },
+    {
+      "label": "Altitude",
+      "value": "The Tizi n'Test is at 2,092 m (6,865 ft); the road is narrow, with many hairpins."
+    },
+    {
+      "label": "Accommodation",
+      "value": "Riads and hotels of character in Marrakech, Taroudant and Essaouira."
+    },
+    {
+      "label": "Guides",
+      "value": "Your driver-guide speaks English."
+    },
+    {
+      "label": "Best months",
+      "value": "October to May; saffron is harvested in late October and November."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the Tizi n'Test road safe?",
+      "a": "It is a narrow mountain road with many hairpins, driven slowly by your driver-guide. It can close after heavy rain or snow; if it is closed on your day, your driver-guide takes another pass."
+    },
+    {
+      "q": "When is saffron in flower?",
+      "a": "The crocus flowers for a few weeks in late October and November, when the stigmas are picked at dawn. Outside that season the saffron garden shows the plants and the process."
+    }
+  ],
+  "regions": [
+    "atlas",
+    "atlantic"
+  ],
+  "photos": {
+    "hero": "/OURIKA.avif"
+  }
+}

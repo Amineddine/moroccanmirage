@@ -1,0 +1,67 @@
+{
+  "slug": "from-the-medina-to-mogador",
+  "sourceRef": "VOYAGEAUTOURDEMARRAKESCH",
+  "name": "From the Medina to Mogador",
+  "kind": "luxury",
+  "city": "marrakech",
+  "start": "Marrakech",
+  "end": "Marrakech",
+  "days": 8,
+  "nights": 7,
+  "price": { "amount": 3535, "currency": "USD", "basis": "per person" },
+  "tagline": "Marrakech at leisure, the gardens of the Ourika, a night in a camp in the Agafay desert, and two nights in a fine hotel in Essaouira, old Mogador.",
+  "intro": [
+    "An unhurried week between the Red City and the Atlantic, in fine houses all the way. Four nights in a riad hotel of gardens in the Marrakech medina frame the journey, with a guided morning among the palaces and a day in the Ourika valley for the Anima garden and a saffron garden.",
+    "Then a night in a tented camp in the Agafay, the stony desert half an hour from the city, after a camel ride at sunset; and the road west through Chichaoua, the town of red wool carpets, and the argan country to Essaouira, the white port the Portuguese called Mogador, for two nights in a hotel on its seafront.",
+    "No day has more than about three and a half hours on the road."
+  ],
+  "highlights": [
+    "Four nights at Les Jardins de la Médina, or a hotel like it, in the Marrakech medina",
+    "A guided morning: the Koutoubia, the Bahia palace and the Ben Youssef madrasa",
+    "The Anima garden and a saffron garden in the Ourika valley",
+    "A camel ride and a night in a luxury camp in the Agafay desert",
+    "Two nights in Essaouira, at the Madada or a hotel like it",
+    "The argan country, Chichaoua's carpets, and the Val d'Argan vineyard"
+  ],
+  "itinerary": [
+    { "day": 1, "title": "Marrakech", "route": "Arrival in Marrakech", "text": "You are met at Marrakech airport and taken to your hotel in the medina, a riad of courtyards and gardens. The evening is free; the square of Jemaa el-Fnaa is a short walk away.", "overnight": "Marrakech", "stop": "marrakech", "meals": [], "lodging": "Les Jardins de la Médina or similar", "legs": [] },
+    { "day": 2, "title": "The Pearl of the South", "route": "A guided morning in Marrakech", "text": "A local guide collects you at nine for the old city: the Koutoubia mosque, seen from outside, the Bahia palace with its painted ceilings and courtyards, the Ben Youssef madrasa, a 16th-century Quranic school of carved plaster and zellige, and more along the way. The afternoon is free for a museum or a garden, the souks, or a terrace above the square.", "overnight": "Marrakech", "stop": "marrakech", "meals": ["Breakfast"], "lodging": "Les Jardins de la Médina or similar", "legs": [], "photo": "/marrakech tour 1.jpg" },
+    { "day": 3, "title": "The Ourika valley", "route": "A day out from Marrakech", "text": "At nine you leave for the Ourika valley, where small villages sit among olive groves and gardens at the foot of the High Atlas. You visit the Anima garden, three hectares (7 acres) of planting and sculpture staged by the Austrian artist André Heller, and then a saffron garden, where you learn how the spice is grown and walk among the herbs of Berber home medicine. Back to Marrakech in the late afternoon.", "overnight": "Marrakech", "stop": "marrakech", "meals": ["Breakfast"], "lodging": "Les Jardins de la Médina or similar", "legs": [{ "mode": "road", "via": ["marrakech", "ourika"], "each": true }], "photo": "/OURIKA.avif" },
+    { "day": 4, "title": "The Agafay desert", "route": "Marrakech to Agafay", "text": "Thirty kilometres from Marrakech, the Agafay is a desert of bare stony hills with the High Atlas on its horizon. You ride a camel through it as the caravans once crossed from the Sahara to the Atlantic, and after dinner sleep in a tent at a luxury camp.", "overnight": "Agafay, in a luxury camp", "stop": "agafay", "meals": ["Breakfast", "Dinner"], "lodging": "Inara Camp or similar", "legs": [{ "mode": "road", "via": ["marrakech", "agafay"] }], "photo": "/AGAFAY.jpeg" },
+    { "day": 5, "title": "West to Mogador", "route": "Agafay to Essaouira", "text": "After breakfast you drive west to Essaouira, the old Mogador, through Chichaoua, known for its red wool carpets, and Ounagha, where the argan trees grow in strange, twisted shapes and goats sometimes climb into their branches. You reach the coast in time for a first walk on the ramparts.", "overnight": "Essaouira", "stop": "essaouira", "meals": ["Breakfast"], "lodging": "Madada Mogador or similar", "legs": [{ "mode": "road", "via": ["agafay", "chichaoua", "ounagha", "essaouira"] }] },
+    { "day": 6, "title": "Essaouira", "route": "A free day", "text": "The old Portuguese port of Mogador is a pleasure to explore on your own. Besides the beach and the sea, Essaouira, a UNESCO World Heritage site since 2001, has a calm medina full of traditional crafts: the thuya woodworkers under the ramparts, the silversmiths, the harbour with its blue boats and fish market.", "overnight": "Essaouira", "stop": "essaouira", "meals": ["Breakfast"], "lodging": "Madada Mogador or similar", "legs": [], "photo": "/photos/essaouira-2.jpg" },
+    { "day": 7, "title": "Back to Marrakech", "route": "Essaouira to Marrakech", "text": "Through thuya forests and gnarled argan trees back to Marrakech. Near Ounagha is the Val d'Argan wine estate, known for its wines; depending on the time, you can stop to visit it and its cellar.", "overnight": "Marrakech", "stop": "marrakech", "meals": ["Breakfast"], "lodging": "Les Jardins de la Médina or similar", "legs": [{ "mode": "road", "via": ["essaouira", "ounagha", "marrakech"], "km": 190, "time": "3 h 30" }] },
+    { "day": 8, "title": "Departure", "route": "Marrakech airport", "text": "Free time until your transfer to Marrakech Menara airport.", "stop": "marrakech", "meals": [], "legs": [] }
+  ],
+  "included": [
+    "A private driver-guide and vehicle, fuel included, for the journey, with airport transfers",
+    "Seven nights: four at Les Jardins de la Médina or similar, one in a luxury camp in the Agafay, two at Madada Mogador or similar",
+    "Meals as listed: breakfast on days 2 to 7, dinner at the Agafay camp",
+    "A guided half day in Marrakech with an English-speaking local guide",
+    "The day in the Ourika valley and the camel ride in the Agafay",
+    "A 1.5-litre bottle of water per person for every day"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "Lunches, dinners other than at the camp, and drinks other than water",
+    "The visit to the Val d'Argan estate",
+    "The Jardin Majorelle, the Berber Museum and the Yves Saint Laurent Museum",
+    "Tips for your driver-guide and local guide",
+    "Personal expenses"
+  ],
+  "practical": [
+    { "label": "Pace", "value": "Slow: three short road days, no more than about three and a half hours each, and free time in Marrakech and Essaouira." },
+    { "label": "Accommodation", "value": "Fine houses, or ones like them: a garden riad hotel in the medina, a luxury camp in the Agafay and a seafront hotel in Essaouira." },
+    { "label": "Guides", "value": "Your driver-guide and the guide in Marrakech speak English." },
+    { "label": "Weather", "value": "Essaouira stays mild all year and the wind blows most afternoons; bring a windproof layer." },
+    { "label": "Best months", "value": "All year; in summer the coast is the coolest place in the south." }
+  ],
+  "faq": [
+    { "q": "Is the Agafay a real desert?", "a": "A stony one, of bare hills rather than sand dunes, half an hour from Marrakech. For the great dunes of the Sahara, look at our journeys to Erg Chebbi." },
+    { "q": "Can we stay at the hotels named?", "a": "We ask them first; if one is full on your dates, we propose a house of the same standard and tell you before you book." },
+    { "q": "Can we add a day in the mountains?", "a": "Yes: a day in Imlil or a night in the High Atlas fits easily before the Agafay." }
+  ],
+  "regions": ["imperial", "atlantic", "atlas"],
+  "photos": { "hero": "/marrakech tour 4.jpg" }
+}

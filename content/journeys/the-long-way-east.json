@@ -1,0 +1,184 @@
+{
+  "slug": "the-long-way-east",
+  "sourceRef": "TRNDESERT",
+  "name": "The Long Way East",
+  "kind": "rail",
+  "city": "casablanca",
+  "start": "Casablanca",
+  "end": "Marrakech",
+  "days": 10,
+  "nights": 9,
+  "price": { "amount": 2738, "currency": "USD", "basis": "per person" },
+  "tagline": "By first-class train from Rabat to Fes and across the north-east to Oujda, then the desert railway to Bouarfa, the dunes of Erg Chebbi, and over the Atlas to Marrakech.",
+  "intro": [
+    "A journey across Morocco the slow way, by rail as far as the rails go. From the capital, Rabat, the train takes you to Fes, the oldest of the imperial cities, and on through Taza and the north-east to Oujda on the Algerian border. From Oujda the desert railway runs south across the high steppe to Bouarfa: a full day at walking pace, with stops for photographs, through country almost no visitor sees.",
+    "At Bouarfa the road takes over. You drive west to the palm valley of the Ziz and down to Merzouga for a night in a camp among the dunes of Erg Chebbi, then through the oases to Tinghir and over the High Atlas, by Aït Ben Haddou and the Tizi n'Tichka, to Marrakech.",
+    "Guided visits of Rabat, Fes and Marrakech are included, with first-class seats on the trains and a farewell dinner in an old Marrakech palace. You travel privately, with your own guide throughout."
+  ],
+  "highlights": [
+    "Rabat with a guide: the Chellah, the Hassan Tower, the Mausoleum of Mohammed V and the Kasbah of the Udayas",
+    "A full guided day in Fes: the Mellah, the Borj Sud, the potters' quarter and the old city",
+    "First class from Fes to Oujda, through Taza and Taourirt, with lunch at your seat",
+    "The desert railway from Oujda to Bouarfa, 305 km (190 mi) across the steppe",
+    "A night in a luxury tented camp among the dunes of Erg Chebbi",
+    "The restored ksar El Khorbat at Tinejdad, and Aït Ben Haddou on the road over the Atlas",
+    "A farewell dinner in a Moroccan restaurant in an old Marrakech palace"
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Casablanca to Rabat",
+      "route": "Arrival, then the coast road to Rabat",
+      "text": "You are met as you leave the terminal at Casablanca Mohammed V airport. Depending on your arrival time, you either drive through central Casablanca with a stop at the Hassan II Mosque, whose minaret rises 210 m (690 ft) over the Atlantic, or go straight to Rabat on the motorway. Check in and dinner at your hotel.",
+      "overnight": "Rabat",
+      "stop": "rabat",
+      "meals": ["Dinner"],
+      "lodging": "A riad or hotel of character",
+      "legs": [{ "mode": "road", "via": ["casablanca", "rabat"], "km": 90, "time": "1 h 20" }],
+      "photo": "/TOURS FROM CASABLANCA.avif"
+    },
+    {
+      "day": 2,
+      "title": "Rabat, then the train to Fes",
+      "route": "Rabat to Fes, by rail",
+      "text": "A morning in the capital with a guide: the Royal Palace from outside; the Chellah, the 14th-century burial ground of the Marinid sultans, built on Roman foundations in a garden full of storks; the Hassan Tower, the unfinished minaret that stands on its hill as the emblem of the city; the Mausoleum of King Mohammed V; and a walk through the white and blue lanes of the Kasbah of the Udayas, with its view over the Atlantic and the river mouth. After lunch you take the train to Fes.",
+      "overnight": "Fes",
+      "stop": "fes",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "A riad or hotel of character",
+      "legs": [{ "mode": "rail", "via": ["rabat", "fes"], "km": 231, "time": "about 3 h" }],
+      "photo": "/photos/7r505509.jpg"
+    },
+    {
+      "day": 3,
+      "title": "Fes",
+      "route": "A guided day in Fes",
+      "text": "A whole day for Fes, the oldest of Morocco's four imperial cities and for centuries its spiritual and intellectual centre. You start at the gates of the Royal Palace, walk through the Mellah, the old Jewish quarter with its wooden balconies, and climb to the Borj Sud, a fort above the city, for the view over the whole medina. Then the potters' quarter, where the city's blue and white tiles and ceramics are made, and the old city itself, Fes el-Bali: a maze of thousands of lanes, souks, fountains and workshops where no car can go, and where your guide makes sure you never lose your way.",
+      "overnight": "Fes",
+      "stop": "fes",
+      "meals": ["Breakfast", "Dinner"],
+      "lodging": "A riad or hotel of character",
+      "legs": [],
+      "photo": "/fes tour 2.jpg"
+    },
+    {
+      "day": 4,
+      "title": "Across the north-east",
+      "route": "Fes to Oujda, by rail",
+      "text": "A comfortable day in first class across the north of Morocco, through the pass of Taza between the Rif and the Middle Atlas and on by Taourirt to Oujda, the provincial capital and the easternmost city of the country, after about six hours. A picnic lunch is served at your seat.",
+      "overnight": "Oujda",
+      "stop": "oujda",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "Hotel",
+      "legs": [{ "mode": "rail", "via": ["fes", "oujda"], "km": 330, "time": "about 6 h" }]
+    },
+    {
+      "day": 5,
+      "title": "The desert line",
+      "route": "Oujda to Bouarfa, by rail",
+      "text": "A full day on the railway that runs south from Oujda across the high steppe of the Oriental. The train rarely passes 50 km/h (30 mph) and stops for photographs: at the Tiouli tunnel, cut in 1930, and at the station of Aïn Beni Mathar, near a church left intact from the French protectorate. Lunch is served on board. In the afternoon it halts at Tendrara, where scenes of the James Bond film Spectre were filmed, and now and then the crew clears sand from the rails. Plan for ten to twelve hours. You reach the small town of Bouarfa in the evening.",
+      "overnight": "Bouarfa",
+      "stop": "bouarfa",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "The town's one hotel, simple and clean",
+      "legs": [{ "mode": "rail", "via": ["oujda", "bouarfa"], "km": 305, "time": "10 to 12 h" }]
+    },
+    {
+      "day": 6,
+      "title": "To the dunes",
+      "route": "Bouarfa to Erg Chebbi",
+      "text": "West along the eastern foothills of the High Atlas to Errachidia, then down the Ziz valley and its long palm groves to Erfoud, in the Tafilalet, one of the great date-growing regions of Morocco. Try medfouna for lunch, a bread baked around a filling of meat and spices that people here call Berber pizza. At Merzouga the adventure of the dunes begins: a camel takes you into Erg Chebbi at sunset, to a luxury tented camp for dinner and the night.",
+      "overnight": "Erg Chebbi, in a tented camp",
+      "stop": "chebbi-camp",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "A luxury tented camp in the dunes",
+      "legs": [
+        { "mode": "road", "via": ["bouarfa", "errachidia", "erfoud", "merzouga"], "km": 391, "time": "about 6 h 15" },
+        { "mode": "camel", "via": ["merzouga", "chebbi-camp"] }
+      ],
+      "photo": "/photos/dji-091.jpg"
+    },
+    {
+      "day": 7,
+      "title": "The oasis road",
+      "route": "Erg Chebbi to Tinghir",
+      "text": "Up early for the sunrise over the dunes. You leave Erg Chebbi through Rissani, the cradle of the Alaouite dynasty that rules Morocco today, cross wide arid plains, and stop to see the khettaras, the old underground water channels of the oasis. At Tinejdad you visit the ksar El Khorbat, a fortified village restored with the help of the technical school of architecture of Barcelona and largely lived in again, and its museum of oasis life. On to Tinghir for the night.",
+      "overnight": "Tinghir",
+      "stop": "tinghir",
+      "meals": ["Breakfast", "Dinner"],
+      "lodging": "A riad or hotel of character",
+      "legs": [{ "mode": "road", "via": ["merzouga", "rissani", "erfoud", "tinejdad", "tinghir"], "km": 210, "time": "3 h" }],
+      "photo": "/photos/rissani-3.jpg"
+    },
+    {
+      "day": 8,
+      "title": "Over the High Atlas",
+      "route": "Tinghir to Marrakech",
+      "text": "West along the road of the kasbahs to Ouarzazate, then to Aït Ben Haddou, one of the finest fortified villages of the south and listed by UNESCO since 1987: a group of earthen houses, granaries and communal spaces where Gladiator and Jesus of Nazareth were filmed. Then over the Tizi n'Tichka, 2,260 m (7,415 ft), and down to Marrakech.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": ["Breakfast"],
+      "lodging": "A riad or hotel of character",
+      "legs": [{ "mode": "road", "via": ["tinghir", "ouarzazate", "ait-ben-haddou", "tichka", "marrakech"], "km": 365, "time": "6 h 30" }],
+      "photo": "/photos/aitbenahddou-kasbah.jpg"
+    },
+    {
+      "day": 9,
+      "title": "Marrakech",
+      "route": "A guided morning and a farewell dinner",
+      "text": "A local guide shows you the Red City: the Koutoubia mosque from outside, the ruined El Badi palace, the Bahia palace and the Ben Youssef madrasa, a 16th-century Quranic school. The afternoon is free for the souks and the square of Jemaa el-Fnaa, with its jugglers, musicians, snake charmers and acrobats. In the evening, a farewell dinner in a Moroccan restaurant set in an old palace.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": ["Breakfast", "Dinner"],
+      "lodging": "A riad or hotel of character",
+      "legs": [],
+      "photo": "/marrakech tour 4.jpg"
+    },
+    {
+      "day": 10,
+      "title": "Departure",
+      "route": "Marrakech airport",
+      "text": "Free time until your transfer to Marrakech Menara airport. Most riads ask you to leave your room by noon; tell us your flight time and we will arrange somewhere for your bags.",
+      "stop": "marrakech",
+      "meals": ["Breakfast"],
+      "legs": []
+    }
+  ],
+  "included": [
+    "Your own guide and driver-guide for the journey, with transfers from Casablanca airport and to Marrakech airport",
+    "All train tickets in first class: Rabat to Fes, Fes to Oujda, and the desert railway from Oujda to Bouarfa",
+    "Nine nights: riads and hotels of character, the one hotel in Bouarfa, and a luxury tented camp in the dunes",
+    "Meals as listed, including lunch on the trains and a farewell dinner in Marrakech",
+    "Guided visits with English-speaking local guides: half a day in Rabat, a full day in Fes, half a day in Marrakech",
+    "Entrance fees for the sites in the itinerary",
+    "The camel ride into the dunes",
+    "A 1.5-litre bottle of water per person for every day"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "Meals not listed, and drinks other than water",
+    "A cooking class or a hammam and massage (we can book either)",
+    "Tips for your guides and drivers",
+    "Personal expenses"
+  ],
+  "notes": [
+    "The desert railway runs to a set timetable, and sand on the line can lengthen the day. If it is not running on your dates, we drive the same route by road and tell you before you book.",
+    "This journey is offered privately, for your party only; dates are yours to choose."
+  ],
+  "practical": [
+    { "label": "Pace", "value": "Steady: three train days, three road days and three city days; about 865 km (540 mi) by rail and 1,060 km (660 mi) by road." },
+    { "label": "Travel", "value": "First-class trains, a private vehicle with driver-guide, and a camel into the dunes." },
+    { "label": "Altitude", "value": "The desert railway climbs to about 1,400 m (4,600 ft); the Tizi n'Tichka is at 2,260 m (7,415 ft)." },
+    { "label": "Accommodation", "value": "Riads and hotels of character in the cities, a simple hotel in Bouarfa, and a luxury tented camp in the dunes." },
+    { "label": "Guides", "value": "English-speaking guides in Rabat, Fes and Marrakech, and an English-speaking driver-guide throughout." },
+    { "label": "Best months", "value": "March to May and October to November." }
+  ],
+  "faq": [
+    { "q": "Is the train comfortable?", "a": "The main-line trains are modern and air-conditioned, and you travel first class. The desert railway is slower and simpler; its charm is the landscape and the stops, not the carriage." },
+    { "q": "Why go east?", "a": "Because almost nobody does. The steppe of the Oriental, the desert railway and the oases of the south-east show a Morocco of wide, empty country that the usual circuit misses." },
+    { "q": "Can we stay longer in Fes or Marrakech?", "a": "Yes. Every journey is private, so extra nights are simply added to your plan and price." }
+  ],
+  "regions": ["imperial", "sahara", "atlas"],
+  "photos": { "hero": "/fes tour 3.jpg" }
+}

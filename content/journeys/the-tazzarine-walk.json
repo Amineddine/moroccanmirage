@@ -1,0 +1,161 @@
+{
+  "slug": "the-tazzarine-walk",
+  "sourceRef": "LESPORTESDUDSERTTAZARINE",
+  "name": "The Tazzarine Walk",
+  "kind": "foot",
+  "city": "marrakech",
+  "start": "Marrakech",
+  "end": "Marrakech",
+  "days": 8,
+  "nights": 7,
+  "price": { "amount": 997, "currency": "USD", "basis": "per person" },
+  "tagline": "Five days on foot with camels on the edge of the Sahara near Tazzarine: rock engravings, a gorge, mud-brick villages and nights among the dunes.",
+  "intro": [
+    "South of the Jebel Saghro, around the oasis of Tazzarine, the mountains run out into the first sands of the Sahara. This walk crosses that edge: five days with a camel caravan, a guide, cameleers and a cook, on paths long used by the nomads of the Aït Atta.",
+    "On the way you see engravings cut into the rock by Neolithic people at Aït Ouazik, a fortified village granary, the gorges of the Assif n'Ouarg and villages of packed earth among palms, tamarisk and acacia, before two nights at the foot of the dunes of Foum Tizza and Sedrar.",
+    "It is an easy way into the Sahara on foot: about five hours' walking a day, at around 800 to 900 m (2,600 to 3,000 ft), with almost no climbing. The camels carry the camp; you carry a day pack."
+  ],
+  "highlights": [
+    "Neolithic rock engravings at Aït Ouazik, among the finest in the Moroccan south",
+    "The fortified granary of the Aït Ouazik villages",
+    "The gorges of the Assif n'Ouarg and the earthen villages of the plateau",
+    "Two nights among dunes: at Foum Tizza and at Sedrar",
+    "A camel caravan, cameleers and a cook, on old nomad paths of the Aït Atta",
+    "The road over the Tizi n'Tichka, 2,260 m (7,415 ft), and down the Drâa to N'Kob and Tazzarine"
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Marrakech",
+      "route": "Arrival in Marrakech",
+      "text": "You are met at Marrakech Menara airport and driven to your hotel. The evening is free; tomorrow starts early with a long road south.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": [],
+      "lodging": "Hotel",
+      "legs": []
+    },
+    {
+      "day": 2,
+      "title": "South to Tazzarine",
+      "route": "Marrakech to Tamsahlte, then on foot",
+      "text": "Over the High Atlas by the Tizi n'Tichka pass, 2,260 m (7,415 ft), and on to Ouarzazate, then down into the Drâa valley and east across wide stony plains to N'Kob and Tazzarine. In the late afternoon you reach the village of Tamsahlte, where the cameleers are waiting with the caravan. A first hour's walk takes you to the camp.",
+      "overnight": "Abdi Imelchane, in camp",
+      "stop": "abdi-imelchane",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "Tents pitched by the team",
+      "legs": [
+        { "mode": "road", "via": ["marrakech", "tichka", "ouarzazate", "agdz", "nkob", "tazzarine", "tamsahlte"], "km": 360, "time": "about 6 h 45" },
+        { "mode": "foot", "via": ["tamsahlte", "abdi-imelchane"], "hours": "about 1 h" }
+      ]
+    },
+    {
+      "day": 3,
+      "title": "The engravings of Aït Ouazik",
+      "route": "Abdi Imelchane to Aït Ouazik",
+      "text": "Through a lunar landscape of black stone you follow a route the Aït Atta nomads have long used for their caravans, while the plains and the bare mountains announce the desert close by. At Aït Ouazik you see engravings cut into the rock in the Neolithic: animals, many of them long gone from this country, and signs whose meaning is lost.",
+      "overnight": "Aït Ouazik, in camp",
+      "stop": "ait-ouazik",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "Tents pitched by the team",
+      "altitude": { "max": 900, "gain": 50, "loss": 70 },
+      "legs": [{ "mode": "foot", "via": ["abdi-imelchane", "ait-ouazik"], "hours": "about 5 h" }]
+    },
+    {
+      "day": 4,
+      "title": "The gorges of the Assif n'Ouarg",
+      "route": "Aït Ouazik to Amrad",
+      "text": "First the tighermt of Aït Ouazik, the village's fortified granary, where each family kept its grain and valuables behind one door. Then into the gorges of the Assif n'Ouarg and up onto the Ajmou plateau, through fine villages of packed earth among varied green growth, to the camp at Amrad.",
+      "overnight": "Amrad, in camp",
+      "stop": "amrad",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "Tents pitched by the team",
+      "altitude": { "max": 830, "loss": 50 },
+      "legs": [{ "mode": "foot", "via": ["ait-ouazik", "amrad"], "hours": "about 5 h 30" }]
+    },
+    {
+      "day": 5,
+      "title": "The dunes of Foum Tizza",
+      "route": "Amrad to Foum Tizza",
+      "text": "Across a wide plateau scattered with tamarisk and acacia and through a string of small oases, you reach the foot of the Foum Tizza dunes, where the team pitches the camp and makes fresh mint tea.",
+      "overnight": "Foum Tizza, in camp",
+      "stop": "foum-tizza",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "Tents pitched by the team",
+      "altitude": { "max": 780 },
+      "legs": [{ "mode": "foot", "via": ["amrad", "foum-tizza"], "hours": "about 5 h" }]
+    },
+    {
+      "day": 6,
+      "title": "The dunes of Sedrar",
+      "route": "Foum Tizza to Sedrar",
+      "text": "At the slow pace of the camels you walk on to the dunes of Sedrar, through some of the finest country of the trek, for a last night in the sand.",
+      "overnight": "Sedrar, in camp",
+      "stop": "sedrar-dunes",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "Tents pitched by the team",
+      "altitude": { "max": 850, "gain": 70 },
+      "legs": [{ "mode": "foot", "via": ["foum-tizza", "sedrar-dunes"], "hours": "about 5 h" }]
+    },
+    {
+      "day": 7,
+      "title": "Back to Marrakech",
+      "route": "Sedrar to Tazzarine on foot, then Marrakech",
+      "text": "A last morning's walk brings you back to the road at Tazzarine, where you leave the caravan. Lunch on the way, then the long drive back through N'Kob, the Drâa valley and over the High Atlas, to your hotel in Marrakech by evening.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": ["Breakfast", "Lunch"],
+      "lodging": "Hotel",
+      "legs": [
+        { "mode": "foot", "via": ["sedrar-dunes", "tazzarine"] },
+        { "mode": "road", "via": ["tazzarine", "nkob", "agdz", "ouarzazate", "tichka", "marrakech"], "km": 359, "time": "about 6 h 45" }
+      ],
+      "photo": "/photos/img-2791.jpg"
+    },
+    {
+      "day": 8,
+      "title": "Departure",
+      "route": "Marrakech airport",
+      "text": "A transfer to Marrakech Menara airport, with help through to check-in. Or stay on in Marrakech: tell us and we will add the nights.",
+      "stop": "marrakech",
+      "meals": ["Breakfast"],
+      "legs": []
+    }
+  ],
+  "included": [
+    "Transfers from and to Marrakech airport, and all road transport in the programme, with a driver",
+    "Two nights in a hotel in Marrakech and five nights in camp",
+    "Meals as listed: full board from breakfast on day 2 to lunch on day 7, breakfast on day 8",
+    "The trek team: a guide, cameleers and a cook",
+    "The camel caravan, which carries the camp and the luggage, and a camel ride",
+    "A 1.5-litre bottle of water per person for every day"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "Dinner on days 1 and 7, and drinks other than water",
+    "Tips for the guide, cameleers, cook and driver",
+    "Personal expenses"
+  ],
+  "notes": [
+    "Most camps on this walk lie at places that are not on published maps: their pins are placed by the day's walk and marked as approximate.",
+    "Days 2 and 7 are long on the road, nearly seven hours each before stops."
+  ],
+  "practical": [
+    { "label": "Walking", "value": "Five days on foot, about 5 hours a day (an hour on the first evening, a morning on the last), on stony tracks and sand." },
+    { "label": "Altitude", "value": "Between about 780 and 900 m (2,560 and 2,950 ft); at most 70 m (230 ft) of climbing in a day." },
+    { "label": "Fitness", "value": "Easy to moderate: anyone used to a day's walk. The heat and the soft sand are the effort." },
+    { "label": "The team", "value": "A guide, cameleers and a cook; the camels carry the camp and your luggage." },
+    { "label": "Accommodation", "value": "A hotel in Marrakech; in the desert, tents pitched by the team each evening." },
+    { "label": "Guides", "value": "Your guide speaks English." },
+    { "label": "Best months", "value": "October to April. Summer is too hot for walking here." },
+    { "label": "What to bring", "value": "Walking shoes, a sun hat, sunglasses, sun cream, a warm layer for the nights and a head torch." }
+  ],
+  "faq": [
+    { "q": "How hard is it?", "a": "Easy to moderate. The walking is flat or gently rolling, about five hours a day, with no more than 70 m (230 ft) of climbing on any day." },
+    { "q": "What are the engravings at Aït Ouazik?", "a": "Pictures pecked into the rock by Neolithic herders, several thousand years old: mostly animals, among them species that disappeared from the region as it dried. They lie in the open, on boulders and rock faces." },
+    { "q": "How is it different from Walking the Drâa Dunes?", "a": "This walk stays closer to the mountains, with rock art, a gorge and villages on the way and dunes at the end; the Drâa walk is all desert, further south beyond M'Hamid." }
+  ],
+  "regions": ["sahara"],
+  "photos": { "hero": "" }
+}

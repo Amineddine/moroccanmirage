@@ -1,0 +1,100 @@
+{
+  "slug": "todra-and-the-dunes-in-three-days",
+  "sourceRef": "RAKSUDMAROKKO3TAGEN",
+  "name": "Todra and the Dunes in Three Days",
+  "kind": "private",
+  "city": "marrakech",
+  "start": "Marrakech",
+  "end": "Marrakech",
+  "days": 3,
+  "nights": 2,
+  "price": { "amount": 409, "currency": "USD", "basis": "per person" },
+  "tagline": "Over the High Atlas to the Todra, a night among the dunes of Erg Chebbi, and back to Marrakech: the south in three full days.",
+  "intro": [
+    "The shortest way to see the south properly. You cross the High Atlas by the Tizi n'Tichka pass, stop at the fortified village of Aït Ben Haddou, and follow the valley of the kasbahs, the old earthen strongholds of the south, to Tinghir and the mouth of the Todra Gorge for the night.",
+    "On the second day you drive on through the palm oases of the Tafilalet to Merzouga, at the edge of the Erg Chebbi dunes, and ride a camel into them at sunset to a tented camp, where you have dinner and sleep. On the third morning you watch the sun come up over the sand and drive back to Marrakech by the southern road through Alnif.",
+    "It is a lot of country for three days, and two of them are long on the road, about six hours on the first and more than eight on the last. If you can spare a fourth day, look at Two Nights in Erg Chebbi, which gives the desert a full day of its own."
+  ],
+  "highlights": [
+    "The Tizi n'Tichka pass over the High Atlas, at 2,260 m (7,415 ft)",
+    "Aït Ben Haddou, the fortified village of packed earth listed by UNESCO",
+    "The valley of the kasbahs and the Valley of Roses at Kelaat M'Gouna",
+    "A night at Tinghir, at the mouth of the Todra Gorge",
+    "The ksar El Khorbat at Tinejdad, a fortified village with a small museum of the oasis",
+    "Sunset by camel into the dunes of Erg Chebbi, and a night in a tented camp"
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Over the Atlas to the Todra",
+      "route": "Marrakech to Tinghir",
+      "text": "Your driver-guide collects you after breakfast and takes the road south into the High Atlas. It climbs through Berber villages and walnut terraces to the Tizi n'Tichka pass at 2,260 m (7,415 ft), one of the great mountain roads of Morocco, and comes down the other side to Aït Ben Haddou: a fortified village of packed-earth houses and towers climbing a hill above the Ounila river, listed by UNESCO and used as a set by film-makers for sixty years. After a stop there you go on to Ouarzazate, the gateway to the desert, and east along the valley of the kasbahs: past the palm oasis of Skoura, its old earthen kasbahs standing among the trees, through Kelaat M'Gouna, the town of the Valley of Roses, and Boumalne at the mouth of the Dadès Gorge, to Tinghir, a green oasis town below the Todra Gorge. Dinner is at your hotel.",
+      "overnight": "Tinghir",
+      "stop": "tinghir",
+      "meals": ["Dinner"],
+      "lodging": "Hotel Taborihte or similar",
+      "legs": [{ "mode": "road", "via": ["marrakech", "tichka", "ait-ben-haddou", "ouarzazate", "skoura", "kelaat-mgouna", "boumalne-dades", "tinghir"], "km": 362, "time": "about 6 h" }],
+      "photo": "/AIT BEN HADDOU.jpg"
+    },
+    {
+      "day": 2,
+      "title": "Into the dunes",
+      "route": "Tinghir to Erg Chebbi",
+      "text": "East through the palm groves to Tinejdad and the ksar El Khorbat, a fortified village of earth restored with a small museum of oasis life, the best place on this road to understand how these villages were built and defended. Along the way your driver-guide shows you the khettaras, the underground channels that have carried water to the oasis gardens for centuries; from the road they look like lines of craters across the plain. Lunch is in Rissani, where you can try the local medfouna, a flat bread baked with a filling of meat, onion and spices that people here call Berber pizza. In the late afternoon you reach Merzouga, at the foot of Erg Chebbi, where the dunes rise more than 100 m (330 ft). A camel takes you into them as the sun goes down, to a tented camp for dinner and the night.",
+      "overnight": "Erg Chebbi, in a tented camp",
+      "stop": "chebbi-camp",
+      "meals": ["Breakfast", "Dinner"],
+      "lodging": "A tented camp in the dunes (Bivouac Erg Znigui or similar)",
+      "legs": [
+        { "mode": "road", "via": ["tinghir", "tinejdad", "erfoud", "rissani", "merzouga"], "km": 200, "time": "3 h 15" },
+        { "mode": "camel", "via": ["merzouga", "chebbi-camp"] }
+      ],
+      "photo": "/photos/img-2550.jpg"
+    },
+    {
+      "day": 3,
+      "title": "Sunrise, then the long road back",
+      "route": "Erg Chebbi to Marrakech",
+      "text": "Get up early for the sunrise: the dunes go from grey to rose to gold in a few minutes, and it is the quietest hour of the trip. After breakfast you leave the desert by the southern road, through Rissani and Alnif, a small town known for the fossils of the surrounding hills, and on to Tinghir. From there it is the valley of the kasbahs again to Ouarzazate and the climb back over the Tizi n'Tichka, so you see the High Atlas a second time in the afternoon light. You reach Marrakech in the evening.",
+      "stop": "marrakech",
+      "meals": ["Breakfast"],
+      "legs": [{ "mode": "road", "via": ["merzouga", "rissani", "alnif", "tinghir", "ouarzazate", "tichka", "marrakech"], "km": 555, "time": "about 8 h 20" }],
+      "photo": "/photos/img-2791.jpg"
+    }
+  ],
+  "included": [
+    "A private driver-guide and air-conditioned vehicle for the three days, from your hotel in Marrakech and back",
+    "Two nights' accommodation: a hotel in Tinghir and a tented camp in the dunes of Erg Chebbi",
+    "Meals as listed: dinner on day 1; breakfast and dinner on day 2; breakfast on day 3",
+    "The camel ride into the dunes at sunset",
+    "A 1.5-litre bottle of water per person for every day on the road"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "Lunches, and drinks other than water",
+    "Entrance fees, such as the museum at the ksar El Khorbat",
+    "Tips for your driver-guide and the camel guides",
+    "Personal expenses"
+  ],
+  "notes": [
+    "Two long days on the road: about six hours on the first and more than eight on the last, before stops. Your driver-guide stops whenever you ask.",
+    "Nights in the desert are cold from November to March. Bring a warm layer for the evening at the camp."
+  ],
+  "practical": [
+    { "label": "Pace", "value": "Fast. Three days, about 1,100 km (700 mi) by road, with long drives on days 1 and 3." },
+    { "label": "Travel", "value": "By road in a private air-conditioned vehicle; by camel into the dunes at sunset." },
+    { "label": "Altitude", "value": "The Tizi n'Tichka pass is at 2,260 m (7,415 ft); Merzouga lies at about 700 m (2,300 ft)." },
+    { "label": "Accommodation", "value": "A comfortable hotel in Tinghir and a tented camp among the dunes, with beds and shared or private washrooms depending on the camp." },
+    { "label": "Guides", "value": "Your driver-guide speaks English." },
+    { "label": "Best months", "value": "October to April. Summer days in the desert pass 40 °C (104 °F)." },
+    { "label": "How it differs", "value": "Our To the Dunes and Back covers the same ground with a night in the Dadès valley; this one sleeps at the Todra and returns by the southern road through Alnif." }
+  ],
+  "faq": [
+    { "q": "Is three days enough for the desert?", "a": "It is enough to see it, with one sunset and one sunrise in the dunes, but two of the three days are long drives. If you can, add a day: Two Nights in Erg Chebbi has the same road with a whole day in the desert." },
+    { "q": "What is the camp like?", "a": "A group of tents among the dunes with beds, a dining tent and washrooms. The camp named here, or one like it, is confirmed in writing with your plan." },
+    { "q": "How cold is the desert at night?", "a": "From November to March the nights can fall close to freezing, even after a warm day. The camp has blankets; bring a warm layer and a hat for the sunrise." }
+  ],
+  "regions": ["sahara", "atlas"],
+  "photos": { "hero": "/photos/img-1888.jpg" }
+}

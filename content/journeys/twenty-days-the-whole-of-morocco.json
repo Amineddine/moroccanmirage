@@ -1,0 +1,83 @@
+{
+  "slug": "twenty-days-the-whole-of-morocco",
+  "sourceRef": "MOROCO20JRS",
+  "name": "Twenty Days, the Whole of Morocco",
+  "kind": "private",
+  "city": "casablanca",
+  "start": "Casablanca",
+  "end": "Casablanca",
+  "days": 20,
+  "nights": 19,
+  "price": { "amount": 4126, "currency": "USD", "basis": "per person" },
+  "tagline": "The whole country in one unhurried loop: the imperial cities and the blue town of the Rif, the Middle Atlas, two deserts, the kasbahs and the Atlantic coast.",
+  "intro": [
+    "Twenty days is enough to see Morocco whole, and to see it slowly. This loop from Casablanca takes in everything the country is known for and a good deal it is not: the capital, Rabat; the blue town of Chefchaouen in the Rif, with a day to yourself there; Fes and the Roman city of Volubilis; the cedar forests of the Middle Atlas; the dunes of Erg Chebbi; the Todra Gorge; the Drâa valley down to M'Hamid and a second desert night; Aït Ben Haddou and the Glaoui kasbah at Telouet; Marrakech; and the Atlantic coast at Essaouira, Safi and El Jadida.",
+    "Many places get two nights: Chefchaouen, Fes (three), Tinghir, Marrakech and Essaouira, so the journey breathes. You travel with your own driver-guide, with local guides in Rabat, Fes and Marrakech, and stay in riads and hotels of character, with two nights in desert camps.",
+    "Compared with our fifteen-day Grand Tour and the Grand Traverse, it adds Midelt and the Ziz, Zagora and M'Hamid, and the Portuguese towns of the coast."
+  ],
+  "highlights": [
+    "Rabat with a guide, and a free day in the blue town of Chefchaouen",
+    "Three nights in Fes, with a guided half day and a day to Volubilis and Meknes",
+    "Over the Middle Atlas by Ifrane and the cedar forests to Midelt and the Ziz",
+    "A night in a luxury camp at Erg Chebbi, and a second desert night by camel at M'Hamid",
+    "A day for the Todra Gorge from Tinghir, and the oasis road through Alnif and Tazzarine",
+    "Tamegroute's Sufi library, Aït Ben Haddou and the Glaoui kasbah at Telouet",
+    "Marrakech with a guide, two nights in Essaouira, and the Portuguese towns of Safi and El Jadida"
+  ],
+  "itinerary": [
+    { "day": 1, "title": "Casablanca", "route": "Arrival in Casablanca", "text": "Your driver-guide meets you at the exit of the terminal at Casablanca Mohammed V airport and takes you to your hotel. The evening is free.", "overnight": "Casablanca", "stop": "casablanca", "meals": [], "lodging": "A riad or hotel of character", "legs": [] },
+    { "day": 2, "title": "Casablanca and Rabat", "route": "Casablanca to Rabat", "text": "A short tour of Casablanca, the economic capital and one of the largest cities in North Africa: the Arab League park, the United Nations square, the Corniche along the ocean, and the Hassan II Mosque, finished in 1993, seen from outside. Then up the coast to Rabat, the imperial city that is the capital today, for a visit with a local guide: the Hassan Tower, the Mausoleum of Mohammed V and the Kasbah of the Udayas above the river mouth.", "overnight": "Rabat", "stop": "rabat", "meals": ["Breakfast"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["casablanca", "rabat"], "km": 90, "time": "1 h 15" }], "photo": "/photos/7r505712.jpg" },
+    { "day": 3, "title": "Into the Rif", "route": "Rabat to Chefchaouen", "text": "North into the Rif mountains, with long views over country that is almost untouched, to Chefchaouen. Its name means 'look at the horns' in Tamazight, the Berber language, after the two peaks that rise above the town. The medina is washed in shades of blue, and the evening light on it is the reason to arrive in time.", "overnight": "Chefchaouen", "stop": "chefchaouen", "meals": ["Breakfast"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["rabat", "chefchaouen"], "km": 250, "time": "4 h" }], "photo": "/photos/img-1925.jpg" },
+    { "day": 4, "title": "Chefchaouen", "route": "A free day in the blue town", "text": "A day of your own. Walk the medina, entirely enclosed by its wall, sit over mint tea in one of the cafés on the Outa el-Hammam square below the Great Mosque and its octagonal minaret, and visit the red-walled kasbah and its garden. For a view of the whole town, walk up to the little Spanish mosque on the hill opposite at sunset.", "overnight": "Chefchaouen", "stop": "chefchaouen", "meals": ["Breakfast"], "lodging": "A riad or hotel of character", "legs": [], "photo": "/photos/chefchaouen-6.jpg" },
+    { "day": 5, "title": "To Fes", "route": "Chefchaouen to Fes", "text": "South through the hills to Fes, perhaps the most imposing of the imperial cities: a living record of history and learning, of faith and craft, and of Moroccan cooking. Its Jewish quarter, the Mellah, still shows the long Jewish presence in the city. The afternoon is free.", "overnight": "Fes", "stop": "fes", "meals": ["Breakfast"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["chefchaouen", "fes"], "km": 200, "time": "3 h 30" }] },
+    { "day": 6, "title": "Fes el-Bali", "route": "A guided half day in Fes", "text": "A local guide collects you at nine. Fes has three parts: Fes el-Bali, the old city of the 9th century, a maze of lanes so narrow two people sometimes cannot pass, where nearly all its historic sites are; Fes el-Jdid, the 'new Fes' with the royal palace; and the Ville Nouvelle of the French protectorate. You see the madrasas, the fountains, the souks and the tanneries from the terraces above them.", "overnight": "Fes", "stop": "fes", "meals": ["Breakfast"], "lodging": "A riad or hotel of character", "legs": [], "photo": "/fes tour 2.jpg" },
+    { "day": 7, "title": "Volubilis and Meknes", "route": "A day out from Fes", "text": "In antiquity Volubilis was an important Roman city on the western edge of the empire; today its ruins, with mosaics still in place, a triumphal arch, a basilica and the columns of its houses, show how a Roman provincial town was laid out and run. Then Meknes, the imperial city of Sultan Moulay Ismail, with its great gate, Bab Mansour, and its granaries and stables. Back to Fes for the night.", "overnight": "Fes", "stop": "fes", "meals": ["Breakfast"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["fes", "volubilis", "meknes", "fes"], "km": 191, "time": "about 3 h", "loop": true }] },
+    { "day": 8, "title": "The Middle Atlas", "route": "Fes to Midelt", "text": "The road crosses the Middle Atlas by the Kandar pass and Ifrane, through slopes of pine and holm oak. Ifrane, at 1,650 m (5,415 ft), is a winter resort much loved by Moroccans and often called the Switzerland of Morocco for its pitched roofs and gardens. Beyond it the cedar forests around Azrou, home to Barbary macaques, give way to the high plain of Midelt, below the Jebel Ayachi.", "overnight": "Midelt", "stop": "midelt", "meals": ["Breakfast", "Dinner"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["fes", "ifrane", "azrou", "midelt"], "km": 204, "time": "about 3 h 45" }] },
+    { "day": 9, "title": "Down the Ziz to the dunes", "route": "Midelt to Erg Chebbi", "text": "Over the Tizi n'Talghemt, the 'pass of the she-camel', down to the Hassan Addakhil dam and Errachidia, then along the Ziz valley's long palm groves to Erfoud and Rissani, and on to Merzouga at the edge of Erg Chebbi. The night is in a luxury tented camp among the dunes.", "overnight": "Erg Chebbi, in a tented camp", "stop": "merzouga", "meals": ["Breakfast", "Dinner"], "lodging": "Azawad Luxury Desert Camp or similar", "legs": [{ "mode": "road", "via": ["midelt", "errachidia", "erfoud", "rissani", "merzouga"], "km": 270, "time": "4 h 30" }], "photo": "/photos/desert-camp-from-above-beautiful.jpg" },
+    { "day": 10, "title": "Rissani and the oases", "route": "Erg Chebbi to Tinghir", "text": "Do not miss the sunrise over the dunes. After breakfast you leave Erg Chebbi for Rissani, the cradle of the Alaouite dynasty, where the mausoleum of Moulay Ali Cherif, its founder and the ancestor of King Mohammed VI, stands. Then west through the oases and Tinejdad to Tinghir.", "overnight": "Tinghir", "stop": "tinghir", "meals": ["Breakfast", "Dinner"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["merzouga", "rissani", "erfoud", "tinejdad", "tinghir"], "km": 200, "time": "3 h 30" }], "photo": "/photos/rissani-57.jpg" },
+    { "day": 11, "title": "The Todra Gorge", "route": "A day at Tinghir", "text": "Tinghir lies between the High Atlas and the Jebel Saghro, its palm groves stretching for kilometres, and it is worth a day. Visit the Todra Gorge, famous for its rock walls up to 300 m (980 ft) high, and walk back through the gardens and earthen villages of the valley.", "overnight": "Tinghir", "stop": "tinghir", "meals": ["Breakfast", "Dinner"], "lodging": "A riad or hotel of character", "legs": [], "photo": "/photos/img-1888.jpg" },
+    { "day": 12, "title": "Fossils, cumin and henna", "route": "Tinghir to Zagora", "text": "South-west to Alnif and Tazzarine, a region known for its fossils and for growing cumin and henna. With a 4×4 you can make a detour to the rock engravings of Aït Ouazik, about 8 km (5 mi) from Tazzarine by a track. Then on to Zagora in the Drâa valley.", "overnight": "Zagora", "stop": "zagora", "meals": ["Breakfast", "Dinner"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["tinghir", "alnif", "tazzarine", "zagora"], "km": 240, "time": "3 h 30" }] },
+    { "day": 13, "title": "To M'Hamid, by camel", "route": "Zagora to M'Hamid", "text": "South to the end of the road. At Tamegroute you visit the Zaouia Naciria, the seat of a Sufi brotherhood founded in the 17th century and known for its library of old Qurans and manuscripts, and the village potters with their green glaze. Then wide desert to M'Hamid, where you ride a camel into the dunes for a night in a desert camp, and listen to the silence.", "overnight": "M'Hamid, in a desert camp", "stop": "mhamid", "meals": ["Breakfast", "Lunch", "Dinner"], "lodging": "A desert camp", "legs": [{ "mode": "road", "via": ["zagora", "tamegroute", "tagounite", "mhamid"], "km": 90, "time": "1 h 30" }] },
+    { "day": 14, "title": "Up the Drâa", "route": "M'Hamid to Aït Ben Haddou", "text": "Back to Zagora, then up the green Drâa valley, past palm groves, oasis gardens, fortified kasbahs and earthen villages, to Agdz, once an important stop for the caravans. Over the Tinififft pass to Ouarzazate and on to Aït Ben Haddou for the night, beside the ksar.", "overnight": "Aït Ben Haddou", "stop": "ait-ben-haddou", "meals": ["Breakfast", "Dinner"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["mhamid", "zagora", "agdz", "ouarzazate", "ait-ben-haddou"], "km": 270, "time": "4 h 30" }], "photo": "/photos/pool-nearby-ait-ben-haddou.jpg" },
+    { "day": 15, "title": "Telouet", "route": "Aït Ben Haddou to Marrakech", "text": "Up the Ounila valley and its villages to Telouet, at 1,800 m (5,900 ft), where the imposing kasbah of the Pasha Thami El Glaoui, built in the 18th and 19th centuries, keeps its painted reception rooms behind crumbling walls. Then over the Tizi n'Tichka and down to Marrakech.", "overnight": "Marrakech", "stop": "marrakech", "meals": ["Breakfast"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["ait-ben-haddou", "telouet", "tichka", "marrakech"], "km": 190, "time": "4 h" }] },
+    { "day": 16, "title": "Marrakech", "route": "A guided half day", "text": "With a local guide: the Menara gardens, the Koutoubia from outside, the Bahia palace, the Saadian Tombs and the ruined El Badi palace. The afternoon is free for the souks and the square of Jemaa el-Fnaa.", "overnight": "Marrakech", "stop": "marrakech", "meals": ["Breakfast"], "lodging": "A riad or hotel of character", "legs": [], "photo": "/marrakech tour 5.jpg" },
+    { "day": 17, "title": "To the Atlantic", "route": "Marrakech to Essaouira", "text": "West to the coast at Essaouira, called Mogador until independence, through villages and wide argan woods. On the way you stop at an argan cooperative where women extract from the argan fruit a very fine cooking oil and cosmetic oils.", "overnight": "Essaouira", "stop": "essaouira", "meals": ["Breakfast"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["marrakech", "essaouira"], "km": 190, "time": "3 h 30" }], "photo": "/ESSAOUIRA.jpg" },
+    { "day": 18, "title": "Essaouira", "route": "A free day", "text": "Essaouira, a UNESCO World Heritage site since 2001, is easy to explore on your own: the ramparts and the sea fort, the harbour and its blue fishing boats, the woodworkers of thuya under the walls, and the long beach where the wind brings kitesurfers.", "overnight": "Essaouira", "stop": "essaouira", "meals": ["Breakfast"], "lodging": "A riad or hotel of character", "legs": [], "photo": "/photos/essaouira-2.jpg" },
+    { "day": 19, "title": "The Portuguese coast", "route": "Essaouira to Casablanca", "text": "North along the coast. Safi, an old Portuguese town, is a great sardine port and famous for the pottery and ceramics sold all over Morocco. El Jadida, the Portuguese Mazagan, keeps its fortified city and its vaulted underground cistern. Then on to Casablanca.", "overnight": "Casablanca", "stop": "casablanca", "meals": ["Breakfast"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["essaouira", "safi", "el-jadida", "casablanca"], "km": 380, "time": "4 h 15" }] },
+    { "day": 20, "title": "Departure", "route": "Casablanca airport", "text": "Free time until your transfer to Casablanca Mohammed V airport.", "stop": "casablanca", "meals": ["Breakfast"], "legs": [] }
+  ],
+  "included": [
+    "A private driver-guide and air-conditioned vehicle for the whole journey, with airport transfers",
+    "Nineteen nights in riads and hotels of character, a luxury tented camp at Erg Chebbi and a desert camp at M'Hamid",
+    "Meals as listed: breakfast daily; dinner on days 8 to 14; a picnic lunch on day 13",
+    "Guided half days with English-speaking local guides in Rabat, Fes and Marrakech",
+    "The camel ride at M'Hamid",
+    "Entrance fees for the sites in the itinerary",
+    "A 1.5-litre bottle of water per person for every day"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "Meals not listed, and drinks other than water",
+    "The Jardin Majorelle, the Berber Museum and the Yves Saint Laurent Museum",
+    "A hammam and massage (we can book one)",
+    "Tips for your driver-guide and local guides",
+    "Personal expenses"
+  ],
+  "practical": [
+    { "label": "Pace", "value": "Unhurried: about 2,800 km (1,740 mi) over twenty days, rarely more than four and a half hours' driving in a day, with free days in Chefchaouen, Tinghir, Marrakech and Essaouira." },
+    { "label": "Travel", "value": "By road in a private air-conditioned vehicle; by camel at M'Hamid." },
+    { "label": "Altitude", "value": "Ifrane at 1,650 m (5,415 ft), Telouet at 1,800 m (5,900 ft), the Tizi n'Tichka at 2,260 m (7,415 ft)." },
+    { "label": "Accommodation", "value": "Riads and hotels of character, a luxury tented camp in the dunes of Erg Chebbi and a desert camp at M'Hamid." },
+    { "label": "Guides", "value": "An English-speaking driver-guide throughout, and English-speaking local guides in Rabat, Fes and Marrakech." },
+    { "label": "Best months", "value": "March to May and late September to November, when every region on the route is comfortable." },
+    { "label": "How it differs", "value": "Our fifteen-day Grand Tour and the Grand Traverse cover much of this; this one adds Midelt, Zagora and M'Hamid, a day at the Todra, and Safi and El Jadida on the coast." }
+  ],
+  "faq": [
+    { "q": "Is twenty days too long?", "a": "It is long enough to never feel rushed: no driving day is longer than about four and a half hours, and there is a free day in each of the places that deserve one. If you have less time, our Grand Traverse covers the classic route in twelve." },
+    { "q": "Are the two desert nights the same?", "a": "No. Erg Chebbi is the best known of the dune fields, its dunes rising about 150 m (490 ft), and you stay in a luxury camp; M'Hamid, at the end of the Drâa, is wilder and quieter, reached by camel." },
+    { "q": "Can we shorten or reorder it?", "a": "Yes. Every journey is private: tell us your dates and we will fit the route to them." }
+  ],
+  "regions": ["imperial", "north", "atlas", "sahara", "atlantic"],
+  "photos": { "hero": "/photos/img-1925.jpg" }
+}

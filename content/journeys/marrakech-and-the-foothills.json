@@ -1,0 +1,67 @@
+{
+  "slug": "marrakech-and-the-foothills",
+  "sourceRef": "LUXSRAK",
+  "name": "Marrakech and the Foothills",
+  "kind": "luxury",
+  "city": "marrakech",
+  "start": "Marrakech",
+  "end": "Marrakech",
+  "days": 7,
+  "nights": 6,
+  "price": { "amount": 4360, "currency": "USD", "basis": "per person" },
+  "tagline": "A week of the finest houses around Marrakech: a palace-riad in the medina, a night in a camp in the Agafay desert, and two in a kasbah in the High Atlas.",
+  "intro": [
+    "A short, slow week for travellers who would rather stay well than travel far. You begin with three nights in a hotel of linked riads in the Kasbah quarter of Marrakech, with a guided morning among the palaces and a day out to the Ouzoud waterfalls.",
+    "Then you leave the city for the stony Agafay desert, half an hour away, and a night in a tented camp after a camel ride at sunset, with the High Atlas on the horizon. From there the road climbs to the foothills: up the Tizi n'Test road to Tinmel, where the 12th-century mosque of the Almohads stands alone in a mountain valley, and to two nights in a kasbah hotel above Asni, with a whole day to do nothing at all.",
+    "Every night is in one of the best houses in its place, and nothing on the road is longer than a few hours."
+  ],
+  "highlights": [
+    "Three nights at La Sultana Marrakech, or a hotel like it, beside the Saadian Tombs",
+    "A guided morning among the palaces of Marrakech",
+    "The Ouzoud waterfalls, 110 m (360 ft) high, in a red gorge",
+    "A camel ride at sunset and a night in a luxury camp in the Agafay desert",
+    "The Almohad mosque of Tinmel, built in the 12th century, in the High Atlas",
+    "Two nights at Kasbah Tamadot, or a kasbah like it, above Asni"
+  ],
+  "itinerary": [
+    { "day": 1, "title": "Marrakech", "route": "Arrival in Marrakech", "text": "Your guide meets you at the airport and takes you to your hotel in the old city. If there is time, walk to Jemaa el-Fnaa, the great square, where every evening dozens of food stalls are set up, each with its own speciality.", "overnight": "Marrakech", "stop": "marrakech", "meals": [], "lodging": "La Sultana Marrakech or similar", "legs": [] },
+    { "day": 2, "title": "The palaces", "route": "A guided morning in Marrakech", "text": "A local guide collects you for the Pearl of the South: the El Badi palace, the 16th-century ruin of a sultan's reception palace; the Bahia palace with its painted ceilings and courtyards; and the Koutoubia mosque, seen from outside. The afternoon is free for a museum or a garden, the souks, or the everyday life of the medina.", "overnight": "Marrakech", "stop": "marrakech", "meals": ["Breakfast"], "lodging": "La Sultana Marrakech or similar", "legs": [], "photo": "/marrakech tour 7.jpg" },
+    { "day": 3, "title": "The Ouzoud waterfalls", "route": "A day out from Marrakech", "text": "An early start east by Sidi Rahal and Tanant, across the Haouz plain of citrus farms and olive groves, then through rolling hills and villages to the waterfalls of Ouzoud, which drop more than 110 m (360 ft) into a red gorge. Walk down among the olive trees to the pool at the foot of the falls, where Barbary macaques come to the path, before the drive back to Marrakech.", "overnight": "Marrakech", "stop": "marrakech", "meals": ["Breakfast"], "lodging": "La Sultana Marrakech or similar", "legs": [{ "mode": "road", "via": ["marrakech", "ouzoud"], "km": 160, "time": "2 h 35", "each": true }], "photo": "/OUZOUD.jpg" },
+    { "day": 4, "title": "The Agafay desert", "route": "Marrakech to Agafay", "text": "Half an hour from Marrakech, the Agafay is a desert of bare stony hills rather than sand, with the snow of the High Atlas on its horizon. You ride a camel through it at sunset, as the caravans once travelled from the Sahara to the Atlantic, and after dinner sleep in a tent at a luxury desert camp.", "overnight": "Agafay, in a luxury camp", "stop": "agafay", "meals": ["Breakfast", "Dinner"], "lodging": "Inara Camp or similar", "legs": [{ "mode": "road", "via": ["marrakech", "agafay"], "km": 41, "time": "about 1 h" }], "photo": "/AGAFAY.jpeg" },
+    { "day": 5, "title": "Tinmel and the foothills", "route": "Agafay to Asni, by Tinmel", "text": "By the road that climbs toward the Tizi n'Test pass and Taroudant, through Asni, past the lake behind the Ouirgane dam and through Ijoukak, to the small Berber village of Tinmel, where the Almohad empire began. Its mosque, built in the 12th century by the sultan Abd al-Mu'min at the same time as the Koutoubia, was one of the very few in Morocco open to non-Muslims; it was badly damaged in the earthquake of September 2023 and is being restored, and your guide will tell you how much of it can be seen on your dates. Then back down to Asni and your kasbah hotel.", "overnight": "Asni", "stop": "asni", "meals": ["Breakfast"], "lodging": "Kasbah Tamadot or similar", "legs": [{ "mode": "road", "via": ["agafay", "asni", "ouirgane", "tinmel", "asni"], "km": 169, "time": "about 4 h" }] },
+    { "day": 6, "title": "A day of your own", "route": "Asni", "text": "A free day in the mountains: by the pool with the Atlas in front of you, in the spa, or out on foot in the valleys around Asni and up toward Imlil.", "overnight": "Asni", "stop": "asni", "meals": ["Breakfast"], "lodging": "Kasbah Tamadot or similar", "legs": [], "photo": "/IMLIL.jpg" },
+    { "day": 7, "title": "Departure", "route": "Asni to Marrakech airport", "text": "Depending on your flight, your driver takes you down from the mountains to Marrakech airport, about an hour away.", "stop": "marrakech", "meals": ["Breakfast"], "legs": [{ "mode": "road", "via": ["asni", "marrakech"], "km": 50, "time": "1 h" }] }
+  ],
+  "included": [
+    "A private driver-guide and vehicle, fuel included, for the week, with airport transfers",
+    "Six nights: three at La Sultana Marrakech or similar, one in a luxury camp in the Agafay, two at Kasbah Tamadot or similar",
+    "Meals as listed: breakfast daily and dinner at the Agafay camp",
+    "A guided half day in Marrakech with an English-speaking local guide",
+    "The camel ride in the Agafay",
+    "Entrance fees for the sites in the itinerary",
+    "A 1.5-litre bottle of water per person for every day"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "Lunches, dinners other than at the camp, and drinks other than water",
+    "The Jardin Majorelle, the Berber Museum and the Yves Saint Laurent Museum",
+    "A cooking class (we can book one)",
+    "Tips for your driver-guide and local guide",
+    "Personal expenses"
+  ],
+  "practical": [
+    { "label": "Pace", "value": "Slow: one day out from Marrakech, two short road days, and a free day in the mountains." },
+    { "label": "Accommodation", "value": "Three of the finest addresses around Marrakech, or ones like them: a hotel of linked riads in the medina, a luxury tented camp in the Agafay and a kasbah hotel in the High Atlas." },
+    { "label": "Altitude", "value": "Asni lies at about 1,150 m (3,775 ft); Tinmel at about 1,300 m (4,265 ft)." },
+    { "label": "Guides", "value": "Your driver-guide and the guide in Marrakech speak English." },
+    { "label": "Best months", "value": "All year; the mountains are cool in summer and Marrakech mild in winter." }
+  ],
+  "faq": [
+    { "q": "Is the Agafay a real desert?", "a": "A stony one: bare hills of rock and earth rather than sand dunes, half an hour from Marrakech. For the great dunes of the Sahara, look at our journeys to Erg Chebbi." },
+    { "q": "Can we stay at the hotels named?", "a": "We ask them first. If one is full on your dates, we propose a house of the same standard and tell you before you book." },
+    { "q": "Can we make it longer?", "a": "Yes: extra nights in Marrakech or the mountains, or a few days in Essaouira on the coast, fit easily." }
+  ],
+  "regions": ["imperial", "atlas"],
+  "photos": { "hero": "/marrakech tour 2.jpg" }
+}

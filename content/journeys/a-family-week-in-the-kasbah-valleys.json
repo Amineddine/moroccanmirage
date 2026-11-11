@@ -1,0 +1,263 @@
+{
+  "slug": "a-family-week-in-the-kasbah-valleys",
+  "sourceRef": "RAKSKRZAT",
+  "name": "A Family Week in the Kasbah Valleys",
+  "kind": "private",
+  "city": "marrakech",
+  "start": "Marrakech",
+  "end": "Marrakech",
+  "days": 8,
+  "nights": 7,
+  "price": {
+    "amount": 1435,
+    "currency": "USD",
+    "basis": "per person"
+  },
+  "tagline": "A week made for families: a calèche through Marrakech, a natural bridge, a palm-grove walk, a day hunting amethysts with mules, bread and pottery in an oasis, and a film studio.",
+  "intro": [
+    "A week in the south planned around children and the things they remember: a horse-drawn calèche through the medina of Marrakech, a natural bridge of rock with stalactites, a walk among the walled gardens of an oasis, a day in a mountain village where you swap the 4×4 for mules and go looking for amethysts and fossils with the villagers, an afternoon learning to bake bread and shape pots, and a film studio in Ouarzazate, Morocco's movie town.",
+    "The driving days are broken up with stops, and three nights in Ouarzazate give the middle of the week a base, with a pool to come back to. You travel with your own driver-guide in a 4×4, and dinner is included every night away from Marrakech.",
+    "It works just as well for grown-ups who would rather meet people and do things than tick off sights."
+  ],
+  "highlights": [
+    "The Jardin Majorelle with a guide, and a calèche ride through the medina to Jemaa el-Fnaa",
+    "The natural bridge of Imi n'Ifri, a 30 m (100 ft) arch with stalactites",
+    "Two mountain passes and a glimpse of the Noor solar plant on the way to Skoura",
+    "A walk in the palm grove of Skoura among old kasbahs",
+    "A day in the village of Igarnane, with lunch in a family home and a mule walk to look for amethysts and fossils",
+    "Bread-baking and pottery in the oasis of Fint, and a film studio in Ouarzazate",
+    "Aït Ben Haddou and the Glaoui kasbah at Telouet on the way home"
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Marrakech",
+      "route": "Arrival in Marrakech",
+      "text": "You are met at the airport and taken to your riad or hotel near the square of Jemaa el-Fnaa. If you arrive in time, walk over to see the evening food stalls set up, with their smoke, music and jugglers.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": [],
+      "lodging": "A riad or hotel near Jemaa el-Fnaa",
+      "legs": []
+    },
+    {
+      "day": 2,
+      "title": "A garden and a calèche",
+      "route": "Marrakech",
+      "text": "A free morning. In the afternoon a guide takes you round the Jardin Majorelle, the cobalt-blue garden of cactus, palms and fountains made by the painter Jacques Majorelle and later saved by Yves Saint Laurent, with its Berber Museum. Then a ride in a horse-drawn calèche past the Bab Doukkala gate and through the medina to Jemaa el-Fnaa, and a walk in the souks before returning to your riad in the late afternoon.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": [
+        "Breakfast"
+      ],
+      "lodging": "A riad or hotel near Jemaa el-Fnaa",
+      "legs": [],
+      "photo": "/photos/cactus-in-jardin-majorelle.jpg"
+    },
+    {
+      "day": 3,
+      "title": "The natural bridge",
+      "route": "Marrakech to Skoura",
+      "text": "By 4×4 to Demnate, a friendly small town at the foot of the High Atlas, and the natural bridge of Imi n'Ifri: an arch 30 m (100 ft) high, carved by the river through the rock, hung with giant stalactites and stalagmites, and like nothing else in Morocco. Then over two high passes, the Tizi n'Outfi and the Tizi n'Tadghat, with wide mountain views, and down toward Skoura. Before the plain you see the Noor solar plant near Ouarzazate, one of the largest in the world, with its fields of giant mirrors and its tower.",
+      "overnight": "Skoura",
+      "stop": "skoura",
+      "meals": [
+        "Breakfast",
+        "Dinner"
+      ],
+      "lodging": "A riad or kasbah hotel in the oasis",
+      "legs": [
+        {
+          "mode": "road",
+          "via": [
+            "marrakech",
+            "demnate",
+            "imi-n-ifri",
+            "skoura"
+          ],
+          "km": 270,
+          "time": "5 h 45"
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "title": "The palm grove of Skoura",
+      "route": "Skoura to Ouarzazate",
+      "text": "A morning walk in the palm grove of Skoura, among oasis gardens walled with packed earth and old kasbahs, the fortified family houses of the valley, some in ruins and some still lived in. A short drive brings you to Ouarzazate for three nights.",
+      "overnight": "Ouarzazate",
+      "stop": "ouarzazate",
+      "meals": [
+        "Breakfast",
+        "Dinner"
+      ],
+      "lodging": "A hotel with a pool",
+      "legs": [
+        {
+          "mode": "road",
+          "via": [
+            "skoura",
+            "ouarzazate"
+          ],
+          "km": 44,
+          "time": "about 45 min"
+        }
+      ],
+      "photo": "/photos/img-4714.jpg"
+    },
+    {
+      "day": 5,
+      "title": "The amethyst track",
+      "route": "A day in the mountains",
+      "text": "An early start by 4×4, on roads and then tracks, to the small mountain village of Igarnane. You meet the villagers and see how Berber families live in these mountains, and have lunch in a family home. Then you swap the 4×4 for mules and set off on foot with the villagers to look for stones in the hills: amethysts, fossils and whatever else the ground gives up. Back to Ouarzazate at the end of the day.",
+      "overnight": "Ouarzazate",
+      "stop": "ouarzazate",
+      "meals": [
+        "Breakfast",
+        "Lunch",
+        "Dinner"
+      ],
+      "lodging": "A hotel with a pool",
+      "legs": [
+        {
+          "mode": "track",
+          "via": [
+            "ouarzazate",
+            "igarnane",
+            "ouarzazate"
+          ],
+          "km": 120,
+          "loop": true
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "title": "Fint and the film studio",
+      "route": "A day near Ouarzazate",
+      "text": "A short drive of 18 km (11 mi) brings you to the oasis of Fint, a small village in a valley of palms surrounded by desert and strangely shaped rocks. Walk in its gardens, then learn to bake bread and shape pottery with the villagers before lunch in the village. In the afternoon you return to Ouarzazate by Tiffoultoute and visit one of the film studios, or the cinema museum if the studio is closed for filming. The rest of the day is for the pool.",
+      "overnight": "Ouarzazate",
+      "stop": "ouarzazate",
+      "meals": [
+        "Breakfast",
+        "Lunch",
+        "Dinner"
+      ],
+      "lodging": "A hotel with a pool",
+      "legs": [
+        {
+          "mode": "track",
+          "via": [
+            "ouarzazate",
+            "fint",
+            "ouarzazate"
+          ],
+          "km": 45,
+          "loop": true
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "title": "Aït Ben Haddou and Telouet",
+      "route": "Ouarzazate to Marrakech",
+      "text": "Aït Ben Haddou, a fortified village of houses, towers and granaries listed by UNESCO in 1987, among the best preserved in Morocco and a set for Gladiator, Lawrence of Arabia and Game of Thrones: walking its lanes and stairways you see how its earthen architecture works, and some families still live there. Then up the Ounila valley to Telouet, at 1,800 m (5,900 ft), and the kasbah of the Glaoui, once the seat of the most powerful family in the south, before crossing the High Atlas to Marrakech.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": [
+        "Breakfast"
+      ],
+      "lodging": "A riad or hotel near Jemaa el-Fnaa",
+      "legs": [
+        {
+          "mode": "road",
+          "via": [
+            "ouarzazate",
+            "ait-ben-haddou",
+            "telouet",
+            "tichka",
+            "marrakech"
+          ],
+          "km": 200,
+          "time": "5 h"
+        }
+      ],
+      "photo": "/photos/aitbenahddou-kasbah.jpg"
+    },
+    {
+      "day": 8,
+      "title": "Departure",
+      "route": "Marrakech airport",
+      "text": "Free time until your transfer to the airport.",
+      "stop": "marrakech",
+      "meals": [
+        "Breakfast"
+      ],
+      "legs": []
+    }
+  ],
+  "included": [
+    "A private driver-guide and 4×4, fuel included, for the journey, with airport transfers",
+    "Seven nights: three in Marrakech, one in Skoura and three in Ouarzazate",
+    "Meals as listed: breakfast daily, dinner on days 3 to 6, lunch in the villages on days 5 and 6",
+    "The Jardin Majorelle and the Berber Museum with a guide, and the calèche ride in Marrakech",
+    "The village day at Igarnane with the mules, and the bread and pottery morning at Fint",
+    "Entrance fees for the sites in the itinerary, including a film studio",
+    "A 1.5-litre bottle of water per person for every day"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "Meals not listed, and drinks other than water",
+    "A hammam and massage, or a cooking class (we can book either)",
+    "Tips for your driver-guide and local guides",
+    "Personal expenses"
+  ],
+  "practical": [
+    {
+      "label": "Pace",
+      "value": "Gentle: two longer road days (days 3 and 7), the rest short, with three nights in one hotel in Ouarzazate."
+    },
+    {
+      "label": "Children",
+      "value": "Planned for families: hands-on days, a pool in Ouarzazate, and stops whenever anyone needs one. Tell us the children's ages and we fit the vehicle and rooms."
+    },
+    {
+      "label": "Altitude",
+      "value": "The passes on day 3 and Telouet on day 7 are around 1,800 to 2,000 m (5,900 to 6,550 ft); bring a layer."
+    },
+    {
+      "label": "Accommodation",
+      "value": "A riad near Jemaa el-Fnaa, a riad or kasbah hotel in Skoura, and a hotel with a pool in Ouarzazate."
+    },
+    {
+      "label": "Guides",
+      "value": "Your driver-guide and the guide in Marrakech speak English."
+    },
+    {
+      "label": "Best months",
+      "value": "March to May and October to November, and the school holidays in those months."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is it suitable for young children?",
+      "a": "Yes. The longest days are broken with stops, the activities are hands-on, and there is a pool to come back to in Ouarzazate. Tell us the ages and we will adapt anything that needs it."
+    },
+    {
+      "q": "How much walking is there?",
+      "a": "Little: a morning stroll in the palm grove of Skoura, the walk with the mules at Igarnane, and the lanes of Aït Ben Haddou. Children who tire can ride the mules."
+    },
+    {
+      "q": "Is there a desert camp?",
+      "a": "Not on this week, which stays in the valleys of the kasbahs. Our Two Nights in Erg Chebbi adds the dunes."
+    }
+  ],
+  "regions": [
+    "atlas",
+    "imperial"
+  ],
+  "photos": {
+    "hero": "/photos/jardin-majorelle-4.jpg"
+  }
+}

@@ -128,12 +128,162 @@ Walks are counted in hours, never in road distance.
 | fes-4-days-marrakech | 1 | road | Fes > Azrou > Ziz Valley > Erg Chebbi | 460 | 468 | 460 | written figure kept |
 | fes-4-days-marrakech | 3 | road | Erg Chebbi > Todra Gorge > Dades Valley | 260 | 296 | 296 | written approx. 260 km / ~4.5h with stops replaced (+14%) |
 | fes-4-days-marrakech | 4 | road | Dades Valley > Skoura > Aït Ben Haddou > Tizi n'Tichka > Marrakech | 330 | 332 | 330 | written figure kept |
+| a-family-week-in-the-kasbah-valleys | 3 | road | Marrakech > Demnate > Imi n'Ifri > Skoura | 270 | 273 | 270 | agrees with the route |
+| a-family-week-in-the-kasbah-valleys | 4 | road | Skoura > Ouarzazate | 44 | 44 | 44 | agrees with the route |
+| a-family-week-in-the-kasbah-valleys | 5 | track | Ouarzazate > Igarnane > Ouarzazate |  |  | 120 |  |
+| a-family-week-in-the-kasbah-valleys | 6 | track | Ouarzazate > Fint oasis > Ouarzazate |  |  | 45 |  |
+| a-family-week-in-the-kasbah-valleys | 7 | road | Ouarzazate > Aït Ben Haddou > Telouet > Tizi n'Tichka > Marrakech | 200 | 201 | 200 | agrees with the route |
+| a-week-in-the-deep-south | 2 | road | Marrakech > Tizi n'Tichka > Aït Ben Haddou > Ouarzazate > Skoura > Kelaat M'Gouna > Dadès Gorge | 335 | 335 | 335 | agrees with the route |
+| a-week-in-the-deep-south | 3 | road | Dadès Gorge > Tinghir > Tinejdad > Erfoud > Rissani > Merzouga | 277 | 277 | 277 | agrees with the route |
+| a-week-in-the-deep-south | 3 | camel | Merzouga > Camp in the dunes |  |  |  |  |
+| a-week-in-the-deep-south | 4 | road | Merzouga > Rissani > Alnif > Tazzarine > N'Kob > Agdz > Ouarzazate > Aït Ben Haddou | 397 | 397 | 397 | agrees with the route |
+| a-week-in-the-deep-south | 5 | road | Aït Ben Haddou > Telouet > Tizi n'Tichka > Marrakech | 190 | 172 | 190 | agrees with the route |
+| atlas-to-atlantic | 3 | road | Marrakech > Ourika Valley | 42 | 41 | 42 | agrees with the route |
+| atlas-to-atlantic | 4 | road | Marrakech > Ouzoud Falls > Bin El Ouidane | 220 | 220 | 220 | agrees with the route |
+| atlas-to-atlantic | 5 | road | Bin El Ouidane > Afourer > Khenifra > Azrou > Ifrane > Imouzzer Kandar > Fes | 350 | 348 | 350 | agrees with the route |
+| atlas-to-atlantic | 7 | road | Fes > Imouzzer Kandar > Ifrane > Azrou > Midelt | 204 | 204 | 204 | agrees with the route |
+| atlas-to-atlantic | 8 | road | Midelt > Errachidia > Meski > Erfoud > Rissani > Merzouga | 270 | 275 | 270 | agrees with the route |
+| atlas-to-atlantic | 9 | road | Merzouga > Rissani > Erfoud > Tinejdad > Tinghir | 200 | 205 | 200 | agrees with the route |
+| atlas-to-atlantic | 10 | road | Tinghir > Boumalne Dadès > Kelaat M'Gouna > Skoura > Ouarzazate > Aït Ben Haddou | 200 | 204 | 200 | agrees with the route |
+| atlas-to-atlantic | 11 | road | Aït Ben Haddou > Ouarzazate > Tazenakht > Taliouine > Taroudant | 260 | 286 | 260 | agrees with the route |
+| atlas-to-atlantic | 12 | road | Taroudant > Agadir > Taghazout | 100 | 106 | 100 | agrees with the route |
+| atlas-to-atlantic | 14 | road | Taghazout > Agadir > Agadir Al Massira airport | 57 | 57 | 57 | agrees with the route |
+| by-rail-to-tangier-and-fes | 2 | rail | Casablanca > Rabat | 90 | 88 | 90 | agrees with the route |
+| by-rail-to-tangier-and-fes | 3 | rail | Rabat > Tangier | 250 | 233 | 250 | agrees with the route |
+| by-rail-to-tangier-and-fes | 4 | rail | Tangier > Fes | 305 | 308 | 305 | agrees with the route |
+| by-rail-to-tangier-and-fes | 7 | rail | Fes > Casablanca | 300 | 318 | 300 | agrees with the route |
+| coastal-walks-and-thalasso | 2 | road | Marrakech > Essaouira | 190 | 185 | 190 | agrees with the route |
+| coastal-walks-and-thalasso | 3 | road | Essaouira > Moulay Bouzerktoun |  | 28 | 28 | no figure in the journey: routed |
+| coastal-walks-and-thalasso | 3 | foot | Moulay Bouzerktoun > Essaouira |  |  | about 4 h |  |
+| coastal-walks-and-thalasso | 4 | road | Essaouira > Ida Ougourd |  | 30 | 30 | no figure in the journey: routed |
+| coastal-walks-and-thalasso | 4 | foot | Ida Ougourd |  |  | about 3 h |  |
+| coastal-walks-and-thalasso | 5 | road | Essaouira > Sidi Kaouki |  | 25 | 25 | no figure in the journey: routed |
+| coastal-walks-and-thalasso | 5 | foot | Sidi Kaouki > Sidi M'Barek |  |  | about 4 h |  |
+| coastal-walks-and-thalasso | 6 | road | Essaouira > Marrakech | 190 | 186 | 190 | agrees with the route |
 | figuig-and-the-desert-line | 2 | rail | Oujda > Bouarfa | 305 | 305 | 305 | agrees with the route |
 | figuig-and-the-desert-line | 3 | road | Bouarfa > Figuig | 109 | 109 | 109 | agrees with the route |
 | figuig-and-the-desert-line | 3 | foot | Figuig |  |  | about 2 h |  |
 | figuig-and-the-desert-line | 4 | road | Bouarfa > Errachidia > Erfoud > Merzouga | 360 | 391 | 360 | agrees with the route |
 | figuig-and-the-desert-line | 5 | road | Merzouga > Erfoud > Tinejdad > Tinghir | 202 | 195 | 202 | agrees with the route |
 | figuig-and-the-desert-line | 6 | road | Tinghir > Boumalne Dadès > Ouarzazate > Aït Ben Haddou > Tizi n'Tichka > Marrakech | 364 | 371 | 364 | agrees with the route |
+| four-days-in-marrakech | 3 | road | Marrakech > Ourika Valley | 42 | 41 | 42 | agrees with the route |
+| from-the-medina-to-mogador | 3 | road | Marrakech > Ourika Valley |  | 41 | 41 | no figure in the journey: routed |
+| from-the-medina-to-mogador | 4 | road | Marrakech > Agafay |  | 41 | 41 | no figure in the journey: routed |
+| from-the-medina-to-mogador | 5 | road | Agafay > Chichaoua > Ounagha > Essaouira |  | 187 | 187 | no figure in the journey: routed |
+| from-the-medina-to-mogador | 7 | road | Essaouira > Ounagha > Marrakech | 190 | 186 | 190 | agrees with the route |
+| marrakech-and-the-foothills | 3 | road | Marrakech > Ouzoud Falls | 160 | 158 | 160 | agrees with the route |
+| marrakech-and-the-foothills | 4 | road | Marrakech > Agafay | 41 | 41 | 41 | agrees with the route |
+| marrakech-and-the-foothills | 5 | road | Agafay > Asni > Ouirgane > Tinmel > Asni | 169 | 169 | 169 | agrees with the route |
+| marrakech-and-the-foothills | 7 | road | Asni > Marrakech | 50 | 51 | 50 | agrees with the route |
+| saffron-argan-and-the-tizi-n-test | 2 | road | Marrakech > Ourika Valley > Asni > Ouirgane > Tinmel > Tizi n'Test > Taroudant | 266 | 267 | 266 | agrees with the route |
+| saffron-argan-and-the-tizi-n-test | 3 | road | Taroudant > Agadir > Essaouira | 265 | 258 | 265 | agrees with the route |
+| saffron-argan-and-the-tizi-n-test | 5 | road | Essaouira > Ounagha > Marrakech | 190 | 186 | 190 | agrees with the route |
+| the-anti-atlas-and-the-saharan-coast | 2 | road | Agadir > Taroudant | 82 | 82 | 82 | agrees with the route |
+| the-anti-atlas-and-the-saharan-coast | 3 | road | Taroudant > Taliouine > Tissint > Tissint | 265 | 266 | 265 | agrees with the route |
+| the-anti-atlas-and-the-saharan-coast | 4 | road | Tissint > Tata | 75 | 70 | 75 | agrees with the route |
+| the-anti-atlas-and-the-saharan-coast | 5 | road | Tata > Akka > Icht > Amtoudi | 230 | 219 | 230 | agrees with the route |
+| the-anti-atlas-and-the-saharan-coast | 6 | road | Amtoudi > Bou Izakarn > Guelmim > Fort Bou-Jerif | 155 | 156 | 155 | agrees with the route |
+| the-anti-atlas-and-the-saharan-coast | 7 | road | Fort Bou-Jerif > Guelmim > Sidi Ifni > Legzira > Tiznit > Agadir | 260 | 266 | 260 | agrees with the route |
+| the-grand-circuit-self-drive | 2 | road | Casablanca > Rabat > Asilah | 300 | 294 | 300 | agrees with the route |
+| the-grand-circuit-self-drive | 4 | road | Asilah > Akchour > Chefchaouen | 187 | 187 | 187 | agrees with the route |
+| the-grand-circuit-self-drive | 5 | road | Chefchaouen > Fes | 215 | 196 | 215 | agrees with the route |
+| the-grand-circuit-self-drive | 7 | road | Fes > Imouzzer Kandar > Ifrane > Azrou > Midelt | 204 | 204 | 204 | agrees with the route |
+| the-grand-circuit-self-drive | 8 | road | Midelt > Errachidia > Erfoud > Merzouga | 265 | 265 | 265 | agrees with the route |
+| the-grand-circuit-self-drive | 8 | camel | Merzouga > Camp in the dunes |  |  |  |  |
+| the-grand-circuit-self-drive | 9 | road | Merzouga > Rissani > Erfoud > Goulmima > Tinejdad > Tinghir | 224 | 224 | 224 | agrees with the route |
+| the-grand-circuit-self-drive | 11 | road | Tinghir > Boumalne Dadès > Kelaat M'Gouna > Skoura > Ouarzazate > Aït Ben Haddou | 200 | 204 | 200 | agrees with the route |
+| the-grand-circuit-self-drive | 12 | road | Aït Ben Haddou > Ouarzazate > Tazenakht > Taliouine > Taroudant | 265 | 286 | 265 | agrees with the route |
+| the-grand-circuit-self-drive | 13 | road | Taroudant > Agadir > Essaouira | 258 | 258 | 258 | agrees with the route |
+| the-grand-circuit-self-drive | 15 | road | Essaouira > Ounagha > Marrakech | 190 | 186 | 190 | agrees with the route |
+| the-grand-circuit-self-drive | 17 | road | Marrakech > Ourika Valley | 42 | 41 | 42 | agrees with the route |
+| the-happy-valley | 2 | road | Marrakech > Demnate > Azilal > Aït Bouguemez | 251 | 251 | 251 | agrees with the route |
+| the-happy-valley | 3 | foot | Aït Bouguemez > Arous > Aït Bouguemez |  |  | about 5 h |  |
+| the-happy-valley | 4 | foot | Aït Bouguemez > Timit > Aït Imi > Aït Bouguemez |  |  | about 5 h |  |
+| the-happy-valley | 5 | foot | Aït Bouguemez > Joro gorges > Aït Bouguemez |  |  | about 6 h |  |
+| the-happy-valley | 6 | foot | Aït Bouguemez > Aguerd n'Ouzrou > Sidi Moussa granary > Aït Bouguemez |  |  | 4 to 5 h |  |
+| the-happy-valley | 7 | road | Aït Bouguemez > Azilal > Demnate > Marrakech | 251 | 251 | 251 | agrees with the route |
+| the-imperial-cities-and-the-middle-atlas | 3 | road | Marrakech > Casablanca > Rabat | 325 | 328 | 325 | agrees with the route |
+| the-imperial-cities-and-the-middle-atlas | 4 | road | Rabat > Meknes > Moulay Idriss > Volubilis > Fes | 280 | 271 | 280 | agrees with the route |
+| the-imperial-cities-and-the-middle-atlas | 6 | road | Fes > Imouzzer Kandar > Ifrane > Azrou > Khenifra > Beni Mellal > Afourer > Bin El Ouidane | 350 | 347 | 350 | agrees with the route |
+| the-imperial-cities-and-the-middle-atlas | 7 | road | Bin El Ouidane > Azilal > Ouzoud Falls > Tanant > Demnate > Marrakech | 220 | 228 | 220 | agrees with the route |
+| the-imperial-cities-self-drive | 3 | road | Marrakech > Rabat | 330 | 318 | 330 | agrees with the route |
+| the-imperial-cities-self-drive | 4 | road | Rabat > Meknes > Fes | 220 | 213 | 220 | agrees with the route |
+| the-imperial-cities-self-drive | 6 | road | Fes > Ifrane > Azrou > Aïn Leuh > Khenifra > Beni Mellal > Afourer > Bin El Ouidane | 350 | 355 | 350 | agrees with the route |
+| the-imperial-cities-self-drive | 7 | road | Bin El Ouidane > Azilal > Ouzoud Falls > Tanant > Demnate > Marrakech | 228 | 228 | 228 | agrees with the route |
+| the-long-way-east | 1 | road | Casablanca > Rabat | 90 | 89 | 90 | agrees with the route |
+| the-long-way-east | 2 | rail | Rabat > Fes | 231 | 231 | 231 | agrees with the route |
+| the-long-way-east | 4 | rail | Fes > Oujda | 330 | 353 | 330 | agrees with the route |
+| the-long-way-east | 5 | rail | Oujda > Bouarfa | 305 | 305 | 305 | agrees with the route |
+| the-long-way-east | 6 | road | Bouarfa > Errachidia > Erfoud > Merzouga | 391 | 391 | 391 | agrees with the route |
+| the-long-way-east | 6 | camel | Merzouga > Camp in the dunes |  |  |  |  |
+| the-long-way-east | 7 | road | Merzouga > Rissani > Erfoud > Tinejdad > Tinghir | 210 | 205 | 210 | agrees with the route |
+| the-long-way-east | 8 | road | Tinghir > Ouarzazate > Aït Ben Haddou > Tizi n'Tichka > Marrakech | 365 | 370 | 365 | agrees with the route |
+| the-saghro-traverse | 2 | road | Ouarzazate > Skoura > Kelaat M'Gouna > Aït Youl |  | 124 | 124 | no figure in the journey: routed |
+| the-saghro-traverse | 2 | foot | Aït Youl > Tikdit |  |  | about 4 h |  |
+| the-saghro-traverse | 3 | foot | Tikdit > Assaka n'Aït Ouzzine |  |  | about 5 h |  |
+| the-saghro-traverse | 4 | foot | Assaka n'Aït Ouzzine > Tifdassine |  |  | about 5 h |  |
+| the-saghro-traverse | 5 | foot | Tifdassine > Bab n'Ali > Igli |  |  | about 6 h |  |
+| the-saghro-traverse | 6 | foot | Igli > Jbel Kouaouch > Almou n'Ouarg |  |  | 5 to 6 h |  |
+| the-saghro-traverse | 7 | foot | Almou n'Ouarg > Tagdilt |  |  | about 5 h |  |
+| the-saghro-traverse | 7 | road | Tagdilt > Kelaat M'Gouna > Skoura > Ouarzazate |  | 138 | 138 | no figure in the journey: routed |
+| the-southern-circle | 2 | road | Marrakech > Tizi n'Tichka > Telouet > Aït Ben Haddou > Ouarzazate | 200 | 202 | 200 | agrees with the route |
+| the-southern-circle | 3 | road | Ouarzazate > Skoura > Kelaat M'Gouna > Boutaghrar > Dadès Gorge > Boumalne Dadès > Tinghir | 240 | 240 | 240 | agrees with the route |
+| the-southern-circle | 5 | road | Tinghir > Tinejdad > Erfoud > Rissani > Merzouga | 200 | 205 | 200 | agrees with the route |
+| the-southern-circle | 6 | road | Merzouga > Rissani > Alnif > Tazzarine > N'Kob | 235 | 232 | 235 | agrees with the route |
+| the-southern-circle | 7 | road | N'Kob > Agdz > Tazenakht > Taliouine > Taroudant | 340 | 344 | 340 | agrees with the route |
+| the-southern-circle | 8 | road | Taroudant > Agadir > Essaouira | 260 | 258 | 260 | agrees with the route |
+| the-southern-circle | 9 | road | Essaouira > Marrakech | 190 | 186 | 190 | agrees with the route |
+| the-southern-pistes-to-chegaga | 2 | road | Agadir > Tiznit > Col du Kerdous > Tafraoute | 205 | 206 | 205 | agrees with the route |
+| the-southern-pistes-to-chegaga | 3 | road | Tafraoute > Tata | 165 | 160 | 165 | agrees with the route |
+| the-southern-pistes-to-chegaga | 4 | road | Tata > Foum Zguid |  | 137 | 137 | no figure in the journey: routed |
+| the-southern-pistes-to-chegaga | 4 | track | Foum Zguid > Erg Chegaga |  |  | 90 |  |
+| the-southern-pistes-to-chegaga | 5 | track | Erg Chegaga > M'Hamid |  |  | 55 |  |
+| the-southern-pistes-to-chegaga | 6 | road | M'Hamid > Zagora > Agdz > Ouarzazate | 255 | 255 | 255 | agrees with the route |
+| the-southern-pistes-to-chegaga | 7 | road | Ouarzazate > Aït Ben Haddou > Tizi n'Tichka > Marrakech | 205 | 198 | 205 | agrees with the route |
+| the-tazzarine-walk | 2 | road | Marrakech > Tizi n'Tichka > Ouarzazate > Agdz > N'Kob > Tazzarine > Tamsahlte | 360 | 366 | 360 | agrees with the route |
+| the-tazzarine-walk | 2 | foot | Tamsahlte > Abdi Imelchane |  |  | about 1 h |  |
+| the-tazzarine-walk | 3 | foot | Abdi Imelchane > Aït Ouazik |  |  | about 5 h |  |
+| the-tazzarine-walk | 4 | foot | Aït Ouazik > Amrad |  |  | about 5 h 30 |  |
+| the-tazzarine-walk | 5 | foot | Amrad > Foum Tizza dunes |  |  | about 5 h |  |
+| the-tazzarine-walk | 6 | foot | Foum Tizza dunes > Sedrar dunes |  |  | about 5 h |  |
+| the-tazzarine-walk | 7 | foot | Sedrar dunes > Tazzarine |  |  |  |  |
+| the-tazzarine-walk | 7 | road | Tazzarine > N'Kob > Agdz > Ouarzazate > Tizi n'Tichka > Marrakech | 359 | 359 | 359 | agrees with the route |
+| the-valley-of-roses-on-foot | 2 | road | Marrakech > Tizi n'Tichka > Ouarzazate > Skoura > Kelaat M'Gouna > Aït Youl | 314 | 314 | 314 | agrees with the route |
+| the-valley-of-roses-on-foot | 3 | foot | Aït Youl > Ighrem Akdim |  |  | about 5 h 30 |  |
+| the-valley-of-roses-on-foot | 4 | foot | Ighrem Akdim > Alemdoun |  |  | about 5 h |  |
+| the-valley-of-roses-on-foot | 5 | foot | Alemdoun > Amejgag > Agouti gorge |  |  | about 5 h |  |
+| the-valley-of-roses-on-foot | 6 | foot | Agouti gorge > Boutaghrar |  |  | about 4 h |  |
+| the-valley-of-roses-on-foot | 7 | road | Boutaghrar > Kelaat M'Gouna > Ouarzazate > Tizi n'Tichka > Marrakech | 311 | 311 | 311 | agrees with the route |
+| todra-and-the-dunes-in-three-days | 1 | road | Marrakech > Tizi n'Tichka > Aït Ben Haddou > Ouarzazate > Skoura > Kelaat M'Gouna > Boumalne Dadès > Tinghir | 362 | 374 | 362 | agrees with the route |
+| todra-and-the-dunes-in-three-days | 2 | road | Tinghir > Tinejdad > Erfoud > Rissani > Merzouga | 200 | 205 | 200 | agrees with the route |
+| todra-and-the-dunes-in-three-days | 2 | camel | Merzouga > Camp in the dunes |  |  |  |  |
+| todra-and-the-dunes-in-three-days | 3 | road | Merzouga > Rissani > Alnif > Tinghir > Ouarzazate > Tizi n'Tichka > Marrakech | 555 | 564 | 555 | agrees with the route |
+| twenty-days-the-whole-of-morocco | 2 | road | Casablanca > Rabat | 90 | 89 | 90 | agrees with the route |
+| twenty-days-the-whole-of-morocco | 3 | road | Rabat > Chefchaouen | 250 | 245 | 250 | agrees with the route |
+| twenty-days-the-whole-of-morocco | 5 | road | Chefchaouen > Fes | 200 | 196 | 200 | agrees with the route |
+| twenty-days-the-whole-of-morocco | 7 | road | Fes > Volubilis > Meknes > Fes | 191 | 191 | 191 | agrees with the route |
+| twenty-days-the-whole-of-morocco | 8 | road | Fes > Ifrane > Azrou > Midelt | 204 | 204 | 204 | agrees with the route |
+| twenty-days-the-whole-of-morocco | 9 | road | Midelt > Errachidia > Erfoud > Rissani > Merzouga | 270 | 274 | 270 | agrees with the route |
+| twenty-days-the-whole-of-morocco | 10 | road | Merzouga > Rissani > Erfoud > Tinejdad > Tinghir | 200 | 205 | 200 | agrees with the route |
+| twenty-days-the-whole-of-morocco | 12 | road | Tinghir > Alnif > Tazzarine > Zagora | 240 | 227 | 240 | agrees with the route |
+| twenty-days-the-whole-of-morocco | 13 | road | Zagora > Tamegroute > Tagounite > M'Hamid | 90 | 97 | 90 | agrees with the route |
+| twenty-days-the-whole-of-morocco | 14 | road | M'Hamid > Zagora > Agdz > Ouarzazate > Aït Ben Haddou | 270 | 284 | 270 | agrees with the route |
+| twenty-days-the-whole-of-morocco | 15 | road | Aït Ben Haddou > Telouet > Tizi n'Tichka > Marrakech | 190 | 172 | 190 | agrees with the route |
+| twenty-days-the-whole-of-morocco | 17 | road | Marrakech > Essaouira | 190 | 185 | 190 | agrees with the route |
+| twenty-days-the-whole-of-morocco | 19 | road | Essaouira > Safi > El Jadida > Casablanca | 380 | 369 | 380 | agrees with the route |
+| two-nights-in-erg-chebbi | 1 | road | Marrakech > Tizi n'Tichka > Ouarzazate > Skoura > Kelaat M'Gouna > Tinghir | 363 | 359 | 363 | agrees with the route |
+| two-nights-in-erg-chebbi | 2 | road | Tinghir > Tinejdad > Erfoud > Rissani > Merzouga | 196 | 205 | 196 | agrees with the route |
+| two-nights-in-erg-chebbi | 2 | camel | Merzouga > Camp in the dunes |  |  |  |  |
+| two-nights-in-erg-chebbi | 4 | camel | Camp in the dunes > Merzouga |  |  |  |  |
+| two-nights-in-erg-chebbi | 4 | road | Merzouga > Rissani > Alnif > Tinghir > Ouarzazate > Tizi n'Tichka > Marrakech | 564 | 564 | 564 | agrees with the route |
+| walking-the-draa-dunes | 2 | road | Marrakech > Tizi n'Tichka > Ouarzazate > Agdz > Zagora > Tagounite > M'Hamid | 448 | 446 | 448 | agrees with the route |
+| walking-the-draa-dunes | 2 | foot | Ouled Driss > Ras Nkhal |  |  | about 2 h |  |
+| walking-the-draa-dunes | 3 | foot | Ras Nkhal > Aït Ounir dunes |  |  | about 6 h |  |
+| walking-the-draa-dunes | 4 | foot | Aït Ounir dunes > Erg Zaher |  |  | about 5 h 30 |  |
+| walking-the-draa-dunes | 5 | foot | Erg Zaher > Erg Smar |  |  | about 5 h |  |
+| walking-the-draa-dunes | 6 | foot | Erg Smar > Erg Bouguern |  |  | about 5 h 30 |  |
+| walking-the-draa-dunes | 7 | track | Erg Bouguern > Zagora |  |  |  |  |
+| walking-the-draa-dunes | 7 | road | Zagora > Ouarzazate > Tizi n'Tichka > Marrakech | 351 | 349 | 351 | agrees with the route |
 | imlil | 1 | road | Marrakech > Asni > Imlil |  | 68 | 68 | routed |
 | ourika | 1 | road | Marrakech > Setti Fatma |  | 65 | 65 | routed |
 | agafay | 1 | road | Marrakech > Agafay |  | 41 | 41 | routed |
@@ -141,3 +291,4 @@ Walks are counted in hours, never in road distance.
 | essaouira | 1 | road | Marrakech > Essaouira |  | 185 | 185 | routed |
 | ait-ben-haddou | 1 | road | Marrakech > Tizi n'Tichka > Aït Ben Haddou |  | 170 | 170 | routed |
 | ouzoud | 1 | road | Marrakech > Ouzoud Falls |  | 158 | 158 | routed |
+| quad-palmeraie | 1 | road | Marrakech > The Palmeraie |  | 6 | 6 | routed |

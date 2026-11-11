@@ -80,6 +80,9 @@ const RAW: { src: string; place: string; alt: string; caption: string }[] = [
   { src: "/photos/img-7362.jpg", place: "erg-chebbi", alt: "Tables laid for dinner in a desert camp's dining tent", caption: "Dinner at the camp" },
   { src: "/photos/dji-0579.jpg", place: "erg-chebbi", alt: "Wind-shaped ripples on dunes, seen from directly above", caption: "Dune ripples from above" },
   { src: "/photos/img-2550.jpg", place: "erg-chebbi", alt: "Two travellers riding camels led across the sand by a guide", caption: "Riding into the dunes" },
+  { src: "/photos/img-13.jpg", place: "erg-chebbi", alt: "A rider in a helmet on a quad bike cresting a sand dune", caption: "By quad in the dunes" },
+  // Quads: where they were photographed is not recorded, so the caption names no place.
+  { src: "/photos/quads.jpg", place: "quad", alt: "A row of red quad bikes parked on stony ground, hills behind", caption: "Quads lined up before a ride" },
   { src: "/photos/sand-dunes.jpg", place: "erg-chebbi", alt: "High orange dunes against a clear sky", caption: "The dunes" },
   { src: "/photos/w-fatima-ali-baba-139.jpg", place: "erg-chebbi", alt: "Gnaoua musicians in white robes playing iron castanets", caption: "Gnaoua musicians" },
   { src: "/photos/w-fatima-ali-baba-143.jpg", place: "erg-chebbi", alt: "A nomad tent on the flat stony desert", caption: "A nomad tent on the hammada" },

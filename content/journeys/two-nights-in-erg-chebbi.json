@@ -1,0 +1,117 @@
+{
+  "slug": "two-nights-in-erg-chebbi",
+  "sourceRef": "MERZOUGAEN04JOURS",
+  "name": "Two Nights in Erg Chebbi",
+  "kind": "private",
+  "city": "marrakech",
+  "start": "Marrakech",
+  "end": "Marrakech",
+  "days": 4,
+  "nights": 3,
+  "price": { "amount": 685, "currency": "USD", "basis": "per person" },
+  "tagline": "Over the High Atlas to the Sahara, then two nights in a camp among the dunes and a whole day in between to live there.",
+  "intro": [
+    "Most short desert journeys give the dunes one night: you arrive at sunset and leave after sunrise. This one gives them two, and the whole day between, so the desert stops being a view and becomes a place.",
+    "You cross the High Atlas by the Tizi n'Tichka pass, visit the Glaoui kasbah of Taourirt in Ouarzazate, and follow the valley of the kasbahs to Tinghir for the first night. The next day you ride a camel into Erg Chebbi at sunset to a tented camp. The third day is the desert's own: up for the sunrise if you like, then out with local nomads and by 4×4 around the dunes. On the last morning you ride back at dawn, visit Rissani, the cradle of Morocco's ruling dynasty, and drive home over the mountains to Marrakech.",
+    "Two of the four days are long on the road. The other two are slow, and that is the point of this journey."
+  ],
+  "highlights": [
+    "Two nights in a tented camp among the dunes of Erg Chebbi, with a full day in the desert between them",
+    "Sunset by camel on the way in, sunrise by camel on the way out",
+    "A 4×4 outing around the dunes and time with the nomad families who live there",
+    "The Taourirt kasbah in Ouarzazate, once a seat of the Glaoui, lords of the south until 1956",
+    "The ksar El Khorbat at Tinejdad and the old water channels of the oasis",
+    "Rissani, the market town where the Alaouite dynasty that rules Morocco today began"
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Over the Atlas to Tinghir",
+      "route": "Marrakech to Tinghir",
+      "text": "You leave Marrakech in the morning and climb into the High Atlas on one of the finest roads in the country, through Berber villages and terraced valleys to the Tizi n'Tichka pass at 2,260 m (7,415 ft). Down the far side lies Ouarzazate, where you visit the Taourirt kasbah: a warren of earthen courtyards, towers and painted rooms that was one of the residences of the Glaoui, the family who ruled the whole south-east of Marrakech until Morocco's independence in 1956. In the afternoon you follow the valley of the kasbahs east, past the palm oasis of Skoura and its old earthen strongholds, through Kelaat M'Gouna and the Valley of Roses, and past the mouth of the Dadès Gorge to Tinghir. Dinner is at your hotel.",
+      "overnight": "Tinghir",
+      "stop": "tinghir",
+      "meals": ["Dinner"],
+      "lodging": "Hotel",
+      "legs": [{ "mode": "road", "via": ["marrakech", "tichka", "ouarzazate", "skoura", "kelaat-mgouna", "tinghir"], "km": 363, "time": "6 h" }],
+      "photo": "/photos/skoura-and-valley-of-roses.jpg"
+    },
+    {
+      "day": 2,
+      "title": "The desert by camel",
+      "route": "Tinghir to Erg Chebbi",
+      "text": "A nomad saying has it that the desert cannot be described, only lived; tonight you live it. On the way east you stop at Tinejdad to visit the ksar El Khorbat, a fortified village of earth with a small museum of oasis life, and your driver-guide shows you the khettaras, the underground channels that bring water to the gardens. Lunch is in Rissani, where the local speciality is medfouna, a bread baked around a filling of meat and spices. In the late afternoon you reach Merzouga, at the foot of Erg Chebbi, and set out by camel into the dunes, which rise more than 100 m (330 ft), as the sun goes down. The camp is waiting with dinner.",
+      "overnight": "Erg Chebbi, in a tented camp",
+      "stop": "chebbi-camp",
+      "meals": ["Breakfast", "Dinner"],
+      "lodging": "A luxury tented camp in the dunes",
+      "legs": [
+        { "mode": "road", "via": ["tinghir", "tinejdad", "erfoud", "rissani", "merzouga"], "km": 196, "time": "3 h" },
+        { "mode": "camel", "via": ["merzouga", "chebbi-camp"] }
+      ],
+      "photo": "/photos/b-31.jpg"
+    },
+    {
+      "day": 3,
+      "title": "A day in the desert",
+      "route": "Erg Chebbi",
+      "text": "If you want to see the sunrise, your camel guide wakes you before dawn and walks you up the nearest dune. After a long breakfast at the camp you spend the day in the desert with local nomads: by 4×4 around the edges of the erg and across the black stony plain of the hammada, with time to meet some of the nomad families who live around the dunes. Come back to the camp in the heat of the afternoon, rest in the shade, and walk out again for the sunset. Dinner and a second night among the dunes.",
+      "overnight": "Erg Chebbi, in a tented camp",
+      "stop": "chebbi-camp",
+      "meals": ["Breakfast", "Dinner"],
+      "lodging": "A luxury tented camp in the dunes",
+      "legs": [],
+      "photo": "/photos/dji-0579.jpg"
+    },
+    {
+      "day": 4,
+      "title": "Dawn ride, and home",
+      "route": "Erg Chebbi to Marrakech",
+      "text": "You ride back out of the dunes on your camels at sunrise, the last hour of sand. In Rissani you stop to see the market town where the Alaouite dynasty, the family of the present king, came from in the 17th century. Then the long road west: through Alnif, Tinghir and the Dadès, past the Valley of Roses to Ouarzazate, and over the High Atlas again, to reach Marrakech at about seven in the evening.",
+      "stop": "marrakech",
+      "meals": ["Breakfast"],
+      "legs": [
+        { "mode": "camel", "via": ["chebbi-camp", "merzouga"] },
+        { "mode": "road", "via": ["merzouga", "rissani", "alnif", "tinghir", "ouarzazate", "tichka", "marrakech"], "km": 564, "time": "8 h 45" }
+      ],
+      "photo": "/photos/rissani-41.jpg"
+    }
+  ],
+  "included": [
+    "A private driver-guide and air-conditioned vehicle, fuel included, for the four days",
+    "Transfers from and to Marrakech airport",
+    "Three nights' accommodation: a hotel in Tinghir and two nights in a luxury tented camp in the dunes",
+    "Meals as listed: dinner on day 1; breakfast and dinner on days 2 and 3; breakfast on day 4",
+    "Camel rides into the dunes and back",
+    "A 4×4 outing around Erg Chebbi on day 3",
+    "Entrance fees for the sites in the itinerary",
+    "A 1.5-litre bottle of water per person for every day on the road"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "Lunches, and drinks other than water",
+    "Tips for your driver-guide and the camel guides",
+    "Personal expenses"
+  ],
+  "notes": [
+    "Days 1 and 4 are long on the road: about six hours to Tinghir and close to nine back to Marrakech, before stops.",
+    "Nights in the desert are cold from November to March. Bring a warm layer for the evenings and the sunrise."
+  ],
+  "practical": [
+    { "label": "Pace", "value": "Two long road days around two slow days in the desert; about 1,125 km (700 mi) by road in all." },
+    { "label": "Travel", "value": "By road in a private air-conditioned vehicle; by camel into the dunes and back; by 4×4 on day 3." },
+    { "label": "Altitude", "value": "The Tizi n'Tichka pass is at 2,260 m (7,415 ft); Merzouga lies at about 700 m (2,300 ft)." },
+    { "label": "Accommodation", "value": "A hotel in Tinghir, then two nights in a luxury tented camp with beds and washrooms." },
+    { "label": "Guides", "value": "Your driver-guide speaks English." },
+    { "label": "Best months", "value": "October to April. Summer days in the desert pass 40 °C (104 °F)." },
+    { "label": "How it differs", "value": "Our four- and five-day journeys from Marrakech give the dunes one night; this one gives them two, and a whole day." }
+  ],
+  "faq": [
+    { "q": "What do we do on the day in the desert?", "a": "As much or as little as you like: the sunrise, a 4×4 outing around the dunes and to the nomad families, then rest at the camp through the heat and walk out again for the sunset." },
+    { "q": "What is the camp like?", "a": "A luxury tented camp among the dunes: tents with proper beds, a dining tent and washrooms. The camp is named in writing with your plan." },
+    { "q": "How cold is the desert at night?", "a": "From November to March the nights can fall close to freezing, even after a warm day. The camp has blankets; bring a warm layer." }
+  ],
+  "regions": ["sahara", "atlas"],
+  "photos": { "hero": "/photos/dji-0950.jpg" }
+}

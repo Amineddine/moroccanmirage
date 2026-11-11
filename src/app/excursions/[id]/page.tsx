@@ -65,7 +65,7 @@ export default async function ExcursionPage({ params }: { params: Promise<{ id: 
             { k: "How long", v: ex.duration },
             { k: "Pick-up", v: "Your hotel or riad" },
             { k: "Vehicle", v: "Private, air-conditioned" },
-            { k: "Price", v: "Priced for your group" },
+            { k: "Price", v: ex.price ? `From $${ex.price.toLocaleString("en-US")} per person` : "Priced for your group" },
           ]}
         />
         <div className="row">

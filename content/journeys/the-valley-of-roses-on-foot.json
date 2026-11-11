@@ -1,0 +1,151 @@
+{
+  "slug": "the-valley-of-roses-on-foot",
+  "sourceRef": "VALLEROS",
+  "name": "The Valley of Roses on Foot",
+  "kind": "foot",
+  "city": "marrakech",
+  "start": "Marrakech",
+  "end": "Marrakech",
+  "days": 8,
+  "nights": 7,
+  "price": { "amount": 621, "currency": "USD", "basis": "per person" },
+  "tagline": "Four days walking with mules through the valleys of the M'Goun, among fortified villages of earth and terraces hedged with roses.",
+  "intro": [
+    "Above Kelaat M'Gouna, the high valleys of the M'Goun come down from the High Atlas lined with terraced fields, walnut trees and hedges of roses. These are the roses of the Valley of Roses: the Damask rose, Rosa damascena, grown here for its oil and rose water, harvested in spring and celebrated at the Rose Festival in May.",
+    "This journey walks those valleys for four days with a mountain guide, a cook and mules to carry the camp: from Aït Youl along the Jebel Rhiguit into the green M'Goun valley and its kasbahs, over a pass with a view of the M'Goun range, through the fortified villages of the Aït Ahmed valley, down a gorge where you may wade, and into a cirque of peaks at Boutaghrar.",
+    "Three nights are in camp, one in a village guesthouse, and the first and last in a riad in Marrakech. The walking is four to five and a half hours a day, and mostly gentle."
+  ],
+  "highlights": [
+    "Four days on foot in the M'Goun valleys, above the Valley of Roses",
+    "Ighrem Akdim and its kasbahs among gardens",
+    "A pass with a wide view of the M'Goun range",
+    "The fortified villages of Amejgag and R'bat above terraces hedged with roses",
+    "The gorges of Agouti, where you sometimes wade",
+    "Boutaghrar, in a cirque below the peaks of the Jebel Tadaout and Talaouit"
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Marrakech",
+      "route": "Arrival in Marrakech",
+      "text": "You are met at Marrakech airport and taken to your riad in the medina, a courtyard house inside the ochre walls of the old city. The evening is free for the square of Jemaa el-Fnaa and its food stalls.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": [],
+      "lodging": "Riad Aquarelle or similar, in the medina",
+      "legs": []
+    },
+    {
+      "day": 2,
+      "title": "Over the Atlas to Aït Youl",
+      "route": "Marrakech to Aït Youl",
+      "text": "By minibus over the High Atlas by the Tizi n'Tichka pass, 2,260 m (7,415 ft), through forests of holm oak and past Berber villages hanging on the cliffs, then down into the semi-desert of the south. Through Ouarzazate, Skoura and Kelaat M'Gouna to Aït Youl, where the team makes the first camp just beyond the village.",
+      "overnight": "Aït Youl, in camp",
+      "stop": "ait-youl",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "Tents pitched by the team",
+      "legs": [{ "mode": "road", "via": ["marrakech", "tichka", "ouarzazate", "skoura", "kelaat-mgouna", "ait-youl"], "km": 314, "time": "about 6 h" }]
+    },
+    {
+      "day": 3,
+      "title": "Into the M'Goun valley",
+      "route": "Aït Youl to Ighrem Akdim",
+      "text": "After helping to load the mules, you set off along the foot of the Jebel Rhiguit, cross a surprisingly dry stretch and come down into the green valley of the M'Goun. Camp is at Ighrem Akdim, a village of gardens and remarkable kasbahs. The walking is split between the morning and the afternoon.",
+      "overnight": "Ighrem Akdim, in camp",
+      "stop": "ighrem-akdim",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "Tents pitched by the team",
+      "legs": [{ "mode": "foot", "via": ["ait-youl", "ighrem-akdim"], "hours": "about 5 h 30" }]
+    },
+    {
+      "day": 4,
+      "title": "The view of the M'Goun",
+      "route": "Ighrem Akdim to Alemdoun",
+      "text": "You leave the valley and climb about 200 m (650 ft) to a pass with a fine view of the M'Goun range, the second-highest massif in the Atlas. The descent brings you gradually into the landscapes of the Aït Ahmed valley, and to camp at Alemdoun.",
+      "overnight": "Alemdoun, in camp",
+      "stop": "alemdoun",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "Tents pitched by the team",
+      "altitude": { "gain": 200 },
+      "legs": [{ "mode": "foot", "via": ["ighrem-akdim", "alemdoun"], "hours": "about 5 h" }]
+    },
+    {
+      "day": 5,
+      "title": "Villages of earth and roses",
+      "route": "Alemdoun to Agouti",
+      "text": "The morning is for the Berber villages of the valley, Amejgag and R'bat among them: fortress villages of packed earth above terraced fields edged with rose bushes. After lunch you go down along the river through the gorges of Agouti. In places the way runs through the water and you take your boots off, so bring a pair of trainers or sandals you can wade in.",
+      "overnight": "Agouti, in camp",
+      "stop": "agouti",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "Tents pitched by the team",
+      "legs": [{ "mode": "foot", "via": ["alemdoun", "amejgag", "agouti"], "hours": "about 5 h" }]
+    },
+    {
+      "day": 6,
+      "title": "Down to Boutaghrar",
+      "route": "Agouti to Boutaghrar",
+      "text": "The last day on foot passes more of the old kasbahs, fortified family houses whose earthen architecture is still kept up here. Then you follow the river down to Boutaghrar, a village set in a cirque below the peaks of the Jebel Tadaout and Talaouit, for a night in a village guesthouse.",
+      "overnight": "Boutaghrar",
+      "stop": "boutaghrar",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "A village guesthouse (gîte)",
+      "altitude": { "loss": 960 },
+      "legs": [{ "mode": "foot", "via": ["agouti", "boutaghrar"], "hours": "about 4 h" }]
+    },
+    {
+      "day": 7,
+      "title": "Back to Marrakech",
+      "route": "Boutaghrar to Marrakech",
+      "text": "The minibus collects you in Boutaghrar and drives you down to Kelaat M'Gouna and back over the High Atlas, to reach Marrakech by mid-afternoon.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": ["Breakfast", "Lunch"],
+      "lodging": "Riad Aquarelle or similar, in the medina",
+      "legs": [{ "mode": "road", "via": ["boutaghrar", "kelaat-mgouna", "ouarzazate", "tichka", "marrakech"], "km": 311, "time": "about 6 h" }]
+    },
+    {
+      "day": 8,
+      "title": "Departure",
+      "route": "Marrakech airport",
+      "text": "Free time to explore Marrakech, then the transfer to the airport.",
+      "stop": "marrakech",
+      "meals": ["Breakfast"],
+      "legs": []
+    }
+  ],
+  "included": [
+    "A welcome at Marrakech airport and transfers from and to it",
+    "All road transport in the programme, with an English-speaking driver-guide",
+    "Two nights in a riad in Marrakech, four nights in camp and one in a village guesthouse",
+    "Meals as listed: full board from breakfast on day 2 to lunch on day 7, breakfast on day 8",
+    "A qualified mountain guide, an experienced cook, and the muleteers and mules who carry the camp",
+    "A 1.5-litre bottle of water per person for every day"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "Dinner on days 1 and 7, and drinks other than water",
+    "Tips for the guide, cook, muleteers and driver",
+    "Personal expenses"
+  ],
+  "notes": [
+    "The roses flower in late April and May; the Rose Festival in Kelaat M'Gouna is held in May. Outside those weeks the hedges are green.",
+    "Some camps lie at places that are not on published maps: their pins are placed by the day's walk and marked as approximate."
+  ],
+  "practical": [
+    { "label": "Walking", "value": "Four days on foot, 4 to 5½ hours a day, on village paths and mule tracks; one climb of about 200 m (650 ft) and a long descent of 960 m (3,150 ft) on day 6." },
+    { "label": "Fitness", "value": "Easy to moderate: a good day's walking, several days running." },
+    { "label": "Wading", "value": "The Agouti gorge is sometimes crossed in the water: bring trainers or walking sandals." },
+    { "label": "The team", "value": "A qualified mountain guide, a cook and muleteers; the mules carry the camp and your luggage." },
+    { "label": "Accommodation", "value": "A riad in Marrakech, tents pitched by the team, and one night in a village guesthouse." },
+    { "label": "Guides", "value": "Your guides speak English." },
+    { "label": "Best months", "value": "April and May for the roses; September and October are also fine. Winter nights in the valleys are below freezing." }
+  ],
+  "faq": [
+    { "q": "Will the roses be in flower?", "a": "Only from late April through May, when the harvest is on and the Rose Festival is held in Kelaat M'Gouna. The walk is just as good in autumn, when the hedges are green and the walnuts are being picked." },
+    { "q": "How hard is it?", "a": "Easy to moderate: four to five and a half hours a day on paths between villages, with one short climb and one long descent." },
+    { "q": "Is there a camel ride?", "a": "No. This is a mountain walk with mules, which carry the camp." }
+  ],
+  "regions": ["atlas"],
+  "photos": { "hero": "/photos/skoura-and-valley-of-roses.jpg" }
+}

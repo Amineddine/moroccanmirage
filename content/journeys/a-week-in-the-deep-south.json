@@ -1,0 +1,150 @@
+{
+  "slug": "a-week-in-the-deep-south",
+  "sourceRef": "SUDMAROC07TAGEN",
+  "name": "A Week in the Deep South",
+  "kind": "private",
+  "city": "marrakech",
+  "start": "Marrakech",
+  "end": "Marrakech",
+  "days": 7,
+  "nights": 6,
+  "price": { "amount": 1266, "currency": "USD", "basis": "per person" },
+  "tagline": "A loop through the south: the Dadès, a night in the dunes, back by the Drâa oases and the Glaoui kasbah at Telouet, with Marrakech at both ends.",
+  "intro": [
+    "A week that sees the whole of the south without hurrying it. You go out by the valley of the kasbahs and the Dadès Gorge, spend a night in a camp among the dunes of Erg Chebbi, and come back by another road altogether: the oasis towns of the Drâa side, Tazzarine, N'Kob and Agdz, where the caravans from Timbuktu once stopped, to a night at Aït Ben Haddou.",
+    "The last road day climbs the Ounila valley to the Glaoui kasbah at Telouet, one of the most remarkable buildings in the Atlas, before crossing the Tizi n'Tichka to Marrakech. Nights in a riad in the medina at both ends, and a morning with a local guide, frame the journey.",
+    "It is a loop: apart from the climb over the Tizi n'Tichka, no road is driven twice. And each night away from Marrakech is in a different kind of place: a guesthouse in the valley, a camp in the dunes, a hotel beside the ksar."
+  ],
+  "highlights": [
+    "Aït Ben Haddou, listed by UNESCO in 1987, and a night beside it",
+    "The Taourirt kasbah in Ouarzazate and the Valley of Roses at Kelaat M'Gouna",
+    "A night in the Dadès valley, below the gorge",
+    "Sunset by camel into Erg Chebbi and a night in a tented camp",
+    "The return by the oases: Alnif's fossils, Tazzarine's henna, N'Kob's forty kasbahs and the caravan town of Agdz",
+    "The Glaoui kasbah at Telouet, at 1,870 m (6,135 ft) in the High Atlas",
+    "A half-day guided walk through the medina of Marrakech"
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Marrakech",
+      "route": "Arrival in Marrakech",
+      "text": "Your driver-guide meets you at Marrakech Menara airport and takes you to your riad in the medina, a traditional courtyard house turned into a small hotel. The rest of the day is yours; if you arrive in time, walk to Jemaa el-Fnaa, the great square of the old city, as the evening food stalls are set up.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": [],
+      "lodging": "Riad Nür or similar",
+      "legs": []
+    },
+    {
+      "day": 2,
+      "title": "The valley of the kasbahs",
+      "route": "Marrakech to the Dadès valley",
+      "text": "Over the High Atlas by the Tizi n'Tichka pass, 2,260 m (7,415 ft), on one of the most beautiful roads in Morocco. On the far side you visit Aït Ben Haddou, a fortified village of packed earth climbing a hill above the Ounila river and listed by UNESCO in 1987: walk up through its narrow lanes and stone stairways between the towers and houses, to the granary at the top. It is among the best preserved in the country, and has served as a set for Lawrence of Arabia, Jesus of Nazareth, Gladiator and Game of Thrones. Lunch is in Ouarzazate, then a visit to the Taourirt kasbah, one of the residences of the Glaoui, who ruled the south until 1956. In the afternoon the road runs east through the palm oasis of Skoura, its old kasbahs standing among the trees, and Kelaat M'Gouna, the town of the Valley of Roses, into the Dadès valley.",
+      "overnight": "Dadès valley",
+      "stop": "dades-gorge",
+      "meals": ["Breakfast", "Dinner"],
+      "lodging": "A family guesthouse in the Dadès valley",
+      "legs": [{ "mode": "road", "via": ["marrakech", "tichka", "ait-ben-haddou", "ouarzazate", "skoura", "kelaat-mgouna", "dades-gorge"], "km": 335, "time": "about 6 h 45" }],
+      "photo": "/photos/aitbenhaddou.jpg"
+    },
+    {
+      "day": 3,
+      "title": "Into the dunes",
+      "route": "The Dadès valley to Erg Chebbi",
+      "text": "Down the valley to Tinghir, then east through the palm groves to Tinejdad, where you visit the ksar El Khorbat, a fortified village of earth with a small museum of oasis life, and see the khettaras, the old underground channels that carry water to the gardens. On through Erfoud and Rissani to Merzouga at the foot of Erg Chebbi, where the dunes rise more than 100 m (330 ft). A camel takes you into them at sunset, to a tented camp for dinner and the night.",
+      "overnight": "Erg Chebbi, in a tented camp",
+      "stop": "chebbi-camp",
+      "meals": ["Breakfast", "Dinner"],
+      "lodging": "A tented camp in the dunes (Bivouac Erg Znigui or similar)",
+      "legs": [
+        { "mode": "road", "via": ["dades-gorge", "tinghir", "tinejdad", "erfoud", "rissani", "merzouga"], "km": 277, "time": "about 5 h 15" },
+        { "mode": "camel", "via": ["merzouga", "chebbi-camp"] }
+      ],
+      "photo": "/photos/7r502742.jpg"
+    },
+    {
+      "day": 4,
+      "title": "The road of the oases",
+      "route": "Erg Chebbi to Aït Ben Haddou",
+      "text": "Getting up early is worth it: the sunrise over the dunes is the reason people cross the Sahara. Then a long day west on the quieter southern road. Alnif is known for the fossils in its hills and for growing cumin; Tazzarine is a broad oasis known for its henna; N'Kob is famous for its forty or so kasbahs; Agdz, a large oasis on the Drâa, was a market town and a stage for the caravans travelling between Timbuktu and Marrakech. Over the Tinififft pass you come down to Ouarzazate, past the Taourirt kasbah once held by a khalifa, a deputy of the Glaoui pasha, and on to Aït Ben Haddou for the night, in a hotel within sight of the ksar.",
+      "overnight": "Aït Ben Haddou",
+      "stop": "ait-ben-haddou",
+      "meals": ["Breakfast", "Dinner"],
+      "lodging": "Ksar Lamane or similar",
+      "legs": [{ "mode": "road", "via": ["merzouga", "rissani", "alnif", "tazzarine", "nkob", "agdz", "ouarzazate", "ait-ben-haddou"], "km": 397, "time": "about 8 h" }],
+      "photo": "/photos/kasbah.jpg"
+    },
+    {
+      "day": 5,
+      "title": "Telouet and the Tichka",
+      "route": "Aït Ben Haddou to Marrakech",
+      "text": "A mountain day. The road follows the Ounila valley north through villages of earth and green terraces to Telouet, at 1,870 m (6,135 ft), and the largest kasbah built by the Glaoui, the Berber lords of the Atlas: crumbling outside, its reception rooms are still covered in painted cedar and fine tilework. From Telouet you join the main road over the Tizi n'Tichka, and as you come down its north side the whole plain of Marrakech opens below. You are back in your riad by the afternoon.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": ["Breakfast"],
+      "lodging": "Riad Nür or similar",
+      "legs": [{ "mode": "road", "via": ["ait-ben-haddou", "telouet", "tichka", "marrakech"], "km": 190, "time": "4 h" }],
+      "photo": "/photos/img-2791.jpg"
+    },
+    {
+      "day": 6,
+      "title": "Marrakech",
+      "route": "A morning in the medina",
+      "text": "A local guide collects you from the riad at nine for a half-day walk through the old city: the Koutoubia mosque, seen from outside as only Muslims may enter, the Bahia palace with its painted ceilings and courtyards, the Ben Youssef madrasa, a 16th-century Quranic school of carved plaster and zellige, and more along the way. The afternoon is free: a museum or a garden, the souks, or simply a terrace above the square.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": ["Breakfast"],
+      "lodging": "Riad Nür or similar",
+      "legs": [],
+      "photo": "/marrakech tour 1.jpg"
+    },
+    {
+      "day": 7,
+      "title": "Departure",
+      "route": "Marrakech airport",
+      "text": "Free time until your transfer to Marrakech Menara airport, about twenty minutes from the medina. Most riads ask you to leave your room by noon; tell us your flight time and we will arrange somewhere for your bags.",
+      "stop": "marrakech",
+      "meals": [],
+      "legs": []
+    }
+  ],
+  "included": [
+    "A private driver-guide and air-conditioned vehicle, fuel included, for the journey",
+    "Transfers from and to Marrakech airport",
+    "Six nights' accommodation: three in a riad in Marrakech, a guesthouse in the Dadès valley, a tented camp in the dunes and a hotel at Aït Ben Haddou",
+    "Meals as listed: breakfast and dinner on days 2, 3 and 4; breakfast on days 5 and 6",
+    "The camel ride into the dunes",
+    "A half-day guided visit of Marrakech with an English-speaking local guide",
+    "Entrance fees for the sites in the itinerary",
+    "A 1.5-litre bottle of water per person for every day on the road"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "Lunches, dinners in Marrakech, and drinks other than water",
+    "The Jardin Majorelle, the Berber Museum and the Yves Saint Laurent Museum",
+    "Tips for your driver-guide and local guides",
+    "Personal expenses"
+  ],
+  "notes": [
+    "Day 4 is the longest on the road, about eight hours before stops, but it is broken by the oasis towns along the way.",
+    "Nights in the desert and at Telouet's altitude are cold from November to March; bring a warm layer."
+  ],
+  "practical": [
+    { "label": "Pace", "value": "Balanced: four days on the road, three settled; about 1,200 km (745 mi) in all." },
+    { "label": "Travel", "value": "By road in a private air-conditioned vehicle; by camel into the dunes." },
+    { "label": "Altitude", "value": "The Tizi n'Tichka pass at 2,260 m (7,415 ft), Telouet at 1,870 m (6,135 ft); Merzouga lies at about 700 m (2,300 ft)." },
+    { "label": "Accommodation", "value": "A riad in the Marrakech medina, a family guesthouse in the Dadès, a tented camp in the dunes and a kasbah hotel at Aït Ben Haddou." },
+    { "label": "Guides", "value": "Your driver-guide and the guide in Marrakech speak English." },
+    { "label": "Best months", "value": "March to May for the roses (they flower in May) and October to November; summer is very hot in the desert." },
+    { "label": "How it differs", "value": "Our five- and six-day journeys from Marrakech go out and back the same way; this one returns by the Drâa oases and Telouet, with a night at Aït Ben Haddou and two days in Marrakech." }
+  ],
+  "faq": [
+    { "q": "Is Telouet worth the detour?", "a": "It is the reason for the route home. The kasbah is half in ruins outside, but its painted reception rooms are among the finest interiors in Morocco, and the Ounila valley road to it is one of the most beautiful in the Atlas." },
+    { "q": "What is the camp like?", "a": "A group of tents among the dunes with beds, a dining tent and washrooms. The camp named here, or one like it, is confirmed in writing with your plan." },
+    { "q": "Can we stay longer in Marrakech?", "a": "Yes. Every journey is private, so extra nights at either end are simply added to the plan and the price." }
+  ],
+  "regions": ["sahara", "atlas", "imperial"],
+  "photos": { "hero": "/photos/kasbahhh.jpg" }
+}

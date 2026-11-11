@@ -125,8 +125,14 @@ export default function TripPage({ t }: { t: TripView }) {
                   )}
                   <p className="day__text">{x.text}</p>
                   {x.profile && <div className="profile" data-profile={x.day} />}
-                  {(x.overnight || x.meals || x.lodging) && (
+                  {(x.overnight || x.meals || x.lodging || x.altitude) && (
                     <dl className="day__facts">
+                      {x.altitude && (
+                        <>
+                          <dt>On foot</dt>
+                          <dd>{x.altitude}</dd>
+                        </>
+                      )}
                       {x.overnight && (
                         <>
                           <dt>Overnight</dt>

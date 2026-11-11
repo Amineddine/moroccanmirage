@@ -1,0 +1,153 @@
+{
+  "slug": "the-happy-valley",
+  "sourceRef": "VALLBOUG",
+  "name": "The Happy Valley: Walks in Aït Bouguemez",
+  "kind": "foot",
+  "city": "marrakech",
+  "start": "Marrakech",
+  "end": "Marrakech",
+  "days": 8,
+  "nights": 7,
+  "price": { "amount": 813, "currency": "USD", "basis": "per person" },
+  "tagline": "Five nights in one village guesthouse in the Aït Bouguemez, the 'happy valley' of the High Atlas, and a different walk out from it every day.",
+  "intro": [
+    "The Aït Bouguemez is a high, green valley in the central High Atlas, at about 1,800 m (5,900 ft), so fertile and so far from the main roads that it is known as the happy valley. Its villages of earth stand at the foot of the mountains above fields of wheat, potatoes and apple trees, and its way of life has changed less than almost anywhere in the Atlas.",
+    "Rather than moving camp, you stay five nights in the same village guesthouse and walk out from it each day on mule paths: up to the shepherds' plateau of Arous, along the valley to the water mills of Aït Imi, down into the gorges of Joro, and along the discovery trail of Aguerd n'Ouzrou, where the valley's history runs from dinosaur footprints to the Quranic school, ending at the hilltop granary of Sidi Moussa.",
+    "The walking is four to six hours a day with modest climbs, and every evening ends at the same table. It is the gentlest way into the High Atlas on foot."
+  ],
+  "highlights": [
+    "Five nights in one village guesthouse in the Aït Bouguemez, the 'happy valley'",
+    "The shepherds' plateau of Arous and its villages",
+    "The water mills of Aït Imi, and lunch with a village family",
+    "The gorges of Joro, where you walk in the water",
+    "Dinosaur footprints on the Aguerd n'Ouzrou trail",
+    "The granary of Sidi Moussa on its hilltop, with the whole valley below"
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Marrakech",
+      "route": "Arrival in Marrakech",
+      "text": "You are met at Marrakech airport and driven to your hotel. The evening is free for the medina and the square of Jemaa el-Fnaa.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": [],
+      "lodging": "Hotel",
+      "legs": []
+    },
+    {
+      "day": 2,
+      "title": "To the happy valley",
+      "route": "Marrakech to Aït Bouguemez",
+      "text": "By minibus east across the plain to Demnate and up into the central High Atlas by Azilal and the valley of the Aït Abbas, to the Aït Bouguemez at about 1,800 m (5,900 ft). You settle into the village guesthouse at Agouti that will be your home for five nights.",
+      "overnight": "Aït Bouguemez",
+      "stop": "ait-bouguemez",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "A village guesthouse (gîte) in Agouti",
+      "legs": [{ "mode": "road", "via": ["marrakech", "demnate", "azilal", "ait-bouguemez"], "km": 251, "time": "about 5 h" }]
+    },
+    {
+      "day": 3,
+      "title": "The plateau of Arous",
+      "route": "A loop from the guesthouse",
+      "text": "Out through the villages and up to the stone sheepfolds and the high plateau of Arous, where the shepherds bring their flocks in summer. You visit the villages of Arous and Aït Saïd before walking back down to the guesthouse.",
+      "overnight": "Aït Bouguemez",
+      "stop": "ait-bouguemez",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "A village guesthouse (gîte) in Agouti",
+      "altitude": { "max": 2000, "gain": 200, "loss": 200 },
+      "legs": [{ "mode": "foot", "via": ["ait-bouguemez", "arous", "ait-bouguemez"], "hours": "about 5 h", "loop": true }]
+    },
+    {
+      "day": 4,
+      "title": "The water mills of Aït Imi",
+      "route": "A loop from the guesthouse",
+      "text": "Along the right bank of the valley to the village of Timit, with fine views over the fields below. Lunch is with a family in the village of Aït Imi, where you see the old water mills and how they grind the valley's grain. Back to the guesthouse at the end of the day.",
+      "overnight": "Aït Bouguemez",
+      "stop": "ait-bouguemez",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "A village guesthouse (gîte) in Agouti",
+      "altitude": { "max": 1950, "gain": 150, "loss": 150 },
+      "legs": [{ "mode": "foot", "via": ["ait-bouguemez", "timit", "ait-imi", "ait-bouguemez"], "hours": "about 5 h", "loop": true }]
+    },
+    {
+      "day": 5,
+      "title": "The gorges of Joro",
+      "route": "A loop from the guesthouse",
+      "text": "West today, toward the plateau of Arous, to pick up a path to the gorges of Joro. You pass through the village of Aswiken before going down into the gorges, where the way runs through the water: bring shoes you can wade in.",
+      "overnight": "Aït Bouguemez",
+      "stop": "ait-bouguemez",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "A village guesthouse (gîte) in Agouti",
+      "altitude": { "max": 2200, "gain": 400, "loss": 400 },
+      "legs": [{ "mode": "foot", "via": ["ait-bouguemez", "joro-gorges", "ait-bouguemez"], "hours": "about 6 h", "loop": true }]
+    },
+    {
+      "day": 6,
+      "title": "The story of the valley",
+      "route": "The Aguerd n'Ouzrou trail and Sidi Moussa",
+      "text": "The discovery trail of Aguerd n'Ouzrou ties together everything you have seen: life in the fields, how the earthen villages are built, the Quranic school, and footprints left by dinosaurs in the rock. On the way back, if you like, you climb to the granary of Sidi Moussa, a round fortified store on a hilltop, where your guide tells the legends of the valley over the best view in it.",
+      "overnight": "Aït Bouguemez",
+      "stop": "ait-bouguemez",
+      "meals": ["Breakfast", "Lunch", "Dinner"],
+      "lodging": "A village guesthouse (gîte) in Agouti",
+      "altitude": { "max": 1900, "gain": 100, "loss": 100 },
+      "legs": [{ "mode": "foot", "via": ["ait-bouguemez", "aguerd-ouzrou", "sidi-moussa", "ait-bouguemez"], "hours": "4 to 5 h", "loop": true }]
+    },
+    {
+      "day": 7,
+      "title": "Back to Marrakech",
+      "route": "Aït Bouguemez to Marrakech",
+      "text": "By minibus down through Azilal to Marrakech. The afternoon is free for the souks and the square of Jemaa el-Fnaa.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": ["Breakfast", "Lunch"],
+      "lodging": "Hotel",
+      "legs": [{ "mode": "road", "via": ["ait-bouguemez", "azilal", "demnate", "marrakech"], "km": 251, "time": "about 5 h" }]
+    },
+    {
+      "day": 8,
+      "title": "Departure",
+      "route": "Marrakech airport",
+      "text": "A transfer to the airport, with help through to check-in. Or stay on in Marrakech: tell us and we will add the nights.",
+      "stop": "marrakech",
+      "meals": ["Breakfast"],
+      "legs": []
+    }
+  ],
+  "included": [
+    "A welcome at Marrakech airport and transfers from and to it",
+    "All road transport in the programme",
+    "Two nights in a hotel in Marrakech and five in a village guesthouse in the Aït Bouguemez",
+    "Meals as listed: full board from breakfast on day 2 to lunch on day 7, breakfast on day 8",
+    "An English-speaking walking guide and an experienced cook",
+    "A 1.5-litre bottle of water per person for every day"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "A qualified mountain guide (see the note below)",
+    "Dinner on days 1 and 7, and drinks other than water",
+    "Tips for the guide, cook and driver",
+    "Personal expenses"
+  ],
+  "notes": [
+    "The walks are led by a walking guide; a qualified mountain guide is not included. Ask us if you would like one with you.",
+    "The gorges of Joro are walked partly in the water; bring shoes you can wade in."
+  ],
+  "practical": [
+    { "label": "Walking", "value": "Four days on foot, 4 to 6 hours a day, on village paths and mule tracks, returning each evening to the same guesthouse. Climbs of 100 to 400 m (330 to 1,310 ft)." },
+    { "label": "Altitude", "value": "The valley lies at about 1,800 m (5,900 ft); the highest point is 2,200 m (7,220 ft), on the walk to Joro." },
+    { "label": "Fitness", "value": "Easy to moderate: comfortable for anyone who walks regularly." },
+    { "label": "Accommodation", "value": "A hotel in Marrakech; five nights in a village guesthouse (gîte), simple and clean, with meals cooked in the house." },
+    { "label": "Guides", "value": "Your walking guide speaks English." },
+    { "label": "Best months", "value": "April to October. Winter brings snow to the valley and freezing nights." }
+  ],
+  "faq": [
+    { "q": "Why stay in one place?", "a": "So you unpack once, walk with a day pack, and come to know one valley and its people rather than passing through. Every walk starts at the door." },
+    { "q": "Are the dinosaur footprints real?", "a": "Yes. The Aït Bouguemez has several sites of dinosaur footprints in the rock, from the Jurassic; the Aguerd n'Ouzrou trail passes one." },
+    { "q": "Is there a camel ride?", "a": "No. This is a mountain valley; the walks are on foot." }
+  ],
+  "regions": ["atlas"],
+  "photos": { "hero": "" }
+}

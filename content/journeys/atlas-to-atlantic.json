@@ -1,0 +1,409 @@
+{
+  "slug": "atlas-to-atlantic",
+  "sourceRef": "LXSATSKSBH",
+  "name": "Atlas to Atlantic",
+  "kind": "luxury",
+  "city": "marrakech",
+  "start": "Marrakech",
+  "end": "Agadir",
+  "days": 14,
+  "nights": 13,
+  "price": {
+    "amount": 4205,
+    "currency": "USD",
+    "basis": "per person"
+  },
+  "tagline": "Fourteen days from Marrakech to the Atlantic the long way round, in some of the finest houses on every stage.",
+  "intro": [
+    "Fourteen days from Marrakech to the Atlantic, the long way round: into the cedar forests of the Middle Atlas, north to Fes, back over the mountains to a night among the dunes of Erg Chebbi, west through the valleys of the kasbahs and down through the saffron country to the ocean at Taghazout. You travel with a private driver-guide and stay in some of the best houses on the route, from a hotel of linked riads in the Marrakech medina to a spa resort on the Atlantic, where the journey ends with a free day by the sea.",
+    "On the way: the gardens of the Ourika valley, the Ouzoud waterfalls and a night by the lake of Bin el Ouidane, two nights and a guided day in Fes, the Blue Spring of Meski in the Ziz, the rose-water town of Kelaat M'Gouna, a night beside Aït Ben Haddou, the carpets of Tazenakht and the saffron of Taliouine, and the walled town of Taroudant.",
+    "The longest days are the crossing of the Middle Atlas to Fes and the descent to the dunes; the last four days are short, and the last two are spent by the ocean."
+  ],
+  "highlights": [
+    "Three nights at La Sultana Marrakech or similar, beside the Saadian Tombs",
+    "The Anima garden and a saffron garden in the Ourika valley, with lunch",
+    "The Ouzoud waterfalls and a night at the lake of Bin el Ouidane",
+    "Two nights in a palace hotel in Fes, with a guided day",
+    "A night in a luxury camp in the dunes of Erg Chebbi",
+    "A night in a kasbah hotel beside Aït Ben Haddou",
+    "Tazenakht's carpets, Taliouine's saffron and the walls of Taroudant",
+    "Two nights at a spa resort on the ocean at Taghazout"
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Marrakech",
+      "route": "Arrival in Marrakech",
+      "text": "You are met at Marrakech airport and driven to La Sultana Marrakech or similar, a hotel of linked riads (courtyard houses) in the old Kasbah quarter, beside the Saadian Tombs. If you arrive with time to spare, walk to Jemaa el-Fnaa, the great open square of the old city, as the evening food stalls are set up.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": [],
+      "lodging": "La Sultana Marrakech or similar",
+      "legs": []
+    },
+    {
+      "day": 2,
+      "title": "The Red City",
+      "route": "A guided morning in Marrakech",
+      "text": "A guide collects you for the city that never quietens: the ruined El Badi palace, the Bahia palace with its painted ceilings, and the Koutoubia from outside. The afternoon is yours: the spa, the souks, or a garden.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": [
+        "Breakfast"
+      ],
+      "lodging": "La Sultana Marrakech or similar",
+      "legs": [],
+      "photo": "/marrakech tour 3.jpg"
+    },
+    {
+      "day": 3,
+      "title": "The gardens of the Ourika",
+      "route": "A day out from Marrakech",
+      "text": "At nine you leave for the Ourika valley, among olive groves and gardens at the foot of the High Atlas. You visit the Anima garden, created by the Austrian artist André Heller, then a saffron garden of about a hundred plants, where you learn how saffron is grown and walk a barefoot path of herbs before lunch on a terrace facing the mountains.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": [
+        "Breakfast",
+        "Lunch"
+      ],
+      "lodging": "La Sultana Marrakech or similar",
+      "legs": [
+        {
+          "mode": "road",
+          "via": [
+            "marrakech",
+            "ourika"
+          ],
+          "km": 42,
+          "time": "50 min",
+          "each": true
+        }
+      ],
+      "photo": "/OURIKA.avif"
+    },
+    {
+      "day": 4,
+      "title": "Ouzoud and the lake",
+      "route": "Marrakech to Bin el Ouidane",
+      "text": "Across the Haouz plain of citrus estates and olive groves, then through pleasant rolling country to the Ouzoud waterfalls, 110 m (360 ft) high, where Barbary macaques come to the path. On to the lake of Bin el Ouidane, held behind its dam in the mountains, for the night at a resort on its shore.",
+      "overnight": "Bin el Ouidane",
+      "stop": "bin-el-ouidane",
+      "meals": [
+        "Breakfast"
+      ],
+      "lodging": "Widiane Resort & Spa or similar",
+      "legs": [
+        {
+          "mode": "road",
+          "via": [
+            "marrakech",
+            "ouzoud",
+            "bin-el-ouidane"
+          ],
+          "km": 220,
+          "time": "3 h 30"
+        }
+      ],
+      "photo": "/OUZOUD.jpg"
+    },
+    {
+      "day": 5,
+      "title": "Over the Middle Atlas",
+      "route": "Bin el Ouidane to Fes",
+      "text": "From the reservoir toward Beni Mellal, with a steep descent and wide views over the fertile plain to Afourer, then north along the mountains by Khenifra and up into the cedar forests around Azrou and Ifrane, the resort town of sloping roofs, before coming down to Fes.",
+      "overnight": "Fes",
+      "stop": "fes",
+      "meals": [
+        "Breakfast"
+      ],
+      "lodging": "Palais Faraj or similar",
+      "legs": [
+        {
+          "mode": "road",
+          "via": [
+            "bin-el-ouidane",
+            "afourer",
+            "khenifra",
+            "azrou",
+            "ifrane",
+            "imouzzer-kandar",
+            "fes"
+          ],
+          "km": 350,
+          "time": "6 h 30"
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "title": "Fes",
+      "route": "A guided day in Fes",
+      "text": "A local guide meets you at nine. Fes el-Bali, the old city of the 9th century, is a tangle of lanes so narrow two people sometimes cannot pass, holding nearly all its historic sites; Fes el-Jdid has the royal palace and the Mellah; the Ville Nouvelle dates from the protectorate. With your guide you see the madrasas, the souks and the tanneries from the terraces above them.",
+      "overnight": "Fes",
+      "stop": "fes",
+      "meals": [
+        "Breakfast"
+      ],
+      "lodging": "Palais Faraj or similar",
+      "legs": [],
+      "photo": "/fes tour 6.jpg"
+    },
+    {
+      "day": 7,
+      "title": "To Midelt",
+      "route": "Fes to Midelt",
+      "text": "Back across the Middle Atlas by the Kandar pass, through slopes of pine and holm oak, past Ifrane and Azrou, and over the high plateaus to Midelt, below the Jebel Ayachi, for dinner and the night.",
+      "overnight": "Midelt",
+      "stop": "midelt",
+      "meals": [
+        "Breakfast",
+        "Dinner"
+      ],
+      "lodging": "Villa Midelt or similar",
+      "legs": [
+        {
+          "mode": "road",
+          "via": [
+            "fes",
+            "imouzzer-kandar",
+            "ifrane",
+            "azrou",
+            "midelt"
+          ],
+          "km": 204,
+          "time": "about 3 h 45"
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "title": "Down the Ziz to the dunes",
+      "route": "Midelt to Erg Chebbi",
+      "text": "South over the Tizi n'Talghemt and down to Errachidia, then to the Blue Spring of Meski, a clear pool under palms in the Ziz valley, and through Erfoud and Rissani to Merzouga. The night is in a luxury camp among the dunes of Erg Chebbi.",
+      "overnight": "Erg Chebbi, in a luxury camp",
+      "stop": "merzouga",
+      "meals": [
+        "Breakfast",
+        "Dinner"
+      ],
+      "lodging": "Serai Luxury Camp or similar",
+      "legs": [
+        {
+          "mode": "road",
+          "via": [
+            "midelt",
+            "errachidia",
+            "meski",
+            "erfoud",
+            "rissani",
+            "merzouga"
+          ],
+          "km": 270,
+          "time": "4 h 30"
+        }
+      ],
+      "photo": "/photos/desert-camp-from-above-beautiful.jpg"
+    },
+    {
+      "day": 9,
+      "title": "Rissani and Tinghir",
+      "route": "Erg Chebbi to Tinghir",
+      "text": "Up early for the sunrise over the Sahara. Then Rissani, the cradle of the Alaouite dynasty, and west through Tinejdad and the oases to Tinghir, at the mouth of the Todra Gorge.",
+      "overnight": "Tinghir",
+      "stop": "tinghir",
+      "meals": [
+        "Breakfast",
+        "Dinner"
+      ],
+      "lodging": "Hotel Tomboctou or similar",
+      "legs": [
+        {
+          "mode": "road",
+          "via": [
+            "merzouga",
+            "rissani",
+            "erfoud",
+            "tinejdad",
+            "tinghir"
+          ],
+          "km": 200,
+          "time": "3 h"
+        }
+      ],
+      "photo": "/photos/img-1888.jpg"
+    },
+    {
+      "day": 10,
+      "title": "The valley of the kasbahs",
+      "route": "Tinghir to Aït Ben Haddou",
+      "text": "Through the Dadès valley and its earthen kasbahs to Kelaat M'Gouna, known for its rose water and essential oils, past the oasis of Skoura to Ouarzazate, and on to Aït Ben Haddou for a night in a kasbah hotel facing the ksar.",
+      "overnight": "Aït Ben Haddou",
+      "stop": "ait-ben-haddou",
+      "meals": [
+        "Breakfast"
+      ],
+      "lodging": "Ksar Ighnda or similar",
+      "legs": [
+        {
+          "mode": "road",
+          "via": [
+            "tinghir",
+            "boumalne-dades",
+            "kelaat-mgouna",
+            "skoura",
+            "ouarzazate",
+            "ait-ben-haddou"
+          ],
+          "km": 200,
+          "time": "3 h"
+        }
+      ],
+      "photo": "/AIT BEN HADDOU.jpg"
+    },
+    {
+      "day": 11,
+      "title": "Carpets and saffron",
+      "route": "Aït Ben Haddou to Taroudant",
+      "text": "First Tazenakht, known throughout Morocco for its colourful hand-knotted and woven Berber carpets, where you can see them made. Then Taliouine, the saffron capital, and down the Souss valley to Taroudant.",
+      "overnight": "Taroudant",
+      "stop": "taroudant",
+      "meals": [
+        "Breakfast"
+      ],
+      "lodging": "Dar Zitoune or similar",
+      "legs": [
+        {
+          "mode": "road",
+          "via": [
+            "ait-ben-haddou",
+            "ouarzazate",
+            "tazenakht",
+            "taliouine",
+            "taroudant"
+          ],
+          "km": 260,
+          "time": "4 h"
+        }
+      ]
+    },
+    {
+      "day": 12,
+      "title": "To the ocean",
+      "route": "Taroudant to Taghazout",
+      "text": "A morning walk in the lanes of Taroudant's medina and its central Assarag square, the heart of the town, where people meet over tea and watch the day go by. Then west through Agadir to Taghazout on the ocean.",
+      "overnight": "Taghazout",
+      "stop": "taghazout",
+      "meals": [
+        "Breakfast"
+      ],
+      "lodging": "Hyatt Regency Taghazout or similar",
+      "legs": [
+        {
+          "mode": "road",
+          "via": [
+            "taroudant",
+            "agadir",
+            "taghazout"
+          ],
+          "km": 100,
+          "time": "2 h"
+        }
+      ]
+    },
+    {
+      "day": 13,
+      "title": "By the sea",
+      "route": "A free day at Taghazout",
+      "text": "A whole day by the Atlantic: the spa, the beach, the surf village of Taghazout, or nothing at all.",
+      "overnight": "Taghazout",
+      "stop": "taghazout",
+      "meals": [
+        "Breakfast"
+      ],
+      "lodging": "Hyatt Regency Taghazout or similar",
+      "legs": []
+    },
+    {
+      "day": 14,
+      "title": "Departure",
+      "route": "Taghazout to Agadir airport",
+      "text": "Free time until your transfer to Agadir Al Massira airport.",
+      "stop": "agadir-airport",
+      "meals": [
+        "Breakfast"
+      ],
+      "legs": [
+        {
+          "mode": "road",
+          "via": [
+            "taghazout",
+            "agadir",
+            "agadir-airport"
+          ],
+          "km": 57,
+          "time": "about 1 h 15"
+        }
+      ]
+    }
+  ],
+  "included": [
+    "A private driver-guide and vehicle, fuel included, from Marrakech to Agadir airport",
+    "Thirteen nights in some of the finest houses on the route, or ones like them, and a luxury camp at Erg Chebbi",
+    "Meals as listed: breakfast daily; lunch on day 3; dinner on days 7, 8 and 9",
+    "Guided visits in Marrakech and Fes with English-speaking local guides, and the Ourika garden day",
+    "A 1.5-litre bottle of water per person for every day"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "Meals not listed, and drinks other than water",
+    "Spa treatments, a cooking class, the Jardin Majorelle and the Marrakech museums",
+    "Tips for your driver-guide and local guides",
+    "Personal expenses"
+  ],
+  "practical": [
+    {
+      "label": "Pace",
+      "value": "Balanced: two long days (5 and 8), several short ones, and free time in Marrakech, Fes and Taghazout; about 1,935 km (1,200 mi) in all."
+    },
+    {
+      "label": "Accommodation",
+      "value": "Nine named houses, each 'or similar': La Sultana Marrakech, Widiane Resort & Spa, Palais Faraj, Villa Midelt, Serai Luxury Camp, Hotel Tomboctou, Ksar Ighnda, Dar Zitoune and the Hyatt Regency Taghazout."
+    },
+    {
+      "label": "Altitude",
+      "value": "Ifrane and the cedar forests at 1,650 to 2,000 m (5,400 to 6,550 ft); the Tizi n'Talghemt at about 1,900 m (6,250 ft)."
+    },
+    {
+      "label": "Guides",
+      "value": "An English-speaking driver-guide throughout, and local guides in Marrakech and Fes."
+    },
+    {
+      "label": "Best months",
+      "value": "March to May and October to November."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can we stay at the hotels named?",
+      "a": "We ask them first; if one is full on your dates, we propose a house of the same standard and tell you before you book."
+    },
+    {
+      "q": "Why end in Agadir?",
+      "a": "So the journey ends by the ocean rather than back in a city, and you fly home from Agadir, which has direct flights to Europe."
+    },
+    {
+      "q": "Can we add more desert?",
+      "a": "Yes: a second night at Erg Chebbi, with a day in the dunes, fits after day 8."
+    }
+  ],
+  "regions": [
+    "imperial",
+    "atlas",
+    "sahara",
+    "atlantic"
+  ],
+  "photos": {
+    "hero": "/photos/pool-nearby-ait-ben-haddou.jpg"
+  }
+}

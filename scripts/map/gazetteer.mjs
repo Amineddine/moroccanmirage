@@ -105,4 +105,50 @@ export const GAZ = {
   imlil: { name: 'Imlil', ll: [31.137, -7.92], q: 'Imlil, Al Haouz, Morocco' },
   'setti-fatma': { name: 'Setti Fatma', ll: [31.225, -7.677], q: 'Setti Fatma, Morocco' },
   palmeraie: { name: 'The Palmeraie', ll: [31.672, -7.958], q: 'Palmeraie, Marrakech, Morocco' },
+  // The tented camps sit among the dunes east of Merzouga; no single camp is named, so this is the dunes, not a camp.
+  'agadir-airport': { name: 'Agadir Al Massira airport', ll: [30.325, -9.4131], q: 'Agadir Al Massira Airport, Morocco' },
+  'chebbi-camp': { name: 'Camp in the dunes', ll: [31.118, -3.968], q: 'Erg Chebbi, Merzouga, Morocco' },
+  // The Drâa trek (TREKDRA). Ouled Driss, Erg Zahar, Erg Smar and Erg Sedrar are from Nominatim (2026-11-11).
+  // Ras Nkhal, the Aït Ounir erg and Erg Bouguern are not in OpenStreetMap: placed by the day's walk
+  // (hours and direction in the itinerary) and marked approx, which the map shows on the pin.
+  'ouled-driss': { name: 'Ouled Driss', ll: [29.8304, -5.6547], q: "Ouled Driss, M'Hamid, Morocco" },
+  'ras-nkhal': { name: 'Ras Nkhal', ll: [29.8, -5.77], q: 'Ras Nkhal, Morocco', approx: true },
+  'ait-ounir-erg': { name: 'Aït Ounir dunes', ll: [29.75, -5.93], q: 'Ait Ounir erg, Morocco', approx: true },
+  'erg-zaher': { name: 'Erg Zaher', ll: [29.7047, -6.0651], q: "Erg Zahar, M'Hamid, Morocco" },
+  'erg-smar': { name: 'Erg Smar', ll: [29.734, -6.098], q: "Erg Smar, M'Hamid, Morocco" },
+  'erg-bouguern': { name: 'Erg Bouguern', ll: [29.86, -6.12], q: 'Erg Bouguern, Morocco', approx: true },
+  // The Tazzarine walk (LESPORTESDUDSERTTAZARINE). Foum Tizza from Nominatim; the rest are not in OSM and are
+  // placed round Tazzarine by the walking hours (about 12 to 15 km a day), marked approx.
+  tamsahlte: { name: 'Tamsahlte', ll: [30.75, -5.52], q: 'Tamsahlte, Tazzarine, Morocco', approx: true },
+  'abdi-imelchane': { name: 'Abdi Imelchane', ll: [30.73, -5.49], q: 'Abdi Imelchane, Morocco', approx: true },
+  'ait-ouazik': { name: 'Aït Ouazik', ll: [30.68, -5.44], q: 'Ait Ouazik rock art, Morocco', approx: true },
+  amrad: { name: 'Amrad', ll: [30.67, -5.38], q: 'Amrad, Tazzarine, Morocco', approx: true },
+  'foum-tizza': { name: 'Foum Tizza dunes', ll: [30.7177, -5.3493], q: 'Foum Tizza, Tazzarine, Morocco' },
+  'sedrar-dunes': { name: 'Sedrar dunes', ll: [30.76, -5.31], q: 'Sedrar dunes, Tazzarine, Morocco', approx: true },
+  // The Saghro traverse (TRAVERSAGHRO). Tifdassine, Bab n'Ali, Jbel Kouaouch and Tagdilt from Nominatim;
+  // Tikdit, Assaka, Igli and Almou n'Ouarg placed between them by the walking hours, marked approx.
+  tikdit: { name: 'Tikdit', ll: [31.33, -5.99], q: 'Tikdit, Saghro, Morocco', approx: true },
+  assaka: { name: "Assaka n'Aït Ouzzine", ll: [31.16, -5.99], q: 'Assaka Ait Ouzzine, Morocco', approx: true },
+  tifdassine: { name: 'Tifdassine', ll: [31.0491, -5.9814], q: 'Tifdassine, Morocco' },
+  'bab-n-ali': { name: "Bab n'Ali", ll: [31.0493, -5.8165], q: "Bab n'Ali, N'Kob, Morocco" },
+  igli: { name: 'Igli', ll: [31.07, -5.85], q: 'Igli, Saghro, Morocco', approx: true },
+  kouaouch: { name: 'Jbel Kouaouch', ll: [31.1477, -5.8367], q: 'Jbel Kouaouch, Morocco' },
+  'almou-n-ouarg': { name: "Almou n'Ouarg", ll: [31.18, -5.82], q: "Almou n'Ouarg, Morocco", approx: true },
+  tagdilt: { name: 'Tagdilt', ll: [31.2561, -5.8579], q: 'Tagdilt, Ait Youl, Morocco' },
+  // The Valley of Roses walk (VALLEROS). Alemdoun and Amejgag from Nominatim; Ighrem Akdim and the Agouti
+  // gorge placed between Aït Youl, Alemdoun and Boutaghrar by the walking hours, marked approx.
+  'ighrem-akdim': { name: 'Ighrem Akdim', ll: [31.4, -6.1], q: 'Ighrem Akdim, Mgoun, Morocco', approx: true },
+  alemdoun: { name: 'Alemdoun', ll: [31.4381, -6.1963], q: 'Alemdoun, Morocco' },
+  amejgag: { name: 'Amejgag', ll: [31.4527, -6.2088], q: 'Amejgag, Morocco' },
+  agouti: { name: 'Agouti gorge', ll: [31.41, -6.165], q: 'Agouti gorge, Mgoun, Morocco', approx: true },
+  // Aït Bouguemez walks (VALLBOUG), from Nominatim; the Joro gorges are not in OSM (approx, west toward Arous).
+  arous: { name: 'Arous', ll: [31.6132, -6.4912], q: 'Arous, Ait Bouguemez, Morocco' },
+  timit: { name: 'Timit', ll: [31.6592, -6.4376], q: 'Timit, Tabant, Morocco' },
+  'ait-imi': { name: 'Aït Imi', ll: [31.6528, -6.4059], q: 'Ait Imi, Tabant, Morocco' },
+  'aguerd-ouzrou': { name: "Aguerd n'Ouzrou", ll: [31.6538, -6.4386], q: 'Aguerd Ouzrou, Tabant, Morocco' },
+  'sidi-moussa': { name: 'Sidi Moussa granary', ll: [31.6586, -6.4332], q: 'Sidi Moussa, Ait Bouguemez, Morocco' },
+  'joro-gorges': { name: 'Joro gorges', ll: [31.6, -6.53], q: 'Joro gorges, Ait Bouguemez, Morocco', approx: true },
+  // Essaouira walks (RANDOTHALA): Sidi M'Barek and Ida Ougourd placed from the itinerary's own distances, marked approx.
+  'sidi-mbarek': { name: "Sidi M'Barek", ll: [31.3, -9.8], q: "Sidi Mbarek, Essaouira, Morocco", approx: true },
+  'ida-ougourd': { name: 'Ida Ougourd', ll: [31.4, -9.55], q: 'Ida Ougourd, Essaouira, Morocco', approx: true },
 };

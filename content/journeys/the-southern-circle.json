@@ -1,0 +1,71 @@
+{
+  "slug": "the-southern-circle",
+  "sourceRef": "FNTSUDMRC",
+  "name": "The Southern Circle",
+  "kind": "private",
+  "city": "marrakech",
+  "start": "Marrakech",
+  "end": "Marrakech",
+  "days": 10,
+  "nights": 9,
+  "price": { "amount": 1407, "currency": "USD", "basis": "per person" },
+  "tagline": "A full circle of the south: Telouet and Aït Ben Haddou, the valleys of the M'Goun and the Dadès, two nights at the Todra, the dunes, the Drâa, Taroudant and the Atlantic at Essaouira.",
+  "intro": [
+    "This is the south of Morocco drawn as one great circle from Marrakech, so that no road is driven twice. Over the High Atlas by the Glaoui kasbah at Telouet and Aït Ben Haddou; along the road of the kasbahs, with a mountain track from the M'Goun valley to the Dadès; two nights at Tinghir for the Todra Gorge; a night among the dunes of Erg Chebbi.",
+    "Then the circle turns west: through the fossil country of Alnif to N'Kob and its forty kasbahs, up the Drâa to Agdz, across the saffron uplands of Taliouine to walled Taroudant, and down to the ocean for a night in Essaouira before Marrakech.",
+    "Ten days, with your own driver-guide, dinner every evening on the road, and a guided afternoon in Marrakech at the end."
+  ],
+  "highlights": [
+    "Telouet and Aït Ben Haddou on the way over the High Atlas",
+    "The Amridil kasbah in Skoura, now a museum",
+    "A mountain track from the M'Goun valley to the Dadès gorge",
+    "Two nights at Tinghir and a day for the Todra Gorge",
+    "A night in a luxury tented camp at Erg Chebbi",
+    "N'Kob's kasbahs, the Drâa at Agdz, saffron at Taliouine and the walls of Taroudant",
+    "A night in Essaouira and a guided afternoon in Marrakech"
+  ],
+  "itinerary": [
+    { "day": 1, "title": "Marrakech", "route": "Arrival in Marrakech", "text": "Your guide meets you at the airport and takes you to your riad or hotel. If there is time, walk to the square of Jemaa el-Fnaa for its evening food stalls.", "overnight": "Marrakech", "stop": "marrakech", "meals": [], "lodging": "A riad or hotel of character", "legs": [] },
+    { "day": 2, "title": "Telouet and Aït Ben Haddou", "route": "Marrakech to Ouarzazate", "text": "Across the High Atlas and its Berber villages by the Tizi n'Tichka, 2,260 m (7,415 ft), the main road between Marrakech and the desert, with long views over the valleys. You turn off to Telouet and the kasbah of the Glaoui, then follow the Ounila valley down to Aït Ben Haddou, the fortified village listed by UNESCO, before Ouarzazate.", "overnight": "Ouarzazate", "stop": "ouarzazate", "meals": ["Breakfast", "Dinner"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["marrakech", "tichka", "telouet", "ait-ben-haddou", "ouarzazate"], "km": 200, "time": "4 h" }], "photo": "/photos/aitbenhaddou.jpg" },
+    { "day": 3, "title": "The M'Goun and the Dadès", "route": "Ouarzazate to Tinghir", "text": "Along the road of the thousand kasbahs to Skoura, where countless old kasbahs rise among the palms, and the kasbah of Amridil, now a museum of how they were lived in. Then Kelaat M'Gouna and the Valley of Roses, and up the M'Goun valley to Boutaghrar, where a mountain track crosses over to the Dadès gorge: the most spectacular stretch of the day, with the road coiling below you. Down through Boumalne to Tinghir.", "overnight": "Tinghir", "stop": "tinghir", "meals": ["Breakfast", "Dinner"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["ouarzazate", "skoura", "kelaat-mgouna", "boutaghrar", "dades-gorge", "boumalne-dades", "tinghir"], "km": 240, "time": "4 h 30" }], "photo": "/photos/gargantas-del-todra-y-valle-dades.jpg" },
+    { "day": 4, "title": "The Todra Gorge", "route": "A day at Tinghir", "text": "Tinghir lies between the High Atlas and the Jebel Saghro and has kept its character, its palm groves stretching for kilometres. Visit the Todra Gorge, famous for its walls up to 300 m (980 ft) high, and walk back through the gardens and earthen villages of the valley.", "overnight": "Tinghir", "stop": "tinghir", "meals": ["Breakfast", "Dinner"], "lodging": "A riad or hotel of character", "legs": [], "photo": "/photos/img-1888.jpg" },
+    { "day": 5, "title": "To the dunes", "route": "Tinghir to Erg Chebbi", "text": "On the way to Erfoud and Rissani you visit the ksar El Khorbat at Tinejdad and its museum of the oases, and see the khettaras, the underground channels that water the gardens. At Merzouga the dunes of Erg Chebbi begin; the night is in a luxury tented camp among them.", "overnight": "Erg Chebbi, in a tented camp", "stop": "merzouga", "meals": ["Breakfast", "Dinner"], "lodging": "Bivouac Azawad or similar", "legs": [{ "mode": "road", "via": ["tinghir", "tinejdad", "erfoud", "rissani", "merzouga"], "km": 200, "time": "3 h 15" }], "photo": "/photos/dji-0950.jpg" },
+    { "day": 6, "title": "Rissani and N'Kob", "route": "Erg Chebbi to N'Kob", "text": "Getting up early is worth it for the sunrise over the Sahara. You leave Erg Chebbi for Rissani, the cradle of the Alaouite dynasty, with the mausoleum of Moulay Ali Cherif, its founder, then go west through Alnif, known for its fossils, and Tazzarine, to N'Kob, a large oasis village famous for its forty or so kasbahs.", "overnight": "N'Kob", "stop": "nkob", "meals": ["Breakfast", "Dinner"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["merzouga", "rissani", "alnif", "tazzarine", "nkob"], "km": 235, "time": "3 h 15" }] },
+    { "day": 7, "title": "The Drâa and the saffron country", "route": "N'Kob to Taroudant", "text": "Into the Drâa valley and its great palm groves to Agdz, once an important stop for the caravans from Timbuktu and a trading town of the valley. Then west across the high plateaus by Tazenakht, known for its carpets, and Taliouine, the saffron town, down to the walled city of Taroudant.", "overnight": "Taroudant", "stop": "taroudant", "meals": ["Breakfast", "Dinner"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["nkob", "agdz", "tazenakht", "taliouine", "taroudant"], "km": 340, "time": "5 h" }] },
+    { "day": 8, "title": "To the Atlantic", "route": "Taroudant to Essaouira", "text": "A short morning in Taroudant, whose ramparts and lively souks recall Marrakech: 7.5 km (4.7 mi) of earthen walls with their gates surround the town. Then through the Souss to Agadir and up the coast, through argan country, to Essaouira.", "overnight": "Essaouira", "stop": "essaouira", "meals": ["Breakfast", "Dinner"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["taroudant", "agadir", "essaouira"], "km": 260, "time": "4 h 30" }], "photo": "/photos/essaouira-3.jpg" },
+    { "day": 9, "title": "Marrakech", "route": "Essaouira to Marrakech, and a guided afternoon", "text": "Back across the plain to Marrakech, arriving around midday. In the afternoon a local guide introduces you to the city: the Koutoubia from outside, the palaces, the souks and the square of Jemaa el-Fnaa.", "overnight": "Marrakech", "stop": "marrakech", "meals": ["Breakfast"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["essaouira", "marrakech"], "km": 190, "time": "3 h 30" }], "photo": "/marrakech tour 6.jpeg" },
+    { "day": 10, "title": "Departure", "route": "Marrakech airport", "text": "Free time until your transfer to Marrakech Menara airport.", "stop": "marrakech", "meals": ["Breakfast"], "legs": [] }
+  ],
+  "included": [
+    "A private driver-guide and air-conditioned vehicle for the journey, with airport transfers",
+    "Nine nights in riads and hotels of character, and a luxury tented camp at Erg Chebbi",
+    "Meals as listed: breakfast daily, dinner on days 2 to 8",
+    "A guided half day in Marrakech with an English-speaking local guide",
+    "Entrance fees for the sites in the itinerary",
+    "A 1.5-litre bottle of water per person for every day"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "Lunches, dinner on days 1 and 9, and drinks other than water",
+    "The Jardin Majorelle, the Berber Museum and the Yves Saint Laurent Museum",
+    "A hammam and massage (we can book one)",
+    "Tips for your driver-guide and local guide",
+    "Personal expenses"
+  ],
+  "practical": [
+    { "label": "Pace", "value": "Balanced: eight road days of three to five hours, with a free day at Tinghir; about 1,865 km (1,160 mi) in all." },
+    { "label": "Roads", "value": "Paved throughout, except the mountain track from the M'Goun valley to the Dadès on day 3." },
+    { "label": "Accommodation", "value": "Riads and hotels of character, and a luxury tented camp among the dunes." },
+    { "label": "Guides", "value": "An English-speaking driver-guide throughout, and a local guide in Marrakech." },
+    { "label": "Best months", "value": "March to May and October to November; the roses flower in May." },
+    { "label": "How it differs", "value": "Our journeys to the desert go out and back by the same road; this circle returns by the Drâa, Taroudant and the coast." }
+  ],
+  "faq": [
+    { "q": "Why ten days for the south?", "a": "Because it is a circle: you never drive the same road twice, and the days stay short enough to stop wherever you like." },
+    { "q": "Is the mountain track on day 3 rough?", "a": "It is unpaved in places and slow, but your driver-guide knows it, and it is the finest stretch of scenery in the valley of the kasbahs." },
+    { "q": "Can we stay longer in Essaouira?", "a": "Yes. Every journey is private: an extra night or two on the coast fits easily." }
+  ],
+  "regions": ["sahara", "atlas", "atlantic"],
+  "photos": { "hero": "/photos/img-4714.jpg" }
+}

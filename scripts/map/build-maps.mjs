@@ -400,6 +400,9 @@ for (const t of trips) {
         const diff = (routed - km) / km;
         entry.written = km;
         entry.note = Math.abs(diff) > 0.1 ? `CHECK: routed differs by ${Math.round(diff * 100)}%` : 'agrees with the route';
+      } else if (routed != null && leg.mode === 'road') {
+        // A road leg the journey leaves without a figure (a transfer to a trailhead): the route's.
+        (km = routed), (time = time ?? aboutMin(g.routedMin)), (entry.note = 'no figure in the journey: routed');
       }
       entry.shown = leg.mode === 'foot' ? leg.hours : km;
       log.push(entry);
@@ -449,6 +452,7 @@ for (const t of trips) {
     else if (!nightsHere && s.kinds.has('start')) out.note = 'Start';
     else if (!nightsHere && s.kinds.has('end') && days.includes(lastDay)) out.note = 'End of the journey';
     else if (kind === 'visit') out.note = 'Visited';
+    if ((GAZ[s.id] ?? GAZ[ALIAS[s.id]])?.approx) out.note = out.note ? `${out.note}; position approximate` : 'Position approximate';
     if (nightsHere) {
       out.nights = nightsHere;
       const first = t.days.find((d) => d.day <= t.nights && d.stop === s.id);

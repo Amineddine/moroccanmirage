@@ -1,0 +1,74 @@
+{
+  "slug": "the-southern-pistes-to-chegaga",
+  "sourceRef": "MERDSRT8J",
+  "name": "The Southern Pistes to Chegaga",
+  "kind": "private",
+  "city": "agadir",
+  "start": "Agadir",
+  "end": "Marrakech",
+  "days": 8,
+  "nights": 7,
+  "price": { "amount": 1346, "currency": "USD", "basis": "per person" },
+  "tagline": "From Agadir through the pink granite of Tafraoute and the oasis of Tata, then by 4×4 across the dry lake of Iriki to the great dunes of Erg Chegaga, and north to Marrakech.",
+  "intro": [
+    "Erg Chegaga is the wilder of Morocco's two great dune seas: no road reaches it, only desert tracks across stony plains and the dry bed of Lake Iriki. This journey gets there the long way, from the Atlantic at Agadir, with your own driver-guide and a 4×4.",
+    "First the Anti-Atlas: Tiznit and its silversmiths, the Kerdous pass, and Tafraoute among its rose-coloured granite boulders and almond trees. Then east by mountain tracks to the oasis of Tata, and on to Foum Zguid at the edge of the Sahara, where the tarmac ends. A day of pistes brings you across Lake Iriki to a camp in the dunes of Chegaga; the next crosses the sand to M'Hamid, the old caravan town at the end of the Drâa.",
+    "From M'Hamid you follow the Drâa valley north to Ouarzazate, and cross the High Atlas by Aït Ben Haddou to Marrakech."
+  ],
+  "highlights": [
+    "Tiznit's silversmiths and the Kerdous pass",
+    "Tafraoute: granite boulders, Napoleon's Hat and the painted rocks among almond trees",
+    "The oasis of Tata",
+    "By 4×4 across the dry Lake Iriki to a camp in the dunes of Erg Chegaga",
+    "Through the sand of Erg Lihoudi to M'Hamid, the old caravan town",
+    "Up the Drâa valley to Ouarzazate, then Aït Ben Haddou and the High Atlas"
+  ],
+  "itinerary": [
+    { "day": 1, "title": "Agadir", "route": "Arrival in Agadir", "text": "Your driver-guide meets you at Agadir airport and takes you to your hotel. The evening is free by the sea.", "overnight": "Agadir", "stop": "agadir", "meals": [], "lodging": "A riad or hotel of character", "legs": [] },
+    { "day": 2, "title": "Into the Anti-Atlas", "route": "Agadir to Tafraoute", "text": "South to Tiznit, known for its many silversmiths' workshops, where you may find a fine piece of Berber jewellery. Lunch is at the Kerdous pass, with wide views over the mountains, before the road climbs on to Tafraoute, one of the most striking places in Morocco: a valley of almond trees and earthen villages ringed by huge boulders of pink granite that glow at sunset.", "overnight": "Tafraoute", "stop": "tafraoute", "meals": ["Breakfast", "Dinner"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["agadir", "tiznit", "kerdous", "tafraoute"], "km": 205, "time": "3 h 50" }] },
+    { "day": 3, "title": "Granite and the oasis", "route": "Tafraoute to Tata", "text": "Before leaving, a tour of the valley: the great granite blocks of Aguerd Oudad, the rock called Napoleon's Hat, and the painted rocks, boulders washed in blue and pink by an artist in 1984, among almond and argan trees. Then rough tracks, fantastic landscapes and wide views east to the oasis of Tata.", "overnight": "Tata", "stop": "tata", "meals": ["Breakfast", "Dinner"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["tafraoute", "tata"], "km": 165, "time": "2 h 45" }] },
+    { "day": 4, "title": "Across Lake Iriki", "route": "Tata to Erg Chegaga", "text": "An early start for Foum Zguid, a desert town on the edge of the Sahara where the tarmac ends. On tracks of stone and sand you continue to Lake Iriki, a dry lake bed so flat it shimmers, for a picnic lunch, and across wide plains to the dunes of Chegaga. Leave the 4×4 at the camp and climb the nearest dune for the sunset; dinner and the night are in a desert camp.", "overnight": "Erg Chegaga, in a desert camp", "stop": "chegaga", "meals": ["Breakfast", "Lunch", "Dinner"], "lodging": "Authentic Chegaga Desert Camp or similar", "legs": [
+      { "mode": "road", "via": ["tata", "foum-zguid"] },
+      { "mode": "track", "via": ["foum-zguid", "chegaga"], "km": 90, "estimate": true }
+    ] },
+    { "day": 5, "title": "Through the sand to M'Hamid", "route": "Erg Chegaga to M'Hamid", "text": "After breakfast at the camp the track crosses the dunes of Erg Lihoudi, often in deep sand, to M'Hamid, where you arrive around midday. The village was once an important stage for the great caravans of salt and gold. In the afternoon, walk through the village and its palm gardens.", "overnight": "M'Hamid", "stop": "mhamid", "meals": ["Breakfast", "Dinner"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "track", "via": ["chegaga", "mhamid"], "km": 55, "estimate": true }] },
+    { "day": 6, "title": "Up the Drâa", "route": "M'Hamid to Ouarzazate", "text": "North up the Drâa valley through Zagora and its long ribbon of date palms, past earthen villages and kasbahs to Agdz, the old caravan town under the Jebel Kissane, then over the Tinififft pass to Ouarzazate.", "overnight": "Ouarzazate", "stop": "ouarzazate", "meals": ["Breakfast", "Dinner"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["mhamid", "zagora", "agdz", "ouarzazate"], "km": 255, "time": "4 h" }] },
+    { "day": 7, "title": "Over the High Atlas", "route": "Ouarzazate to Marrakech", "text": "A morning in Ouarzazate: the Taourirt kasbah and a film studio. Then Aït Ben Haddou, listed by UNESCO and one of the finest fortified villages in the south, where many films have been made, and over the Tizi n'Tichka, 2,260 m (7,415 ft), to Marrakech.", "overnight": "Marrakech", "stop": "marrakech", "meals": ["Breakfast"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["ouarzazate", "ait-ben-haddou", "tichka", "marrakech"], "km": 205, "time": "4 h" }], "photo": "/AIT BEN HADDOU.jpg" },
+    { "day": 8, "title": "Departure", "route": "Marrakech airport", "text": "Free time until your transfer to Marrakech Menara airport.", "stop": "marrakech", "meals": ["Breakfast"], "legs": [] }
+  ],
+  "included": [
+    "A private driver-guide and 4×4, fuel included, from Agadir to Marrakech",
+    "Airport transfers in Agadir and Marrakech",
+    "Seven nights: riads and hotels of character, and a desert camp at Erg Chegaga",
+    "Meals as listed: breakfast daily, dinner on days 2 to 6, a picnic lunch on Lake Iriki",
+    "Entrance fees for the sites in the itinerary",
+    "A 1.5-litre bottle of water per person for every day"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "Lunches other than on day 4, dinner on days 1 and 7, and drinks other than water",
+    "A cooking class (we can book one)",
+    "Tips for your driver-guide",
+    "Personal expenses"
+  ],
+  "notes": [
+    "The desert tracks on days 4 and 5 have no fixed distance: about 90 km (55 mi) from Foum Zguid to the camp and about 55 km (35 mi) to M'Hamid, depending on the sand.",
+    "We have no photographs of our own of Tafraoute or Chegaga yet, so this journey is shown with its route."
+  ],
+  "practical": [
+    { "label": "Pace", "value": "Five road and track days, the longest the crossing to Chegaga; about 1,120 km (695 mi) in all." },
+    { "label": "Travel", "value": "A 4×4 with your own driver-guide; two days on desert tracks with no tarmac." },
+    { "label": "Accommodation", "value": "Riads and hotels of character, and a desert camp among the dunes of Chegaga." },
+    { "label": "Guides", "value": "Your driver-guide speaks English." },
+    { "label": "Best months", "value": "October to April. Tafraoute's almond trees flower in February." },
+    { "label": "How it differs", "value": "Our journeys to Erg Chebbi reach the dunes by road; this one reaches Erg Chegaga, the remoter dune sea, only by track." }
+  ],
+  "faq": [
+    { "q": "Is the 4×4 crossing rough?", "a": "It is bumpy in places and slow in the sand, but your driver does it often. Expect to be shaken a little, not frightened." },
+    { "q": "Chegaga or Chebbi?", "a": "Erg Chebbi, near Merzouga, is reached by road and is busier. Erg Chegaga lies beyond the tarmac, larger and quieter, and the drive across Lake Iriki is part of the experience." },
+    { "q": "What are the painted rocks?", "a": "Boulders near Tafraoute painted blue, pink and red by the Belgian artist Jean Vérame in 1984, repainted since, set among the almond trees." }
+  ],
+  "regions": ["sahara", "atlas"],
+  "photos": { "hero": "" }
+}

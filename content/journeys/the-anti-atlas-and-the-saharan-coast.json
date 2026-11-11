@@ -1,0 +1,71 @@
+{
+  "slug": "the-anti-atlas-and-the-saharan-coast",
+  "sourceRef": "TATATLNTC",
+  "name": "The Anti-Atlas and the Saharan Coast, Self-Drive",
+  "kind": "self-drive",
+  "city": "agadir",
+  "start": "Agadir",
+  "end": "Agadir",
+  "days": 8,
+  "nights": 7,
+  "price": { "amount": 919, "currency": "USD", "basis": "per person" },
+  "tagline": "Drive yourself from Agadir into the far south-west: Taroudant, the oases of Tissint and Tata, the granaries of Amtoudi, a fort in the desert, and the Atlantic at Sidi Ifni.",
+  "intro": [
+    "The far south-west of Morocco is a country of its own: the dark ranges of the Anti-Atlas, palm oases strung along dry rivers, fortified granaries on the cliffs, and then, suddenly, the empty Atlantic beaches of the Saharan coast. Few visitors come this way, and the roads are quiet enough to drive yourself.",
+    "You collect a car in Agadir and make a loop: inland to the walled town of Taroudant, east across the plateaus to Tissint and a night in a nomad tent, to the oasis of Tata with a local guide, to Amtoudi and its granary on the cliff, to an old fort alone on the road to the White Beach, and back along the coast by the former Spanish town of Sidi Ifni and the rock arch of Legzira.",
+    "Your hotels and dinners are booked; the driving, and the stops, are yours."
+  ],
+  "highlights": [
+    "Taroudant, the walled town often called the little Marrakech",
+    "The oasis of Tissint, its waterfalls and pools, and a night in a nomad tent",
+    "Tata with a local guide: its water clock, its marabout and its palm groves",
+    "Rock engravings about 6,500 years old in the desert near Tata",
+    "Amtoudi and the fortified granary on its cliff",
+    "Fort Bou-Jerif, Sidi Ifni and the beach of Legzira on the Atlantic"
+  ],
+  "itinerary": [
+    { "day": 1, "title": "Agadir", "route": "Arrival in Agadir", "text": "You are met at the exit of Agadir Al Massira airport and taken to your hotel. Dinner is at the hotel.", "overnight": "Agadir", "stop": "agadir", "meals": ["Dinner"], "lodging": "A riad or hotel of character", "legs": [] },
+    { "day": 2, "title": "Taroudant", "route": "Agadir to Taroudant", "text": "Collect your car and drive inland through the Souss valley's argan and citrus country to Taroudant. Its ochre ramparts enclose a lively town of souks and small lanes, often called the little Marrakech for its architecture, without Marrakech's crowds. Walk the walls at sunset.", "overnight": "Taroudant", "stop": "taroudant", "meals": ["Breakfast", "Dinner"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["agadir", "taroudant"], "km": 82, "time": "1 h 30" }] },
+    { "day": 3, "title": "To Tissint", "route": "Taroudant to Akka n'Aït Sidi", "text": "East by Taliouine, the saffron town, and Agadir Melloul, across plateaus, mountain valleys and desert to Tissint, an oasis village that has kept its character. Stop at the waterfalls, which fill a pool you would never expect in this country, and visit the old ksar before driving on to Akka n'Aït Sidi for a night in a nomad tent.", "overnight": "Akka n'Aït Sidi, in a nomad tent", "stop": "akka-nait-sidi", "meals": ["Breakfast", "Dinner"], "lodging": "A nomad tent", "legs": [{ "mode": "road", "via": ["taroudant", "taliouine", "tissint", "akka-nait-sidi"], "km": 265, "time": "3 h 50" }] },
+    { "day": 4, "title": "The oasis of Tata", "route": "Akka n'Aït Sidi to Tata", "text": "A short drive through arid country of umbrella acacias to Tata. After checking in, a local guide shows you the oasis: the marabout of Agadir Lhena, a water clock of the kind still used to share out water in the palm groves, the caves, and the gardens beneath the palms.", "overnight": "Tata", "stop": "tata", "meals": ["Breakfast", "Dinner"], "lodging": "Dar Infiane or similar", "legs": [{ "mode": "road", "via": ["akka-nait-sidi", "tata"], "km": 75, "time": "1 h" }] },
+    { "day": 5, "title": "Engravings and Amtoudi", "route": "Tata to Amtoudi", "text": "West through beautiful desert of sand and palms framed by black mountains. The region is rich in rock engravings about 6,500 years old (a guide can be arranged on request). You can lunch with a local family on the way, before driving on by Icht to Amtoudi.", "overnight": "Amtoudi", "stop": "amtoudi", "meals": ["Breakfast", "Dinner"], "lodging": "A guesthouse or hotel", "legs": [{ "mode": "road", "via": ["tata", "akka", "icht", "amtoudi"], "km": 230, "time": "3 h" }] },
+    { "day": 6, "title": "The granary and the fort", "route": "Amtoudi to Fort Bou-Jerif", "text": "The morning is free to explore Amtoudi: walk up the gorge to the springs and visit, with a guide, one of the old fortified granaries still standing on the cliffs, where each family once stored its grain and valuables. In the afternoon drive by Bou Izakarn and Guelmim to Fort Bou-Jerif, an old fort alone in the middle of nowhere on the road to the White Beach.", "overnight": "Fort Bou-Jerif", "stop": "fort-bou-jerif", "meals": ["Breakfast", "Dinner"], "lodging": "Fort Bou-Jerif or similar", "legs": [{ "mode": "road", "via": ["amtoudi", "bou-izakarn", "guelmim", "fort-bou-jerif"], "km": 155, "time": "2 h 30" }] },
+    { "day": 7, "title": "The Saharan coast", "route": "Fort Bou-Jerif to Agadir", "text": "Back to Guelmim, then through fine coastal country to Sidi Ifni, a Spanish town until 1969 with its Art Deco buildings over the ocean, and the beach of Legzira with its natural rock arch, for a walk or a swim. After a fish tagine or grilled fish by the sea, you drive on by Tiznit to Agadir.", "overnight": "Agadir", "stop": "agadir", "meals": ["Breakfast", "Dinner"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["fort-bou-jerif", "guelmim", "sidi-ifni", "legzira", "tiznit", "agadir"], "km": 260, "time": "4 h 30" }] },
+    { "day": 8, "title": "Departure", "route": "Agadir airport", "text": "Return the car; depending on your flight there may be time for the beach. Then the transfer to Agadir Al Massira airport.", "stop": "agadir", "meals": ["Breakfast"], "legs": [] }
+  ],
+  "included": [
+    "A category B rental car (a compact car) for the drive",
+    "Airport transfers in Agadir",
+    "Seven nights: riads, hotels and guesthouses, a nomad tent at Akka n'Aït Sidi and Fort Bou-Jerif",
+    "Breakfast and dinner every day, as listed",
+    "A local guide in Tata"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "Lunches and drinks",
+    "Fuel, tolls and parking",
+    "Entrance fees, and guides other than in Tata",
+    "A driver-guide (this is a self-drive journey)",
+    "Tips",
+    "Personal expenses"
+  ],
+  "notes": [
+    "We have no photographs of our own of this region yet, so this journey is shown with its route rather than a picture.",
+    "You need a driving licence held for at least a year; check with us whether yours needs an international permit."
+  ],
+  "practical": [
+    { "label": "Driving", "value": "About 1,070 km (665 mi) over six days, never more than four and a half hours in a day, on quiet roads, almost all paved." },
+    { "label": "Accommodation", "value": "Riads and hotels of character, a nomad tent, a desert fort and village guesthouses." },
+    { "label": "Guides", "value": "A local guide in Tata; others on request." },
+    { "label": "Best months", "value": "October to April. The interior is very hot from June to September; the coast stays mild all year." },
+    { "label": "How it differs", "value": "Our Southern Pistes to Chegaga covers part of this country by 4×4 with a driver; this one is yours to drive." }
+  ],
+  "faq": [
+    { "q": "Are the roads suitable for a small car?", "a": "Almost all of the route is paved. The last few kilometres to Fort Bou-Jerif are an unpaved track; we confirm the conditions with your plan." },
+    { "q": "Is the region safe for self-drive?", "a": "It is quiet and used to visitors, with little traffic. Check your own government's travel advice before you book; the links are on our page for your country." },
+    { "q": "What is Legzira?", "a": "A beach south of Mirleft, known for its arches of red rock over the sand. One of its two arches fell in 2016; the other still stands." }
+  ],
+  "regions": ["atlantic", "sahara"],
+  "photos": { "hero": "" }
+}

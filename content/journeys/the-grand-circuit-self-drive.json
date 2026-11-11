@@ -1,0 +1,84 @@
+{
+  "slug": "the-grand-circuit-self-drive",
+  "sourceRef": "GRTOURCAR",
+  "name": "The Grand Circuit, Self-Drive",
+  "kind": "self-drive",
+  "city": "casablanca",
+  "start": "Casablanca",
+  "end": "Marrakech",
+  "days": 18,
+  "nights": 17,
+  "price": { "amount": 1840, "currency": "USD", "basis": "per person" },
+  "tagline": "The whole classic circuit at your own wheel: Asilah and Chefchaouen, Fes, the Middle Atlas, a night in the dunes, the kasbahs, Taroudant, Essaouira and Marrakech, with hotels booked and guides waiting.",
+  "intro": [
+    "Eighteen days around Morocco with your own car: north from Casablanca along the Atlantic to Asilah, the white-and-blue town of artists, into the Rif to Chefchaouen, to Fes, over the Middle Atlas to Midelt and down the Ziz to a luxury camp in the dunes of Erg Chebbi; then west along the road of the kasbahs to Aït Ben Haddou, through the carpet and saffron country to Taroudant, to the ocean at Essaouira and finally to Marrakech.",
+    "The driving is yours and the days are rarely long. Everything else is arranged: hotels and riads booked at every stop, local guides waiting in Fes and Marrakech, and a day in the Ourika valley's gardens with lunch at the end. Meals are not included, so you eat where the road takes you.",
+    "Compared with our fifteen-day Grand Tour, this is the self-drive version, slower, with two nights in Asilah, Fes, Tinghir, Essaouira and Marrakech."
+  ],
+  "highlights": [
+    "Your own car for eighteen days, with every night booked",
+    "Two nights in Asilah, and the waterfalls of Akchour on the way to Chefchaouen",
+    "Fes with a guide, and the Middle Atlas by Ifrane and Azrou",
+    "A night in a luxury camp in the dunes of Erg Chebbi, with a camel ride",
+    "A free day at Tinghir for the Todra Gorge",
+    "Aït Ben Haddou, Tazenakht's carpets and walled Taroudant",
+    "Two nights in Essaouira, a guided morning in Marrakech and a day in the Ourika gardens"
+  ],
+  "itinerary": [
+    { "day": 1, "title": "Casablanca", "route": "Arrival", "text": "You are met at the exit of the terminal at Casablanca Mohammed V airport and taken to your hotel.", "overnight": "Casablanca", "stop": "casablanca", "meals": [], "lodging": "A riad or hotel of character", "legs": [] },
+    { "day": 2, "title": "Up the Atlantic coast", "route": "Casablanca to Asilah", "text": "Collect your car. A short look at Casablanca, the economic capital: the Arab League park, the United Nations square, the Corniche and the Hassan II Mosque from outside. Then up the coast by Rabat, the capital, to Asilah.", "overnight": "Asilah", "stop": "asilah", "meals": [], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["casablanca", "rabat", "asilah"], "km": 300, "time": "3 h 15" }] },
+    { "day": 3, "title": "Asilah", "route": "A free day", "text": "A day in Asilah, a small town of artists and fishermen: a medina of little white and blue houses inside Portuguese ramparts, with murals painted by artists each summer, and the sunset from the bastion over the ocean.", "overnight": "Asilah", "stop": "asilah", "meals": [], "lodging": "A riad or hotel of character", "legs": [] },
+    { "day": 4, "title": "Akchour and the blue town", "route": "Asilah to Chefchaouen", "text": "Into the Rif by the village of Akchour, where trails follow a river through gorges to waterfalls, and on to Chefchaouen, the blue-washed town on its hillside.", "overnight": "Chefchaouen", "stop": "chefchaouen", "meals": [], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["asilah", "akchour", "chefchaouen"], "km": 187, "time": "about 3 h 15" }], "photo": "/CHEFCHAOUEN.avif" },
+    { "day": 5, "title": "To Fes", "route": "Chefchaouen to Fes", "text": "South through the hills to Fes, the most impressive of the imperial cities. The rest of the day is free.", "overnight": "Fes", "stop": "fes", "meals": [], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["chefchaouen", "fes"], "km": 215, "time": "3 h 20" }] },
+    { "day": 6, "title": "Fes with a guide", "route": "A guided half day", "text": "A local guide collects you at nine for Fes el-Bali, the 9th-century old city of narrow lanes, madrasas, souks and tanneries, and Fes el-Jdid with the royal palace and the Mellah.", "overnight": "Fes", "stop": "fes", "meals": [], "lodging": "A riad or hotel of character", "legs": [], "photo": "/fes tour 2.jpg" },
+    { "day": 7, "title": "The Middle Atlas", "route": "Fes to Midelt", "text": "Over the Kandar pass and through slopes of pine and holm oak to Ifrane, then the cedar forests of Azrou, where Barbary macaques live wild, and the high plateaus to Midelt.", "overnight": "Midelt", "stop": "midelt", "meals": [], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["fes", "imouzzer-kandar", "ifrane", "azrou", "midelt"], "km": 204, "time": "about 3 h 45" }] },
+    { "day": 8, "title": "Down the Ziz to the dunes", "route": "Midelt to Erg Chebbi", "text": "Over the Tizi n'Talghemt, past the Hassan Addakhil dam and Errachidia, down the palm groves of the Ziz to Erfoud and Merzouga. A camel takes you into the dunes for a night in a luxury camp.", "overnight": "Erg Chebbi, in a luxury camp", "stop": "chebbi-camp", "meals": [], "lodging": "Sahara Sunny Luxury Camp or similar", "legs": [{ "mode": "road", "via": ["midelt", "errachidia", "erfoud", "merzouga"], "km": 265, "time": "about 4 h 45" }, { "mode": "camel", "via": ["merzouga", "chebbi-camp"] }], "photo": "/photos/7r502742.jpg" },
+    { "day": 9, "title": "Rissani and the oases", "route": "Erg Chebbi to Tinghir", "text": "Through Rissani, with the mausoleum of Moulay Ali Cherif, founder of the Alaouite dynasty and ancestor of King Mohammed VI, then the oases of Goulmima and Tinejdad to Tinghir.", "overnight": "Tinghir", "stop": "tinghir", "meals": [], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["merzouga", "rissani", "erfoud", "goulmima", "tinejdad", "tinghir"], "km": 224, "time": "about 4 h 15" }] },
+    { "day": 10, "title": "The Todra Gorge", "route": "A free day at Tinghir", "text": "A day of your own: the Todra Gorge, famous for its sheer walls, then a walk back through the oasis gardens and villages.", "overnight": "Tinghir", "stop": "tinghir", "meals": [], "lodging": "A riad or hotel of character", "legs": [], "photo": "/photos/img-1888.jpg" },
+    { "day": 11, "title": "The valley of the kasbahs", "route": "Tinghir to Aït Ben Haddou", "text": "Through the Dadès valley to Kelaat M'Gouna, known for its rose water, past Skoura and the Amridil kasbah to Ouarzazate and Aït Ben Haddou for the night.", "overnight": "Aït Ben Haddou", "stop": "ait-ben-haddou", "meals": [], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["tinghir", "boumalne-dades", "kelaat-mgouna", "skoura", "ouarzazate", "ait-ben-haddou"], "km": 200, "time": "3 h" }], "photo": "/photos/aitbenhaddou.jpg" },
+    { "day": 12, "title": "Carpets and saffron", "route": "Aït Ben Haddou to Taroudant", "text": "By Tazenakht, known for its carpets, where you can see them knotted, and Taliouine, the saffron town, down to walled Taroudant.", "overnight": "Taroudant", "stop": "taroudant", "meals": [], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["ait-ben-haddou", "ouarzazate", "tazenakht", "taliouine", "taroudant"], "km": 265, "time": "3 h 45" }] },
+    { "day": 13, "title": "To the ocean", "route": "Taroudant to Essaouira", "text": "A short look at Taroudant's ramparts and souks, then west through Agadir and up the coast through argan country to Essaouira.", "overnight": "Essaouira", "stop": "essaouira", "meals": [], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["taroudant", "agadir", "essaouira"], "km": 258, "time": "about 4 h 15" }] },
+    { "day": 14, "title": "Essaouira", "route": "A free day", "text": "Free time in Essaouira: the morning fish auction at the harbour, the ramparts, the craftsmen of the medina and the beach.", "overnight": "Essaouira", "stop": "essaouira", "meals": [], "lodging": "A riad or hotel of character", "legs": [], "photo": "/photos/essaouira-1.jpg" },
+    { "day": 15, "title": "To Marrakech", "route": "Essaouira to Marrakech", "text": "Through thuya forests and argan trees to Marrakech. Near Ounagha you pass the Val d'Argan wine estate, which you can visit at your own expense.", "overnight": "Marrakech", "stop": "marrakech", "meals": [], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["essaouira", "ounagha", "marrakech"], "km": 190, "time": "3 h 30" }] },
+    { "day": 16, "title": "Marrakech with a guide", "route": "A guided half day", "text": "A local guide takes you through the El Badi and Bahia palaces and past the Koutoubia. The afternoon is free.", "overnight": "Marrakech", "stop": "marrakech", "meals": [], "lodging": "A riad or hotel of character", "legs": [], "photo": "/marrakech tour 6.jpeg" },
+    { "day": 17, "title": "The Ourika gardens", "route": "A day out from Marrakech", "text": "To the Ourika valley for the Anima garden of André Heller and a saffron garden, with lunch on its terrace facing the mountains.", "overnight": "Marrakech", "stop": "marrakech", "meals": ["Lunch"], "lodging": "A riad or hotel of character", "legs": [{ "mode": "road", "via": ["marrakech", "ourika"], "km": 42, "time": "50 min", "each": true }], "photo": "/OURIKA.avif" },
+    { "day": 18, "title": "Departure", "route": "Marrakech airport", "text": "Return the car and take your transfer to the airport.", "stop": "marrakech", "meals": [], "legs": [] }
+  ],
+  "included": [
+    "A category B rental car (a compact car) for the circuit",
+    "Seventeen nights in riads and hotels of character, room only, and a luxury camp at Erg Chebbi",
+    "The camel ride at Erg Chebbi",
+    "Guided half days with English-speaking local guides in Fes and Marrakech",
+    "Entrance and lunch at the saffron garden in the Ourika valley",
+    "Entrance fees for the sites in the guided visits"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "All meals except the Ourika lunch, and all drinks",
+    "Fuel, tolls and parking",
+    "A driver-guide (this is a self-drive journey)",
+    "The Val d'Argan estate and its wine tasting, and a cooking class",
+    "Tips",
+    "Personal expenses"
+  ],
+  "notes": [
+    "Meals are not included on any day except the Ourika lunch; your hotels serve breakfast and dinner, payable locally.",
+    "You need a driving licence held for at least a year; check with us whether yours needs an international permit."
+  ],
+  "practical": [
+    { "label": "Driving", "value": "About 2,400 km (1,490 mi) over twelve days at the wheel, rarely more than four and three-quarter hours a day." },
+    { "label": "Roads", "value": "Motorway in the north, good paved roads elsewhere; mountain bends in the Rif and the Atlas." },
+    { "label": "Accommodation", "value": "Riads and hotels of character, room only, and a luxury camp in the dunes." },
+    { "label": "Guides", "value": "English-speaking local guides in Fes and Marrakech." },
+    { "label": "Best months", "value": "March to May and late September to November." },
+    { "label": "How it differs", "value": "Our fifteen-day Grand Tour covers the same country with a driver-guide; this one is yours to drive, with more free days." }
+  ],
+  "faq": [
+    { "q": "Is it easy to drive in Morocco?", "a": "On the motorways and main roads, yes. City centres are busy and medinas are closed to cars, so park outside the walls and walk." },
+    { "q": "Can we have a driver for part of it?", "a": "Yes. Every journey is private: we can add a driver-guide for any stretch, for example the Atlas crossings." },
+    { "q": "What about the desert night?", "a": "You leave the car at Merzouga and ride a camel to the camp, then come back to Merzouga in the morning to collect it." }
+  ],
+  "regions": ["imperial", "north", "atlas", "sahara", "atlantic"],
+  "photos": { "hero": "/photos/img-2843.jpg" }
+}

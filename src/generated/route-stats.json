@@ -1008,6 +1008,258 @@
   },
   "profileDay": 4
  },
+ "a-family-week-in-the-kasbah-valleys": {
+  "days": {
+   "1": [],
+   "2": [],
+   "3": [
+    {
+     "mode": "road",
+     "km": 270,
+     "time": "5 h 45"
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 44,
+     "time": "about 45 min"
+    }
+   ],
+   "5": [
+    {
+     "mode": "track",
+     "km": 120,
+     "loop": true
+    }
+   ],
+   "6": [
+    {
+     "mode": "track",
+     "km": 45,
+     "loop": true
+    }
+   ],
+   "7": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "5 h"
+    }
+   ],
+   "8": []
+  },
+  "profileDay": 7
+ },
+ "a-week-in-the-deep-south": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 335,
+     "time": "about 6 h 45"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 277,
+     "time": "about 5 h 15"
+    },
+    {
+     "mode": "camel"
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 397,
+     "time": "about 8 h"
+    }
+   ],
+   "5": [
+    {
+     "mode": "road",
+     "km": 190,
+     "time": "4 h"
+    }
+   ],
+   "6": [],
+   "7": []
+  },
+  "profileDay": 2
+ },
+ "atlas-to-atlantic": {
+  "days": {
+   "1": [],
+   "2": [],
+   "3": [
+    {
+     "mode": "road",
+     "km": 42,
+     "time": "50 min",
+     "each": true
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 220,
+     "time": "3 h 30"
+    }
+   ],
+   "5": [
+    {
+     "mode": "road",
+     "km": 350,
+     "time": "6 h 30"
+    }
+   ],
+   "6": [],
+   "7": [
+    {
+     "mode": "road",
+     "km": 204,
+     "time": "about 3 h 45"
+    }
+   ],
+   "8": [
+    {
+     "mode": "road",
+     "km": 270,
+     "time": "4 h 30"
+    }
+   ],
+   "9": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "3 h"
+    }
+   ],
+   "10": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "3 h"
+    }
+   ],
+   "11": [
+    {
+     "mode": "road",
+     "km": 260,
+     "time": "4 h"
+    }
+   ],
+   "12": [
+    {
+     "mode": "road",
+     "km": 100,
+     "time": "2 h"
+    }
+   ],
+   "13": [],
+   "14": [
+    {
+     "mode": "road",
+     "km": 57,
+     "time": "about 1 h 15"
+    }
+   ]
+  }
+ },
+ "by-rail-to-tangier-and-fes": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "rail",
+     "km": 90,
+     "time": "about 1 h"
+    }
+   ],
+   "3": [
+    {
+     "mode": "rail",
+     "km": 250,
+     "time": "about 2 h"
+    }
+   ],
+   "4": [
+    {
+     "mode": "rail",
+     "km": 305,
+     "time": "4 h 15"
+    }
+   ],
+   "5": [],
+   "6": [],
+   "7": [
+    {
+     "mode": "rail",
+     "km": 300,
+     "time": "about 4 h"
+    }
+   ],
+   "8": []
+  }
+ },
+ "coastal-walks-and-thalasso": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 190,
+     "time": "3 h 30"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 28,
+     "time": "about 30 min"
+    },
+    {
+     "mode": "foot",
+     "hours": "about 4 h"
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 30,
+     "time": "about 45 min",
+     "each": true
+    },
+    {
+     "mode": "foot",
+     "hours": "about 3 h"
+    }
+   ],
+   "5": [
+    {
+     "mode": "road",
+     "km": 25,
+     "time": "about 30 min"
+    },
+    {
+     "mode": "foot",
+     "hours": "about 4 h"
+    }
+   ],
+   "6": [
+    {
+     "mode": "road",
+     "km": 190,
+     "time": "3 h 30"
+    }
+   ],
+   "7": [],
+   "8": []
+  }
+ },
  "figuig-and-the-desert-line": {
   "days": {
    "1": [],
@@ -1055,6 +1307,922 @@
    "8": []
   },
   "profileDay": 6
+ },
+ "four-days-in-marrakech": {
+  "days": {
+   "1": [],
+   "2": [],
+   "3": [
+    {
+     "mode": "road",
+     "km": 42,
+     "time": "50 min",
+     "each": true
+    }
+   ],
+   "4": []
+  }
+ },
+ "from-the-medina-to-mogador": {
+  "days": {
+   "1": [],
+   "2": [],
+   "3": [
+    {
+     "mode": "road",
+     "km": 41,
+     "time": "about 1 h",
+     "each": true
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 41,
+     "time": "about 1 h"
+    }
+   ],
+   "5": [
+    {
+     "mode": "road",
+     "km": 187,
+     "time": "about 3 h"
+    }
+   ],
+   "6": [],
+   "7": [
+    {
+     "mode": "road",
+     "km": 190,
+     "time": "3 h 30"
+    }
+   ],
+   "8": []
+  }
+ },
+ "marrakech-and-the-foothills": {
+  "days": {
+   "1": [],
+   "2": [],
+   "3": [
+    {
+     "mode": "road",
+     "km": 160,
+     "time": "2 h 35",
+     "each": true
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 41,
+     "time": "about 1 h"
+    }
+   ],
+   "5": [
+    {
+     "mode": "road",
+     "km": 169,
+     "time": "about 4 h"
+    }
+   ],
+   "6": [],
+   "7": [
+    {
+     "mode": "road",
+     "km": 50,
+     "time": "1 h"
+    }
+   ]
+  }
+ },
+ "saffron-argan-and-the-tizi-n-test": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 266,
+     "time": "6 h 10"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 265,
+     "time": "4 h 30"
+    }
+   ],
+   "4": [],
+   "5": [
+    {
+     "mode": "road",
+     "km": 190,
+     "time": "3 h 30"
+    }
+   ],
+   "6": []
+  },
+  "profileDay": 2
+ },
+ "the-anti-atlas-and-the-saharan-coast": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 82,
+     "time": "1 h 30"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 265,
+     "time": "3 h 50"
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 75,
+     "time": "1 h"
+    }
+   ],
+   "5": [
+    {
+     "mode": "road",
+     "km": 230,
+     "time": "3 h"
+    }
+   ],
+   "6": [
+    {
+     "mode": "road",
+     "km": 155,
+     "time": "2 h 30"
+    }
+   ],
+   "7": [
+    {
+     "mode": "road",
+     "km": 260,
+     "time": "4 h 30"
+    }
+   ],
+   "8": []
+  }
+ },
+ "the-grand-circuit-self-drive": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 300,
+     "time": "3 h 15"
+    }
+   ],
+   "3": [],
+   "4": [
+    {
+     "mode": "road",
+     "km": 187,
+     "time": "about 3 h 15"
+    }
+   ],
+   "5": [
+    {
+     "mode": "road",
+     "km": 215,
+     "time": "3 h 20"
+    }
+   ],
+   "6": [],
+   "7": [
+    {
+     "mode": "road",
+     "km": 204,
+     "time": "about 3 h 45"
+    }
+   ],
+   "8": [
+    {
+     "mode": "road",
+     "km": 265,
+     "time": "about 4 h 45"
+    },
+    {
+     "mode": "camel"
+    }
+   ],
+   "9": [
+    {
+     "mode": "road",
+     "km": 224,
+     "time": "about 4 h 15"
+    }
+   ],
+   "10": [],
+   "11": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "3 h"
+    }
+   ],
+   "12": [
+    {
+     "mode": "road",
+     "km": 265,
+     "time": "3 h 45"
+    }
+   ],
+   "13": [
+    {
+     "mode": "road",
+     "km": 258,
+     "time": "about 4 h 15"
+    }
+   ],
+   "14": [],
+   "15": [
+    {
+     "mode": "road",
+     "km": 190,
+     "time": "3 h 30"
+    }
+   ],
+   "16": [],
+   "17": [
+    {
+     "mode": "road",
+     "km": 42,
+     "time": "50 min",
+     "each": true
+    }
+   ],
+   "18": []
+  }
+ },
+ "the-happy-valley": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 251,
+     "time": "about 5 h"
+    }
+   ],
+   "3": [
+    {
+     "mode": "foot",
+     "hours": "about 5 h",
+     "loop": true
+    }
+   ],
+   "4": [
+    {
+     "mode": "foot",
+     "hours": "about 5 h",
+     "loop": true
+    }
+   ],
+   "5": [
+    {
+     "mode": "foot",
+     "hours": "about 6 h",
+     "loop": true
+    }
+   ],
+   "6": [
+    {
+     "mode": "foot",
+     "hours": "4 to 5 h",
+     "loop": true
+    }
+   ],
+   "7": [
+    {
+     "mode": "road",
+     "km": 251,
+     "time": "about 5 h"
+    }
+   ],
+   "8": []
+  }
+ },
+ "the-imperial-cities-and-the-middle-atlas": {
+  "days": {
+   "1": [],
+   "2": [],
+   "3": [
+    {
+     "mode": "road",
+     "km": 325,
+     "time": "3 h 30"
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 280,
+     "time": "4 h"
+    }
+   ],
+   "5": [],
+   "6": [
+    {
+     "mode": "road",
+     "km": 350,
+     "time": "6 h 30"
+    }
+   ],
+   "7": [
+    {
+     "mode": "road",
+     "km": 220,
+     "time": "3 h 30"
+    }
+   ],
+   "8": []
+  }
+ },
+ "the-imperial-cities-self-drive": {
+  "days": {
+   "1": [],
+   "2": [],
+   "3": [
+    {
+     "mode": "road",
+     "km": 330,
+     "time": "3 h 30"
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 220,
+     "time": "3 h"
+    }
+   ],
+   "5": [],
+   "6": [
+    {
+     "mode": "road",
+     "km": 350,
+     "time": "6 h 30"
+    }
+   ],
+   "7": [
+    {
+     "mode": "road",
+     "km": 228,
+     "time": "about 4 h 45"
+    }
+   ],
+   "8": []
+  }
+ },
+ "the-long-way-east": {
+  "days": {
+   "1": [
+    {
+     "mode": "road",
+     "km": 90,
+     "time": "1 h 20"
+    }
+   ],
+   "2": [
+    {
+     "mode": "rail",
+     "km": 231,
+     "time": "about 3 h"
+    }
+   ],
+   "3": [],
+   "4": [
+    {
+     "mode": "rail",
+     "km": 330,
+     "time": "about 6 h"
+    }
+   ],
+   "5": [
+    {
+     "mode": "rail",
+     "km": 305,
+     "time": "10 to 12 h"
+    }
+   ],
+   "6": [
+    {
+     "mode": "road",
+     "km": 391,
+     "time": "about 6 h 15"
+    },
+    {
+     "mode": "camel"
+    }
+   ],
+   "7": [
+    {
+     "mode": "road",
+     "km": 210,
+     "time": "3 h"
+    }
+   ],
+   "8": [
+    {
+     "mode": "road",
+     "km": 365,
+     "time": "6 h 30"
+    }
+   ],
+   "9": [],
+   "10": []
+  },
+  "profileDay": 8
+ },
+ "the-saghro-traverse": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 124,
+     "time": "about 2 h 15"
+    },
+    {
+     "mode": "foot",
+     "hours": "about 4 h"
+    }
+   ],
+   "3": [
+    {
+     "mode": "foot",
+     "hours": "about 5 h"
+    }
+   ],
+   "4": [
+    {
+     "mode": "foot",
+     "hours": "about 5 h"
+    }
+   ],
+   "5": [
+    {
+     "mode": "foot",
+     "hours": "about 6 h"
+    }
+   ],
+   "6": [
+    {
+     "mode": "foot",
+     "hours": "5 to 6 h"
+    }
+   ],
+   "7": [
+    {
+     "mode": "foot",
+     "hours": "about 5 h"
+    },
+    {
+     "mode": "road",
+     "km": 138,
+     "time": "about 2 h 45"
+    }
+   ],
+   "8": []
+  }
+ },
+ "the-southern-circle": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "4 h"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 240,
+     "time": "4 h 30"
+    }
+   ],
+   "4": [],
+   "5": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "3 h 15"
+    }
+   ],
+   "6": [
+    {
+     "mode": "road",
+     "km": 235,
+     "time": "3 h 15"
+    }
+   ],
+   "7": [
+    {
+     "mode": "road",
+     "km": 340,
+     "time": "5 h"
+    }
+   ],
+   "8": [
+    {
+     "mode": "road",
+     "km": 260,
+     "time": "4 h 30"
+    }
+   ],
+   "9": [
+    {
+     "mode": "road",
+     "km": 190,
+     "time": "3 h 30"
+    }
+   ],
+   "10": []
+  },
+  "profileDay": 2
+ },
+ "the-southern-pistes-to-chegaga": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 205,
+     "time": "3 h 50"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 165,
+     "time": "2 h 45"
+    }
+   ],
+   "4": [
+    {
+     "mode": "road",
+     "km": 137,
+     "time": "about 2 h 15"
+    },
+    {
+     "mode": "track",
+     "km": 90,
+     "estimate": true
+    }
+   ],
+   "5": [
+    {
+     "mode": "track",
+     "km": 55,
+     "estimate": true
+    }
+   ],
+   "6": [
+    {
+     "mode": "road",
+     "km": 255,
+     "time": "4 h"
+    }
+   ],
+   "7": [
+    {
+     "mode": "road",
+     "km": 205,
+     "time": "4 h"
+    }
+   ],
+   "8": []
+  },
+  "profileDay": 7
+ },
+ "the-tazzarine-walk": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 360,
+     "time": "about 6 h 45"
+    },
+    {
+     "mode": "foot",
+     "hours": "about 1 h"
+    }
+   ],
+   "3": [
+    {
+     "mode": "foot",
+     "hours": "about 5 h"
+    }
+   ],
+   "4": [
+    {
+     "mode": "foot",
+     "hours": "about 5 h 30"
+    }
+   ],
+   "5": [
+    {
+     "mode": "foot",
+     "hours": "about 5 h"
+    }
+   ],
+   "6": [
+    {
+     "mode": "foot",
+     "hours": "about 5 h"
+    }
+   ],
+   "7": [
+    {
+     "mode": "foot"
+    },
+    {
+     "mode": "road",
+     "km": 359,
+     "time": "about 6 h 45"
+    }
+   ],
+   "8": []
+  },
+  "profileDay": 2
+ },
+ "the-valley-of-roses-on-foot": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 314,
+     "time": "about 6 h"
+    }
+   ],
+   "3": [
+    {
+     "mode": "foot",
+     "hours": "about 5 h 30"
+    }
+   ],
+   "4": [
+    {
+     "mode": "foot",
+     "hours": "about 5 h"
+    }
+   ],
+   "5": [
+    {
+     "mode": "foot",
+     "hours": "about 5 h"
+    }
+   ],
+   "6": [
+    {
+     "mode": "foot",
+     "hours": "about 4 h"
+    }
+   ],
+   "7": [
+    {
+     "mode": "road",
+     "km": 311,
+     "time": "about 6 h"
+    }
+   ],
+   "8": []
+  },
+  "profileDay": 2
+ },
+ "todra-and-the-dunes-in-three-days": {
+  "days": {
+   "1": [
+    {
+     "mode": "road",
+     "km": 362,
+     "time": "about 6 h"
+    }
+   ],
+   "2": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "3 h 15"
+    },
+    {
+     "mode": "camel"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 555,
+     "time": "about 8 h 20"
+    }
+   ]
+  },
+  "profileDay": 1
+ },
+ "twenty-days-the-whole-of-morocco": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 90,
+     "time": "1 h 15"
+    }
+   ],
+   "3": [
+    {
+     "mode": "road",
+     "km": 250,
+     "time": "4 h"
+    }
+   ],
+   "4": [],
+   "5": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "3 h 30"
+    }
+   ],
+   "6": [],
+   "7": [
+    {
+     "mode": "road",
+     "km": 191,
+     "time": "about 3 h",
+     "loop": true
+    }
+   ],
+   "8": [
+    {
+     "mode": "road",
+     "km": 204,
+     "time": "about 3 h 45"
+    }
+   ],
+   "9": [
+    {
+     "mode": "road",
+     "km": 270,
+     "time": "4 h 30"
+    }
+   ],
+   "10": [
+    {
+     "mode": "road",
+     "km": 200,
+     "time": "3 h 30"
+    }
+   ],
+   "11": [],
+   "12": [
+    {
+     "mode": "road",
+     "km": 240,
+     "time": "3 h 30"
+    }
+   ],
+   "13": [
+    {
+     "mode": "road",
+     "km": 90,
+     "time": "1 h 30"
+    }
+   ],
+   "14": [
+    {
+     "mode": "road",
+     "km": 270,
+     "time": "4 h 30"
+    }
+   ],
+   "15": [
+    {
+     "mode": "road",
+     "km": 190,
+     "time": "4 h"
+    }
+   ],
+   "16": [],
+   "17": [
+    {
+     "mode": "road",
+     "km": 190,
+     "time": "3 h 30"
+    }
+   ],
+   "18": [],
+   "19": [
+    {
+     "mode": "road",
+     "km": 380,
+     "time": "4 h 15"
+    }
+   ],
+   "20": []
+  },
+  "profileDay": 15
+ },
+ "two-nights-in-erg-chebbi": {
+  "days": {
+   "1": [
+    {
+     "mode": "road",
+     "km": 363,
+     "time": "6 h"
+    }
+   ],
+   "2": [
+    {
+     "mode": "road",
+     "km": 196,
+     "time": "3 h"
+    },
+    {
+     "mode": "camel"
+    }
+   ],
+   "3": [],
+   "4": [
+    {
+     "mode": "camel"
+    },
+    {
+     "mode": "road",
+     "km": 564,
+     "time": "8 h 45"
+    }
+   ]
+  },
+  "profileDay": 1
+ },
+ "walking-the-draa-dunes": {
+  "days": {
+   "1": [],
+   "2": [
+    {
+     "mode": "road",
+     "km": 448,
+     "time": "7 h 20"
+    },
+    {
+     "mode": "foot",
+     "hours": "about 2 h"
+    }
+   ],
+   "3": [
+    {
+     "mode": "foot",
+     "hours": "about 6 h"
+    }
+   ],
+   "4": [
+    {
+     "mode": "foot",
+     "hours": "about 5 h 30"
+    }
+   ],
+   "5": [
+    {
+     "mode": "foot",
+     "hours": "about 5 h"
+    }
+   ],
+   "6": [
+    {
+     "mode": "foot",
+     "hours": "about 5 h 30"
+    }
+   ],
+   "7": [
+    {
+     "mode": "track",
+     "estimate": true
+    },
+    {
+     "mode": "road",
+     "km": 351,
+     "time": "6 h"
+    }
+   ],
+   "8": []
+  },
+  "profileDay": 2
  },
  "imlil": {
   "days": {
@@ -1142,6 +2310,19 @@
      "mode": "road",
      "km": 158,
      "time": "about 3 h",
+     "each": true
+    }
+   ]
+  },
+  "from": "Marrakech"
+ },
+ "quad-palmeraie": {
+  "days": {
+   "1": [
+    {
+     "mode": "road",
+     "km": 6,
+     "time": "about 15 min",
      "each": true
     }
    ]

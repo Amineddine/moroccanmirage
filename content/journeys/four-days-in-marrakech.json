@@ -1,0 +1,102 @@
+{
+  "slug": "four-days-in-marrakech",
+  "sourceRef": "RAK1001NIT",
+  "name": "Four Days in Marrakech",
+  "kind": "private",
+  "city": "marrakech",
+  "start": "Marrakech",
+  "end": "Marrakech",
+  "days": 4,
+  "nights": 3,
+  "price": { "amount": 778, "currency": "USD", "basis": "per person" },
+  "tagline": "Three nights in a riad in the medina, a morning with a guide among the palaces, and a day of gardens in the Ourika valley.",
+  "intro": [
+    "Marrakech rewards staying put. This short stay gives you three nights in a riad, a traditional courtyard house in the old city, and the time to learn its lanes at walking pace.",
+    "A local guide takes you through the palaces on the first full morning: the ruined El Badi, the painted Bahia, and the Koutoubia, whose 12th-century minaret is the city's landmark. On the third day you leave the heat for the Ourika valley at the foot of the High Atlas, for two gardens: the Anima garden, a work of sculpture and planting by the Austrian artist André Heller, and a saffron garden where you learn how the spice is grown and walk a barefoot path of herbs before lunch on a terrace facing the mountains.",
+    "The rest is yours: the square of Jemaa el-Fnaa at dusk, the souks, a hammam. Your arrival and departure transfers are arranged, and everything in between can be added to."
+  ],
+  "highlights": [
+    "Three nights in a riad in the medina of Marrakech",
+    "A half-day guided walk: the Koutoubia, the El Badi palace and the Bahia palace",
+    "Jemaa el-Fnaa, the great square, as its evening food stalls open",
+    "The Anima garden in the Ourika valley, created by André Heller",
+    "A saffron garden of about a hundred plants, with lunch on a terrace facing the Atlas"
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Into the medina",
+      "route": "Arrival in Marrakech",
+      "text": "You are met at Marrakech Menara airport and driven to your riad or hotel in the old city. If you arrive in daylight, walk to Jemaa el-Fnaa, the great open square at the heart of the medina: every evening dozens of food stalls are set up there, each with its own speciality, from grilled meats and snails to harira soup, and the square fills with musicians, storytellers and smoke. It is the best first evening Marrakech has to offer.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": [],
+      "lodging": "A traditional riad or hotel in the medina",
+      "legs": []
+    },
+    {
+      "day": 2,
+      "title": "The palaces",
+      "route": "A guided morning in Marrakech",
+      "text": "A local guide collects you from your riad for a half-day walk through the Red City, as Marrakech is called for the colour of its walls. You see the Koutoubia mosque from outside, only Muslims may enter, with its 12th-century minaret; the El Badi palace, built in the 16th century by the Saadian sultan Ahmad al-Mansur and left a vast ruin of courtyards and sunken gardens, now home to storks; and the Bahia palace, a 19th-century house of painted ceilings, carved cedar and tiled courtyards. The afternoon is free for a museum, a garden or the souks. On request, and not included, we can book a hammam and massage or a cooking class.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": ["Breakfast"],
+      "lodging": "A traditional riad or hotel in the medina",
+      "legs": [],
+      "photo": "/marrakech tour 7.jpg"
+    },
+    {
+      "day": 3,
+      "title": "The gardens of the Ourika",
+      "route": "Marrakech to the Ourika valley and back",
+      "text": "You leave at nine for the Ourika valley, where the river comes down out of the High Atlas through olive groves and gardens. Near the market town of Tnine Ourika you visit the Anima garden, about three hectares (7 acres) of exotic planting and surprising sculptures created by the Austrian artist André Heller: a place for walking slowly and sitting in the shade. Nearby is a saffron garden of about a hundred plants, grown organically, where you learn how saffron is grown and harvested, see the aromatic and medicinal herbs of Berber home medicine, and walk a barefoot sensory path with herbal foot baths. Lunch is served there, and afterwards you can rest on one of its terraces facing the mountains before the drive back to Marrakech.",
+      "overnight": "Marrakech",
+      "stop": "marrakech",
+      "meals": ["Breakfast", "Lunch"],
+      "lodging": "A traditional riad or hotel in the medina",
+      "legs": [{ "mode": "road", "via": ["marrakech", "ourika"], "km": 42, "time": "50 min", "each": true }],
+      "photo": "/OURIKA.avif"
+    },
+    {
+      "day": 4,
+      "title": "Departure",
+      "route": "Marrakech airport",
+      "text": "Free time until your transfer to the airport, about twenty minutes from the medina. Most riads ask you to leave your room by noon; tell us your flight time and we will arrange somewhere for your bags.",
+      "stop": "marrakech",
+      "meals": ["Breakfast"],
+      "legs": []
+    }
+  ],
+  "included": [
+    "Transfers from and to Marrakech airport, and every transfer the programme needs",
+    "Three nights in a traditional riad or hotel in the medina, with breakfast",
+    "A half-day guided visit of Marrakech with an English-speaking local guide, and the entrance fees for its sites",
+    "The day in the Ourika valley: transport, entrance to the Anima garden and the saffron garden, and lunch at the saffron garden",
+    "A 1.5-litre bottle of water per person for every day"
+  ],
+  "excluded": [
+    "International flights",
+    "Travel and cancellation insurance",
+    "Dinners, lunches other than on day 3, and drinks other than water",
+    "The Jardin Majorelle, the Berber Museum and the Yves Saint Laurent Museum",
+    "A hammam and massage, or a cooking class (we can book either)",
+    "Tips for your guide and driver",
+    "Personal expenses"
+  ],
+  "practical": [
+    { "label": "Pace", "value": "Slow. One guided morning and one day out; the rest is free time in the city." },
+    { "label": "Travel", "value": "On foot in the medina; by private car to the Ourika valley, about 42 km (26 mi) and 50 minutes each way." },
+    { "label": "Accommodation", "value": "A riad, a traditional house built round a courtyard, or a hotel in the medina. Cars cannot reach most riads, so the last few minutes to the door are on foot." },
+    { "label": "Guides", "value": "Your guide in Marrakech speaks English." },
+    { "label": "Best months", "value": "March to May and October to November. Marrakech passes 38 °C (100 °F) in July and August; the Ourika valley is cooler." },
+    { "label": "How it differs", "value": "Our Ourika day trip goes up the valley to the waterfalls at Setti Fatma; this stay visits its gardens instead, with three nights in the city around them." }
+  ],
+  "faq": [
+    { "q": "What is a riad?", "a": "A traditional house of the medina, built around an inner courtyard or garden and closed to the street. Many have been restored as small hotels of a few rooms, quiet inside however busy the lane." },
+    { "q": "Can we add a day out of the city?", "a": "Yes: Imlil in the High Atlas, the Agafay desert, Essaouira on the coast or the Ouzoud falls are all within a day. They are on our day trips page." },
+    { "q": "Is the medina easy to find our way around?", "a": "Not at first; the lanes are a maze by design. Your guide shows you the main routes on the first morning, and the square of Jemaa el-Fnaa and the Koutoubia minaret are easy landmarks to steer by." }
+  ],
+  "regions": ["imperial", "atlas"],
+  "photos": { "hero": "/marrakech tour 3.jpg" }
+}
