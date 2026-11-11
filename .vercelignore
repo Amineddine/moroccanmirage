@@ -130,3 +130,9 @@
 
 # Sirocco template: its own repository, never deployed with this site
 /sirocco/
+
+# Map build inputs (42 MB of terrain tiles and OSM extracts) and the supplier's source file:
+# the site ships only their outputs (public/maps, src/generated), never these.
+/scripts/map/sources/
+/scripts/map/node_modules/
+/docs/source/
