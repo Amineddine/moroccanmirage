@@ -496,6 +496,12 @@
   .foot__cols a:hover { text-decoration: underline; text-underline-offset: 0.22em; }
   .foot__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; margin-top: 48px; font-size: 13.5px; color: var(--shade); }
   @media (max-width: 860px) { .foot__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* Designer credit: quieter than the client's own lines; its own line on phones. */
+  .foot__credit { font-size: 12.5px; letter-spacing: 0.02em; white-space: nowrap; }
+  .foot__credit > span { margin: 0 10px; }
+  .foot__credit a { text-decoration-line: none; }
+  .foot__credit a:hover { text-decoration-line: underline; }
+  @media (max-width: 600px) { .foot__credit { display: block; margin-top: 6px; } .foot__credit > span { display: none; } }
 
   /* ── The booking bar (phones): WhatsApp and the planner, one tap away ── */
   .bookbar {

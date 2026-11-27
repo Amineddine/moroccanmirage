@@ -64,7 +64,15 @@ export function Footer() {
           </div>
         </div>
         <div className="foot__base">
-          <p>© {year} {BRAND.name}</p>
+          <p>
+            © {year} {BRAND.name}
+            <span className="foot__credit">
+              <span aria-hidden="true">·</span>
+              <a href="https://amineddine.online/?utm_source=moroccanmirage.com&utm_medium=footer_credit" target="_blank" rel="noopener">
+                Designed &amp; built by Amineddine Znin
+              </a>
+            </span>
+          </p>
           <p>
             <Link className="link" href="/privacy">Privacy</Link>
             {"  "}
